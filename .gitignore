@@ -1,0 +1,24 @@
+# Lo que no entra en git (docs/PLAN.md, sección 10.3)
+
+# Material de los profesores del máster
+material_master/
+
+# Descargas originales (microdatos del CIS, ficheros grandes): se obtienen con script
+datos/originales/*
+!datos/originales/.gitkeep
+
+# Credenciales
+.env
+*.key
+credenciales*
+
+# Entorno y cachés de Python
+.venv/
+__pycache__/
+*.pyc
+.pytest_cache/
+.ipynb_checkpoints/
+
+# Editores
+.idea/
+.vscode/

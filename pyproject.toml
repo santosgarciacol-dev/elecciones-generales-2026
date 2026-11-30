@@ -1,0 +1,13 @@
+[project]
+name = "elecciones-generales-2026"
+version = "0.0.0"
+description = "Estudio académico de las elecciones generales del 29 de noviembre de 2026, comparadas con 2023 y 2019"
+authors = [{ name = "Santos García Colmena" }]
+readme = "README.md"
+requires-python = "==3.12.*"
+# Las dependencias se añaden una a una, con versión exacta, cuando cada pieza las necesite.
+dependencies = []
+
+[tool.uv]
+# Usa los certificados de Windows para las descargas (necesario en este equipo).
+system-certs = true

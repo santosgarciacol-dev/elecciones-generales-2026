@@ -15,7 +15,22 @@ dependencies = [
 # Usa los certificados de Windows para las descargas (necesario en este equipo).
 system-certs = true
 
+# Convierte src/estudio en un paquete instalable: uv lo instala en el entorno
+# y se puede importar desde los tests y los notebooks (from estudio... import ...).
+[build-system]
+requires = ["uv_build>=0.13.9,<0.14"]
+build-backend = "uv_build"
+
+[tool.uv.build-backend]
+# El paquete se llama estudio, no como el proyecto.
+module-name = "estudio"
+
+[tool.pytest.ini_options]
+# Dónde están los tests.
+testpaths = ["tests"]
+
 [dependency-groups]
 dev = [
     "ipykernel==7.4.0",
+    "pytest==9.2.0",
 ]

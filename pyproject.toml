@@ -6,8 +6,16 @@ authors = [{ name = "Santos García Colmena" }]
 readme = "README.md"
 requires-python = "==3.12.*"
 # Las dependencias se añaden una a una, con versión exacta, cuando cada pieza las necesite.
-dependencies = []
+dependencies = [
+    "pandas==3.1.2",
+    "pyarrow==26.0.1",
+]
 
 [tool.uv]
 # Usa los certificados de Windows para las descargas (necesario en este equipo).
 system-certs = true
+
+[dependency-groups]
+dev = [
+    "ipykernel==7.4.0",
+]

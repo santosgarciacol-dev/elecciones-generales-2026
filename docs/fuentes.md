@@ -2,6 +2,20 @@
 
 De dónde sale cada dato, cuándo se descargó y qué contiene. Los ficheros están en `datos/originales/`, fuera de git.
 
+## Interior, resultados del Congreso de julio de 2023 por mesa
+
+- Dirección: https://infoelectoral.interior.gob.es/estaticos/docxl/apliextr/02202307_MESA.zip (área de descargas de Infoelectoral: Congreso, julio 2023, nivel mesa). Descarga manual con el navegador: la web rechaza las peticiones automáticas.
+- Descarga: 01/12/2026. Fichero `02202307_MESA.zip`, 4.578.794 bytes, SHA-256 `e78fc231326a03cf67bbec87b7100ea0c8c46859daa1b2a631c06daaaf1717f8`.
+- Contenido: ficheros `01022307.DAT` a `10022307.DAT` en ancho fijo, con codificación ISO-8859-1, y el diseño de registro `FICHEROS.doc` / `FICHEROS.rtf` (de 2010, comprobado contra los datos de 2023: las longitudes de línea coinciden).
+- Condiciones de uso (aviso legal de Infoelectoral, https://infoelectoral.interior.gob.es/es/aviso-legal/): reutilización permitida, incluso con modificación, citando «Origen de los datos: Ministerio del Interior», indicando la fecha de actualización si consta, sin desnaturalizar la información y sin sugerir que el Ministerio participa en el estudio o lo apoya.
+- Comprobaciones: ver `notebooks/03_leer_mesas_2023.ipynb`. Discrepancia entre los ficheros de mesa y los totales oficiales en Toledo y Cantabria: ver `docs/decisiones.md` (01/12/2026).
+
+## BOE, resultados oficiales de las elecciones generales de 2023
+
+- Resolución de 30 de agosto de 2023 de la Presidencia de la Junta Electoral Central, BOE núm. 209, de 1 de septiembre de 2023: https://www.boe.es/diario_boe/txt.php?id=BOE-A-2023-18907
+- Corrección de errores: BOE-A-2023-19537 (14/09/2023), solo afecta a una cifra del Senado en Madrid.
+- Consultada el 01/12/2026 para la comprobación 4 (Toledo y Cantabria).
+
 ## CIS, estudio 3584. Preelectoral elecciones generales 2026
 
 - Dirección: https://www.cis.es/documents/d/guest/MD3584-zip (enlazado desde la página «Avance de resultados del estudio 3584»).

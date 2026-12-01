@@ -7,6 +7,11 @@ material_master/
 datos/originales/*
 !datos/originales/.gitkeep
 
+# Datos intermedios: se regeneran con los notebooks y scripts. Se publican
+# con cada entrega como adjunto de la versión en GitHub, no en el historial.
+datos/intermedios/*
+!datos/intermedios/.gitkeep
+
 # Credenciales
 .env
 *.key

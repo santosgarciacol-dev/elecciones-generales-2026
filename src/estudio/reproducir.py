@@ -16,7 +16,7 @@ from estudio.indices import (
 )
 from estudio.informe import generar, montar
 from estudio.modelos import ejecutar_h10, h1_cis, h7b, h9
-from estudio.trasvases import validacion_2019_2023
+from estudio.trasvases import municipal_2023_2026, validacion_2019_2023
 
 PASOS = [
     ("Índices de la línea de base 2019-2023", linea_base.main),
@@ -31,6 +31,7 @@ PASOS = [
     ("Exploratorio: volatilidad entre bloques", bloques.main),
     ("Exploratorio: institucionalización e innovación", institucionalizacion.main),
     ("Exploratorio: provisional frente a definitivo (2023)", provisional_definitivo_2023.main),
+    ("Exploratorio: transferencias 2023-2026 por municipio", municipal_2023_2026.main),
     ("Inferencia ecológica 2019-2023 y comparación con el CIS 3420", validacion_2019_2023.main),
     ("Gráficos", figuras.main),
     ("Secciones generadas del informe", generar.main),

@@ -72,3 +72,31 @@ Mandato de Santos: hacer los seis análisis propuestos («hasta acabar las 6, no
    - Pedersen entre versiones: 0,05. Diferencia máxima: 0,02 puntos.
    - Un escaño de Madrid pasa del PSOE al PP con el voto exterior.
    - Implica que los veredictos provisionales de 2026 (H9, H7b) tienen margen de sobra. Algún escaño suelto puede cambiar.
+
+## Exploratorio realizado: avance de H1 y H7a por municipios (03/12/2026)
+
+- **De dónde sale.** Pieza 3 de los análisis con los provisionales. No está pre-registrado. El contraste de H1 y H7a sigue siendo por secciones y con los definitivos.
+- **Qué hace.**
+  - `lphom` 0.3.5-7 con `new_and_exit_voters = "raw"`, una estimación por provincia, y las matrices de votos se suman.
+  - Unidades: 8.130 municipios.
+  - Origen: julio de 2023, definitivos de mesa sumados por municipio, sin CERA.
+  - Destino: noviembre de 2026, provisionales de la web de Interior por municipio, descargados el 02/12/2026.
+  - Código: `src/estudio/trasvases/municipal_2023_2026.py`.
+- **Tratamientos.**
+  - Se quita el 25909 (censo 2026 = 0, mesa sin transmitir).
+  - Usansolo (48916, segregado de Galdakao) se suma a Galdakao (48036).
+  - En 2023, IZQUIERDA = Sumar. En 2026, IZQUIERDA = grupo B «SUMAR+NC» y PP = grupo B «PP+UPN». NC-bc y UPN de 2023 quedan en TERRITORIAL.
+  - Ninguna provincia se agrupa.
+- **Resultado, provisional y sin intervalos:**
+  - H1: proporción de 0,69 (ganancia neta desde la no votación de 1.045.097 votos sobre un aumento neto de Vox de 1.521.112).
+  - H7a: entre 0,37 (TERRITORIAL no cuenta como izquierda) y 0,80 (cuenta entera).
+  - HETe mediano por provincia: 5,5.
+- **Contraste con la encuesta.** La fuente 3584 da 0,37 para H1. La diferencia entre fuentes es justo lo que el pre-registro resuelve exigiendo dos fuentes coincidentes. La encuesta mide intención de voto en octubre de 2026; `lphom` mide saldos entre municipios con supuesto de homogeneidad.
+- **Límites.**
+  - Sin bootstrap.
+  - Unidades grandes, con sesgo de agregación: Madrid y Barcelona son una unidad cada una.
+  - Ceuta y Melilla tienen una sola unidad y su matriz está indeterminada.
+  - TERRITORIAL mezcla grupos de H7.
+  - Hay soluciones de esquina (IZQUIERDA→PSOE = 0 en varias provincias).
+  - Es un análisis de municipios, no de personas.
+- **Estado.** Hecho como exploratorio. No adelanta ningún veredicto.

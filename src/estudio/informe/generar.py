@@ -508,6 +508,36 @@ def exploratorio_bloques():
 """
 
 
+def exploratorio_trasvases_municipal():
+    carpeta = PROCESADOS / "exploratorio" / "trasvases_municipal_2023_2026"
+    r = pd.read_csv(carpeta / "resumen.csv").set_index("medida")["valor"]
+    prop = pd.read_csv(carpeta / "lphom_proporciones.csv", index_col=0)
+    filas_o = [f for f in ["PP", "PSOE", "VOX", "IZQUIERDA", "TERRITORIAL", "OTROS", "BLANCO_NULO",
+                           "ABSTENCION", "NET_ENTRIES"] if f in prop.index]
+    cols = [c for c in ["PP", "PSOE", "VOX", "IZQUIERDA", "TERRITORIAL", "OTROS", "BLANCO_NULO",
+                        "ABSTENCION", "NET_EXITS"] if c in prop.columns]
+    tabla = tabla_markdown(["2023 \\ 2026"] + [ETIQUETAS.get(c, c) for c in cols],
+                           [[ETIQUETAS.get(f, f)] + [numero(100 * prop.loc[f, c]) for c in cols] for f in filas_o])
+
+    def v(clave):
+        return float(r[clave])
+
+    h1 = pd.read_csv(PROCESADOS / "h1" / "fuente_3584.csv").iloc[0]
+    return f"""## Exploratorio: avance de H1 y H7a con los provisionales por municipio
+
+**No pre-registrado.** Inferencia ecológica con `lphom` (opción `raw`, una estimación por provincia) entre julio de 2023 (definitivos, sin voto exterior) y noviembre de 2026 (provisionales), con los {numero(v('municipios'), 0)} municipios como unidades. Sin intervalos de confianza. El contraste pre-registrado de H1 y H7a se hará por secciones con los resultados definitivos.
+
+**Tabla @**
+*Transferencias de voto 2023-2026 estimadas por municipio (% de cada origen)*
+
+{tabla}
+
+{FUENTE_PROV} Filas: opción en 2023; columnas: opción en 2026.
+
+**Lectura.** Con esta matriz, la ganancia neta de Vox desde la no votación equivale a {numero(v('h1_proporcion'), 2)} de su aumento neto de votos, frente a {numero(h1['proporcion'], 2)} en la encuesta preelectoral 3584 (apartado de H1). De los votantes de Sumar en 2023 que no votan a las candidaturas de su grupo en 2026, entre {numero(v('h7a_cota_inferior_sin_territorial'), 2)} y {numero(v('h7a_cota_superior_con_territorial'), 2)} van al PSOE, a la abstención o a partidos de ámbito territorial: la horquilla es amplia porque la categoría territorial reúne candidaturas de grupos distintos. El HETe mediano por provincia es {numero(v('HETe_mediana_provincias'), 2)}. Las dos fuentes de H1 no coinciden, que es justamente lo que el pre-registro resuelve exigiendo dos fuentes concordantes; la estimación por secciones con los definitivos decidirá.
+"""
+
+
 def reproducibilidad():
     filas = [
         ["Participación, fragmentación y desproporcionalidad (línea de base)", "`estudio.indices.linea_base`", "`datos/procesados/indices_2019_2023/nacional.csv`"],
@@ -523,6 +553,7 @@ def reproducibilidad():
         ["Exploratorio: participación por municipio", "`estudio.exploratorio.participacion_municipal`", "`datos/procesados/exploratorio/`"],
         ["Volatilidad entre bloques", "`estudio.indices.bloques`", "`datos/procesados/bloques/`"],
         ["Institucionalización e innovación", "`estudio.indices.institucionalizacion`", "`datos/procesados/serie_historica/institucionalizacion.csv`"],
+        ["Transferencias 2023-2026 por municipio (exploratorio)", "`estudio.trasvases.municipal_2023_2026`", "`datos/procesados/exploratorio/trasvases_municipal_2023_2026/`"],
         ["Provisional frente a definitivo (2023)", "`estudio.exploratorio.provisional_definitivo_2023`", "`datos/procesados/exploratorio/`"],
         ["Gráficos", "`estudio.graficos.figuras`", "`informe/figuras/`"],
         ["Texto y tablas de este informe", "`estudio.informe.generar`", "`informe/generado/`"],
@@ -541,6 +572,7 @@ def main():
         "h1_parcial.md": h1_parcial(),
         "exploratorio_participacion.md": exploratorio_participacion(),
         "exploratorio_bloques.md": exploratorio_bloques(),
+        "exploratorio_trasvases_municipal.md": exploratorio_trasvases_municipal(),
         "validacion_trasvases.md": validacion_trasvases(),
         "reproducibilidad.md": reproducibilidad(),
     }

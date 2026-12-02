@@ -99,13 +99,14 @@ def test_equivalencias_coinciden_con_interior(equivalencias, nacionales):
 
 
 @necesita_zips
-def test_sumar_version_b_suma_sus_seis_antecesores(equivalencias, nacionales):
+def test_sumar_version_b_suma_sus_antecesores(equivalencias, nacionales):
     # En la versión B, el grupo SUMAR de 2019 es la suma de Unidas
-    # Podemos, En Comú Podem, En Común-UP, Más País-Equo, Más País y
-    # Més Compromís.
+    # Podemos, En Comú Podem, En Común-UP, Más País-Equo, Más País,
+    # Més Compromís, Más País-Chunta Aragonesista-Equo y Chunta
+    # Aragonesista (estas dos, añadidas el 02/12/2026).
     grupos = votos_por_grupo(nacionales["201911"], equivalencias, "201911", "b")
     assert grupos["SUMAR"] == (
-        2381960 + 549173 + 188231 + 330345 + 52478 + 176287
+        2381960 + 549173 + 188231 + 330345 + 52478 + 176287 + 23196 + 2000
     )
 
 
@@ -164,6 +165,13 @@ def test_descomposicion_suma_lo_mismo_que_pedersen(equivalencias, nacionales):
 # criterio de Emanuele en ese único caso.
 CRITERIO_EMANUELE_2023 = {"000055": "PDECAT"}
 
+# Emanuele compara los partidos «hasta el 0,1 %» (libro de códigos).
+# Más País-Chunta Aragonesista-Equo (0,096 %) y Chunta Aragonesista
+# (0,008 %) de 2019 están por debajo: él no los empareja con SUMAR.
+# Este estudio sí, por la regla de la versión B (docs/decisiones.md,
+# 02/12/2026). El test aplica su criterio solo a esas dos filas.
+CRITERIO_EMANUELE_2019 = {"000051": "MAS PAIS-CHA-EQUO", "000015": "CHA"}
+
 
 @necesita_zips
 def test_junts_version_b_suma_el_pdecat(equivalencias, nacionales):
@@ -186,7 +194,10 @@ def test_version_b_coincide_con_emanuele(equivalencias, nacionales):
     #   1 % en las dos elecciones: contamos como nuevas o desaparecidas
     #   las candidaturas de menos del 0,1 %, y Emanuele compara solo
     #   hasta el 0,1 %.
-    antes = votos_por_grupo(nacionales["201911"], equivalencias, "201911", "b")
+    antes = votos_por_grupo(
+        nacionales["201911"], equivalencias, "201911", "b",
+        cambios=CRITERIO_EMANUELE_2019,
+    )
     despues = votos_por_grupo(
         nacionales["202307"], equivalencias, "202307", "b",
         cambios=CRITERIO_EMANUELE_2023,

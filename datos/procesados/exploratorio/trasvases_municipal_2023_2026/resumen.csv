@@ -1,0 +1,25 @@
+medida,valor
+etiqueta,"EXPLORATORIO, no pre-registrado; 2026 PROVISIONAL (descarga 02/12/2026)"
+unidades,municipios
+municipios,8130
+municipios_excluidos,1
+provincias,52
+HETe_mediana_provincias,5.54606691539935
+HETe_min,1.68924107902422e-15
+HETe_max,10.4816158886718
+provincias_agrupadas,
+bootstrap,no (sin intervalos: tardaría demasiado)
+h1_entradas_desde_no_votacion,1063492.188994723
+h1_salidas_a_no_votacion,18395.015154312656
+h1_ganancia_neta_no_votacion,1045097.1738404103
+h1_aumento_neto_vox,1521112.0
+h1_proporcion,0.6870612905824228
+h7a_votantes_izquierda_2023,3014744.999999366
+h7a_siguen_izquierda,1803590.4062953442
+h7a_bajas_censo,6676.900934438129
+h7a_denominador,1204477.6927695833
+h7a_a_psoe,395093.7834571522
+h7a_a_territorial,525520.7758343426
+h7a_a_abstencion,45376.100182464645
+h7a_cota_inferior_sin_territorial,0.365693683065892
+h7a_cota_superior_con_territorial,0.8019996262884326

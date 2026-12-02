@@ -1,0 +1,46 @@
+eleccion,cod_cand,siglas,grupo_a,grupo_b,nota
+201904,000096,PSOE,PSOE,PSOE,Mismo partido.
+201904,000083,PP,PP,PP,Mismo partido.
+201904,000022,Cs,CS,CS,Mismo partido.
+201904,000077,PODEMOS-IU-,UP,UP,"Unidas Podemos. A: continúa Unidas Podemos. B: grupo UP con Podemos-EU y Compromís de abril y con Unidas Podemos, Podemos-EU, Más País-Equo, Más País, Més Compromís y Más País-CHA-Equo de noviembre: Equo, que firmó Unidas Podemos en abril, firma Más País-Equo en noviembre (escisión de un partido de la coalición, como continuación). Por comprobar."
+201904,000117,VOX,VOX,VOX,Mismo partido.
+201904,000037,ERC-SOBIRAN,ERC,ERC,Misma candidatura.
+201904,000032,ECP-GUANYEM,ECP,ECP,Misma candidatura.
+201904,000049,JxCAT-JUNTS,JUNTS,JUNTS,Misma candidatura.
+201904,000027,EAJ-PNV,PNV,PNV,Mismo partido.
+201904,000054,PACMA,PACMA,PACMA,Mismo partido.
+201904,000033,EH Bildu,BILDU,BILDU,Misma candidatura.
+201904,000075,PODEMOS-EU-,PODEMOS-EU,UP,Podemos-EU. A: misma candidatura en noviembre. B: grupo UP.
+201904,000020,COMPROMÍS 2,COMPROMIS,UP,"Compromís. A: lo continúa Més Compromís (Compromís con Más País, que no tuvo candidatura en abril). B: grupo UP (Més Compromís une a Compromís con Más País)."
+201904,000015,CCa-PNC,CC,CC,CCa-PNC. A: desaparece (CCa-PNC-NC une dos candidaturas de abril: nueva). B: continúa en CCa-PNC-NC con NCa (fusión).
+201904,000042,FRONT REPUB,FRONT REPUBLICA,FRONT REPUBLICA,No se presenta en noviembre: desaparece en las dos versiones.
+201904,000052,NA+,NA+,NA+,Misma candidatura.
+201904,000012,BNG,BNG,BNG,Mismo partido.
+201904,000090,PRC,PRC,PRC,Mismo partido.
+201904,000104,RECORTES CE,RECORTES CERO,RECORTES CERO,Mismo partido.
+201904,000053,NCa,NCA,CC,Nueva Canarias. A: desaparece. B: continúa en CCa-PNC-NC (fusión).
+201904,000056,PACT,PACT,PACT,No se presenta en la elección siguiente con candidatura identificable: desaparece en las dos versiones. Por comprobar.
+201904,000100,PUM+J,PUM+J,PUM+J,"Menos del 0,1 %: se añade para emparejarla con la de noviembre."
+201911,000094,PSOE,PSOE,PSOE,Mismo partido.
+201911,000083,PP,PP,PP,Mismo partido.
+201911,000116,VOX,VOX,VOX,Mismo partido.
+201911,000078,PODEMOS-IU,UP,UP,Unidas Podemos. A: continúa Unidas Podemos. B: grupo UP.
+201911,000018,Cs,CS,CS,Mismo partido.
+201911,000031,ERC-SOBIRANISTES,ERC,ERC,Misma candidatura.
+201911,000028,ECP-GUANYEM,ECP,ECP,Misma candidatura.
+201911,000041,JxCAT-JUNTS,JUNTS,JUNTS,Misma candidatura.
+201911,000022,EAJ-PNV,PNV,PNV,Mismo partido.
+201911,000046,MÁS PAÍS-EQ,MAS PAIS,UP,Más País-Equo. A: nueva. B: continúa Unidas Podemos (Equo sale de esa coalición por decisión de sus órganos y firma esta; escisión como continuación). Emanuele la trata como nueva. Por comprobar.
+201911,000029,EH Bildu,BILDU,BILDU,Misma candidatura.
+201911,000020,CUP-PR,CUP,CUP,CUP-Per la Ruptura: no se presentó en abril. Nueva en las dos versiones.
+201911,000055,PACMA,PACMA,PACMA,Mismo partido.
+201911,000074,PODEMOS-EU,PODEMOS-EU,UP,Podemos-EU. A: continúa Podemos-EU. B: grupo UP.
+201911,000048,MÉS COMPROM,COMPROMIS,UP,Més Compromís. A: continúa Compromís. B: grupo UP.
+201911,000013,CCa-PNC-NC,CC,CC,CCa-PNC-NC. A: nueva. B: continúa la suma de CCa-PNC y NCa.
+201911,000010,BNG,BNG,BNG,Mismo partido.
+201911,000053,NA+,NA+,NA+,Misma candidatura.
+201911,000088,PRC,PRC,PRC,Mismo partido.
+201911,000043,MÁS PAÍS,MAS PAIS,UP,Más País: la coalición Más País-Equo con otra denominación en algunas provincias (decisión del 02/12/2026). A: nueva (grupo de Más País-Equo). B: grupo UP.
+201911,000101,RECORTES CERO-GV,RECORTES CERO,RECORTES CERO,Mismo partido.
+201911,000098,PUM+J,PUM+J,PUM+J,Mismo partido.
+201911,000051,M PAÍS-CHA-,MAS PAIS,UP,"Más País-Chunta Aragonesista-Equo. Menos del 0,1 %: se añade por la regla de la versión B, como en la tabla de 2019 a 2023. A: grupo de Más País-Equo (nueva). B: grupo UP."

@@ -1,0 +1,42 @@
+eleccion,cod_cand,siglas,grupo_a,grupo_b,nota
+201512,903316,PP,PP,PP,Mismo partido.
+201512,903484,PSOE,PSOE,PSOE,Mismo partido.
+201512,901079,C's,CS,CS,Mismo partido.
+201512,903736,PODEMOS,PODEMOS,UP,A: desaparece (Unidos Podemos es una coalición nueva que une Podemos e IU-UPeC). B: grupo UP: continúa en Unidos Podemos (fusión).
+201512,905033,EN COMÚ,ECP,ECP,En Comú Podem: misma confluencia en 2016.
+201512,904850,IU-UPeC,IU,UP,IU-UPeC. A: desaparece. B: grupo UP (fusión en Unidos Podemos; EUPV entra en la candidatura valenciana). Por comprobar.
+201512,905008,PODEMOS-COM,PODEMOS-COM,UP,"Compromís-Podemos-És el moment. A: la continúa Compromís-Podemos-EUPV (A la valenciana), la misma confluencia con EUPV. B: grupo UP (EUPV iba en IU-UPeC en 2015). Por comprobar."
+201512,905063,ERC-CATSI,ERC,ERC,Misma candidatura.
+201512,904991,DL,CDC,CDC,"Democràcia i Llibertat. A y B: la continúa CDC, que se presenta con su propio nombre. Por comprobar."
+201512,901533,EAJ-PNV,PNV,PNV,Mismo partido.
+201512,905041,PODEMOS-En,EN MAREA,EN MAREA,En Marea: misma confluencia en 2016 (Podemos-En Marea-Anova-EU).
+201512,902744,PACMA,PACMA,PACMA,Mismo partido.
+201512,901528,EH Bildu,BILDU,BILDU,Misma candidatura.
+201512,904475,UPYD,UPYD,UPYD,Mismo partido.
+201512,904744,CCa-PNC,CC,CC,Misma candidatura.
+201512,905026,NÓS,BNG,BNG,Nós-Candidatura Galega. A y B: la continúa BNG-Nós.
+201512,904223,unio.cat,UNIO,UNIO,Unió no se presenta en 2016: desaparece en las dos versiones.
+201512,904688,VOX,VOX,VOX,Mismo partido.
+201512,904911,RECORTES CE,RECORTES CERO,RECORTES CERO,Mismo partido.
+201512,904976,MÉS,MES,UP,"Més per Mallorca: en 2016 va con Podemos e IU en Baleares (Units Podem Més), dentro de la candidatura de Unidos Podemos. Por comprobar. A: desaparece. B: grupo UP (fusión)."
+201512,902816,PCPE,PCPE,PCPE,Mismo partido.
+201512,904720,GBAI,GBAI,GBAI,"Misma candidatura en 2016 (0,06 %)."
+201606,000068,PP,PP,PP,Mismo partido.
+201606,000077,PSOE,PSOE,PSOE,Mismo partido.
+201606,000059,PODEMOS-IU-EQUO,UP,UP,"Unidos Podemos (Podemos, IU, Equo y otros). A: nueva (confluencia que une Podemos e IU-UPeC). B: grupo UP (fusión)."
+201606,000013,C's,CS,CS,Mismo partido.
+201606,000022,ECP,ECP,ECP,En Comú Podem.
+201606,000055,PODEMOS-COM,PODEMOS-COM,UP,Compromís-Podemos-EUPV (A la valenciana). A: continúa Compromís-Podemos-És el moment. B: grupo UP. Por comprobar.
+201606,000025,ERC-CATSÍ,ERC,ERC,Misma candidatura.
+201606,000010,CDC,CDC,CDC,A y B: continúa Democràcia i Llibertat.
+201606,000056,PODEMOS-EN MAREA-ANOVA-EU,EN MAREA,EN MAREA,Podemos-En Marea-Anova-EU: continúa En Marea.
+201606,000016,EAJ-PNV,PNV,PNV,Mismo partido.
+201606,000041,PACMA,PACMA,PACMA,Mismo partido.
+201606,000023,EH Bildu,BILDU,BILDU,Misma candidatura.
+201606,000007,CCa-PNC,CC,CC,Misma candidatura.
+201606,000081,RECORTES CERO-GRUPO VERDE,RECORTES CERO,RECORTES CERO,Mismo partido.
+201606,000093,UPyD,UPYD,UPYD,Mismo partido.
+201606,000094,VOX,VOX,VOX,Mismo partido.
+201606,000005,BNG-NÓS,BNG,BNG,BNG-Nós: continúa Nós-Candidatura Galega.
+201606,000049,PCPE,PCPE,PCPE,Mismo partido.
+201606,000030,GBAI,GBAI,GBAI,"Menos del 0,1 %: se añade para emparejarla con la de 2015."

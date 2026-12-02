@@ -1,0 +1,49 @@
+eleccion,cod_cand,siglas,grupo_a,grupo_b,nota
+200803,000225,P.S.O.E.,PSOE,PSOE,Mismo partido.
+200803,000209,P.P.,PP,PP,"A: continúa el PP. B: grupo con el PAR, que en 2011 va en la candidatura del PP en Aragón. Por comprobar."
+200803,000116,I.U.,IU,IU,"A: la continúa IU-LV. B: grupo con CHA, que en 2011 va en IU-LV en Aragón. Por comprobar."
+200803,000061,CiU,CIU,CIU,Mismo partido.
+200803,000084,EAJ-PNV,PNV,PNV,Mismo partido.
+200803,000271,UPyD,UPYD,UPYD,Mismo partido.
+200803,000076,ESQUERRA,ERC,ERC,Mismo partido.
+200803,000026,B.N.G.,BNG,BNG,Mismo partido.
+200803,000050,CC-PNC,CC,CC,CC-PNC. A: desaparece (CC-NC-PNC une dos candidaturas de 2008: nueva). B: continúa en CC-NC-PNC con NC-CCN (fusión).
+200803,000049,CA,PA,PA,Coalición Andalucista. A y B: la continúa el PA. Por comprobar.
+200803,000152,NA-BAI,NA-BAI,ABERTZALE,"Nafarroa Bai. En 2011 se divide: el PNV y otros forman Geroa Bai; Aralar y EA van en Amaiur. Por comprobar. A: desaparece. B: grupo con EA, Aralar, Amaiur y Geroa Bai."
+200803,000083,EA,EA,ABERTZALE,"A: desaparece (en 2011 va en Amaiur, coalición nueva). B: grupo ABERTZALE (fusión). Por comprobar."
+200803,000044,C's,CS,CS,No se presenta en 2011: desaparece en las dos versiones.
+200803,000162,PACMA,PACMA,PACMA,Mismo partido.
+200803,000135,VERDES,VERDES,VERDES,No se presenta en la elección siguiente con candidatura identificable: desaparece en las dos versiones. Por comprobar.
+200803,000164,PAR,PAR,PP,En 2011 va en la candidatura del PP en Aragón. Por comprobar. A: desaparece. B: continúa en el PP (fusión).
+200803,000038,CHA,CHA,IU,En 2011 va en IU-LV en Aragón. Por comprobar. A: desaparece. B: continúa en IU-LV (fusión).
+200803,000155,NC-CCN,NC,CC,A: desaparece. B: continúa en CC-NC-PNC con CC-PNC (fusión).
+200803,000144,LV-GV,LV-GV,LV-GV,"Misma sigla en 2011 (0,001 %)."
+200803,000021,aralar,ARALAR,ABERTZALE,A: desaparece (en 2011 va en Amaiur). B: grupo ABERTZALE (fusión). Por comprobar.
+200803,000024,BLOC-IDPV-EV-EE,COMPROMIS,COMPROMIS,"BLOC-IDPV-EV-EE. A y B: la continúa Compromís-Q: la misma coalición (Bloc, Iniciativa y Els Verds) con otro nombre y con Equo, que no tuvo candidatura propia en 2008. Por comprobar."
+200803,000273,UNITAT PER LES ILLES,PSM,PSM,No se presenta en la elección siguiente con candidatura identificable: desaparece en las dos versiones. Por comprobar.
+200803,000040,CENB,CENB,CENB,No se presenta en la elección siguiente con candidatura identificable: desaparece en las dos versiones.
+200803,000252,PUM+J,PUM+J,PUM+J,"Menos del 0,1 %: se añade para emparejarla con la de 2011."
+200803,000175,P.C.P.E.,PCPE,PCPE,"Menos del 0,1 %: se añade para emparejarla con la de 2011."
+200803,000247,PxCat,PXC,PXC,"Plataforma per Catalunya. Menos del 0,1 %: se añade para emparejarla con la de 2011."
+201111,000128,PP,PP,PP,A: continúa el PP. B: continúa el PP junto con el PAR.
+201111,000137,PSOE,PSOE,PSOE,Mismo partido.
+201111,000088,IU-LV,IU,IU,"Izquierda Unida-Los Verdes (con CHA en Aragón). Por comprobar. A: continúa IU (tronco, misma marca). B: continúa la suma de IU y CHA."
+201111,000168,UPyD,UPYD,UPYD,Mismo partido.
+201111,000026,CiU,CIU,CIU,Mismo partido.
+201111,000003,AMAIUR,AMAIUR,ABERTZALE,"Amaiur: coalición de EA, Aralar, Alternatiba e independientes de la izquierda abertzale. Por comprobar. A: nueva (coalición que une candidaturas de 2008). B: grupo ABERTZALE."
+201111,000054,EAJ-PNV,PNV,PNV,Mismo partido.
+201111,000045,ESQUERRA,ERC,ERC,Mismo partido.
+201111,000039,EQUO,EQUO,EQUO,Equo: partido fundado en 2011. No se presentó en la elección anterior con candidatura identificable: nuevo en las dos versiones.
+201111,000014,BNG,BNG,BNG,Mismo partido.
+201111,000024,CC-NC-PNC,CC,CC,CC-NC-PNC. A: nueva. B: continúa la suma de CC-PNC y NC-CCN.
+201111,000012,COMPROMÍS-Q,COMPROMIS,COMPROMIS,Compromís-Q. A y B: continúa BLOC-IDPV-EV-EE. Por comprobar.
+201111,000107,PACMA,PACMA,PACMA,Mismo partido.
+201111,000060,FAC,FAC,FAC,Foro de Ciudadanos (Foro Asturias): creado en 2011 por un dirigente que sale del PP. Nuevo en las dos versiones (libro de códigos).
+201111,000040,Eb,EB,EB,Escaños en Blanco. No se presentó en la elección anterior con candidatura identificable: nuevo en las dos versiones. Por comprobar.
+201111,000106,PA,PA,PA,A y B: continúa la Coalición Andalucista. Por comprobar.
+201111,000149,PxC,PXC,PXC,Mismo partido.
+201111,000132,P.R.C.,PRC,PRC,Partido Regionalista de Cantabria: no se presentó en 2008. Nuevo en las dos versiones.
+201111,000061,GBAI,GBAI,ABERTZALE,"Geroa Bai: PNV de Navarra, Atarrabia y otros; continúa parte de Nafarroa Bai. Por comprobar. A: nueva. B: grupo ABERTZALE."
+201111,000150,PUM+J,PUM+J,PUM+J,Mismo partido.
+201111,000110,P.C.P.E.,PCPE,PCPE,Mismo partido.
+201111,000099,LV-GV,LV-GV,LV-GV,"Misma sigla que en 2008. Menos del 0,1 %: se añade para emparejarla."

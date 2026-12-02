@@ -75,9 +75,9 @@ De dónde sale cada dato, cuándo se descargó y qué contiene. Los ficheros est
 - Dirección: https://www.cis.es/documents/d/guest/MD3584-zip (enlazado desde la página «Avance de resultados del estudio 3584»).
 - Descarga: 30/11/2026. Fichero `MD3584.zip`, 16.155.019 bytes, SHA-256 `141512b1263f4b2bc7ac687b8e210d0fe940146ff0c42c8d89ff94075bb5f5cb`.
 - Contenido del ZIP: `codigo3584.pdf`, `DA3584` (datos en ancho fijo), `ES3584` (sintaxis de SPSS), `FT3584.pdf` (ficha técnica), `cues3584.pdf` (cuestionario), `3584.sav` (datos en SPSS), `3584_csv.zip` (datos en CSV).
-- Leído hasta ahora: cuestionario, ficha técnica y sintaxis. Los ficheros de datos no se han abierto (ver `docs/preregistro.md`, sección 1).
+- Leído hasta el 30/11/2026: cuestionario, ficha técnica y sintaxis (ver `docs/preregistro.md`, sección 1). El 02/12/2026 se abrió el fichero de datos `DA3584` para contrastar H10, leyendo solo provincia, edad, peso y la pregunta P6 (`src/estudio/leer/cis.py`, `leer_3584`). Variables y reglas fijadas antes de abrirlo: `docs/decisiones.md`, entrada «H10: detalles de cálculo».
 - Ficha técnica: entrevista telefónica (CATI), 45.074 entrevistas realizadas, del 7 al 30 de octubre de 2026. Muestra no proporcional por provincia (mínimo 300). Pesos: `PESO`, `PESOCCAA` y `PESOPROV`, con ajuste por estudios.
-- Uso y redistribución de los microdatos: por comprobar en las condiciones del CIS antes de publicar nada derivado.
+- Uso y redistribución de los microdatos: condiciones generales de reutilización del CIS (ver la entrada siguiente).
 
 ## CIS, estudios 3420 (postelectoral 2023) y 3269 (postelectoral noviembre 2019)
 
@@ -86,3 +86,56 @@ De dónde sale cada dato, cuándo se descargó y qué contiene. Los ficheros est
   - 3269: https://www.cis.es/estudios/barometro-de-diciembre-2019.-postelectoral-elecciones-generales-2019
 - 3420: entrevista telefónica (CATI), 10.101 entrevistas, del 1 al 12 de septiembre de 2023.
 - 3269: entrevista personal en el domicilio (CAPI), 4.804 entrevistas, del 29 de noviembre al 19 de diciembre de 2019.
+- Microdatos descargados el 02/12/2026 con el navegador (el CIS pide un formulario con datos del solicitante, que rellenó Santos), en `datos/originales/cis/`, fuera de git. Cada carpeta tiene un `LEEME.md` con la URL, las variables y sus categorías.
+  - 3420: `MD3420.zip`, 4.810.509 bytes, SHA-256 `26c06cd379b1742da029845effdeaf1ed8eccba14734b177e13c9b860c3dbb2b`. Última actualización según el CIS: 07-11-2023. Pesos: `PESO` y `PESOCCAA`; no hay peso provincial.
+  - 3269: `MD3269.zip`, 1.649.928 bytes, SHA-256 `13402e9f94487d5f5af3bb2e4239a70739c164c464be0749dcd31929fe1d40f6`. Última actualización: por confirmar en la web del CIS (las fechas internas del ZIP son de 2020). Peso: `PESO`; no hay `PESOCCAA` ni peso provincial.
+- Abiertos: del 3420, los datos de las variables de la validación de 2019→2023 (provincia, voto de 2023, recuerdo de 2019 y peso; `src/estudio/leer/cis.py`). Del 3269, solo la sintaxis, el cuestionario y la ficha técnica.
+- Condiciones de uso (Condiciones de reutilización de datos del CIS, https://www.cis.es/es/condiciones-reutilizaci%C3%B3n-datos-del-cis, consultadas el 02/12/2026): reutilización libre, comercial y no comercial, incluidos los datos en bruto, citando «Origen de los datos: Centro de Investigaciones Sociológicas» y la fecha de la última actualización, sin desnaturalizar la información y sin sugerir que el CIS apoya el uso. Cita literal en `datos/originales/cis/3420/LEEME.md`.
+
+## Interior, resultados provisionales de 2023 (copias del Wayback Machine)
+
+- 18 respuestas JSON de la web de resultados provisionales `resultados.generales23j.es` (ya cerrada), recuperadas el 02/12/2026 del archivo de internet sin modificar, en `datos/originales/interior/congreso_202307_provisional_wayback/`. `MANIFIESTO.tsv` da la URL original, la de la captura, la fecha, los bytes y el SHA-256 de cada fichero.
+- Solo el total nacional está al 100 % escrutado (`getScopeDataTopPartidosGanadores`, nivel 1, con 103 candidaturas). No hay ninguna provincia completa. Varios ficheros están comprimidos (gzip o brotli; ver `LEEME.md`).
+- Uso: probar el lector de los provisionales de 2026 contra los definitivos de 2023 (solo a nivel nacional).
+
+## Interior, resultados provisionales de 2026
+
+- Respuestas JSON de la web oficial de resultados (https://resultados.29neleccionesgenerales.es), descargadas sin modificar el 02/12/2026 entre las 21:33:58 y las 21:34:30 UTC con el navegador, por la sesión de escritorio con autorización de Santos. Carpeta `datos/originales/interior/congreso_202611_provisional/` (fuera de git): paquete original `provisionales_2026_paquete.json` (111.412.605 bytes, SHA-256 `506c2aa10035eff2919be04b52b277d49860aa3e62383278ddaeed819b16b41b`), las respuestas separadas en `json/` y `MANIFIESTO.tsv` con la URL, la hora, el tamaño y el SHA-256 de cada una.
+- Contenido: lista de candidaturas sin votos; España, 19 comunidades y 52 provincias; municipios de cada provincia; distritos de siete municipios. Sin voto exterior (CERA). Escrutinio provisional final: 99,99 % de las mesas (`docs/decisiones.md`, 02/12/2026).
+- Uso: según la regla de provisionales y definitivos (`docs/decisiones.md`), con la etiqueta «provisional». Condiciones: «Origen de los datos: Ministerio del Interior».
+
+## BOE, candidaturas proclamadas de 2026
+
+- BOE-A-2026-23103 (BOE de 3 de noviembre de 2026), candidaturas proclamadas para las elecciones al Congreso de los Diputados y al Senado convocadas por el Real Decreto 806/2026: https://www.boe.es/buscar/doc.php?id=BOE-A-2026-23103. Consultado el 02/12/2026 para la tabla de equivalencias de 2023 a 2026 (534 candidaturas proclamadas al Congreso y 21 no proclamadas).
+
+## Prensa, coaliciones de las elecciones de 2026
+
+- Composición de las coaliciones registradas ante la Junta Electoral Central, según EFE y Europa Press (17 y 18/10/2026), consultada el 02/12/2026 porque los pactos oficiales no se pudieron leer: https://www.infobae.com/espana/agencias/2026/10/17/nueve-coaliciones-se-registran-ante-la-jec-para-las-elecciones-del-29n/ ; https://www.galiciapress.es/articulo/politica/2026-10-17/6055565-registradas-jec-nueve-coaliciones-electorales-congreso-tres-senado-cuatro-autonomicas ; https://www.democrata.es/politica/nueve-coaliciones-se-inscriben-en-la-jec-para-las-generales-dos-al-congreso-tres-al-senado-y-cuatro-autonomicas/
+- Frente Amplio como relevo de Sumar: https://www.elsaltodiario.com/partidos-politicos/nuevo-sumar-se-llamara-frente-amplio-espera-presentar-candidato-tres-semanas (25/09/2026). La CUP no se presenta: https://www.democrata.es/politica/ampliacion-la-militancia-de-la-cup-avala-no-concurrir-al-29n-con-un-68-9-de-apoyos/
+- Son fuentes secundarias. Pendiente: comprobarlas con los pactos oficiales de la JEC.
+
+## Interior, estructura de la web de resultados de 2026 (sin resultados)
+
+- Web oficial: https://resultados.29neleccionesgenerales.es. Guardados el 02/12/2026 en `datos/originales/interior/congreso_202611_estructura/`: la configuración (`2026_getConfig.json`) y la lista de territorios (`2026_getNomenclator_v14.json`, 15.328.873 bytes, SHA-256 `a6693fcca226fd8d6ad9a0173032bc5874a2b549c06914b57e253191e951fb4b`). Ninguno contiene votos, escaños ni escrutinio.
+- El nomenclátor se guardó desde el navegador con el texto ya descomprimido: el contenido es el que sirve la web, pero los bytes pueden no coincidir con la respuesta original.
+- La web rechaza las consultas automáticas (403); desde el navegador funciona. El área de descargas de Infoelectoral todavía no tiene las generales de 2026 (comprobado el 02/12/2026).
+
+## INE, Censo anual de población, 1 de enero de 2026: población por municipio y edad
+
+- **Tablas:** «Población por sexo y edad (grupos quinquenales)» de la operación 463, una por provincia (69097 a 69297, 69345 y 65042).
+- **Descarga:** 03/12/2026, con la API Tempus3 del INE (`servicios.ine.es/wstempus/js/ES/DATOS_TABLA/{tabla}`).
+- **Carpeta:** `datos/originales/ine/padron_municipal_edad/`. URL, bytes y SHA-256 de cada fichero en su LEEME.
+- **Uso:** variable de interés de la sensibilidad municipal de H2.
+- **Condiciones de uso del INE:** el texto exacto, por comprobar.
+
+## INE, cartografía digitalizada de secciones censales a 1 de enero de 2025
+
+- **Fichero:** https://www.ine.es/prodyser/cartografia/seccionado_2025.zip, 60.298.555 bytes, SHA-256 `55c9da7e34d3bb3cb725400c35b58e72f4db2ea8321ef91237a89e708d2dbcc4`. Descargado el 03/12/2026.
+- **Ubicación:** `datos/originales/cartografia/`, con LEEME.
+- **Por qué esta:** la del Censo 2021 (`Cartografia_secc.zip`) da 404.
+- **Uso:** mapas exploratorios, con contornos municipales obtenidos uniendo las secciones de cada municipio.
+
+## INE, Atlas de Distribución de Renta de los Hogares, edición de 2024 (datos de 2015 a 2024)
+
+- **Ficheros:** tablas 30824 (renta) y 30832 (demográficos), descargadas el 02/12/2026.
+- **Ubicación:** `datos/originales/ine/adrh_2024/`. URL, bytes y SHA-256 en su LEEME.

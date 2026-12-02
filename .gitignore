@@ -27,3 +27,6 @@ __pycache__/
 # Editores
 .idea/
 .vscode/
+
+# Trabajo propio anterior de Santos (TFG), solo como referencia de formato
+referencia_tfg/

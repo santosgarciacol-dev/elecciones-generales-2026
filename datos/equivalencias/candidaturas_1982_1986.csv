@@ -1,0 +1,57 @@
+eleccion,cod_cand,siglas,grupo_a,grupo_b,nota
+198210,000077,PSOE,PSOE,PSOE,Mismo partido.
+198210,000005,AP-PDP,AP,AP,"AP-PDP. A y B: la continúa Coalición Popular (AP-PDP-PL), la misma coalición con el PL, que no tuvo candidatura propia en 1982."
+198210,000081,UCD,UCD,UCD,UCD se disuelve en 1983 sin escisión formal: desaparece en las dos versiones.
+198210,000055,PCE,PCE,PCE,"A y B: la continúa Izquierda Unida, coalición encabezada por el PCE con partidos que no tuvieron candidatura propia con el 0,1 % en 1982 (PASOC, IR y otros). Por comprobar."
+198210,000018,CIU,CIU,CIU,Mismo partido.
+198210,000015,CDS,CDS,CDS,Mismo partido.
+198210,000020,EAJ-PNV,PNV,PNV,Mismo partido.
+198210,000034,HB,HB,HB,Misma candidatura.
+198210,000026,ERC,ERC,ERC,Mismo partido.
+198210,000033,FN,FN,FN,Fuerza Nueva se disuelve en noviembre de 1982. No se presenta en la elección siguiente con candidatura identificable: desaparece en las dos versiones.
+198210,000078,PST,PST,PST,Mismo partido.
+198210,000021,EE,EE,EE,Mismo partido.
+198210,000071,PSA-PA,PA,PA,PSA-PA: pasa a llamarse Partido Andalucista (PA). Mismo partido.
+198210,000054,PCC,PCC,PCC,"Misma sigla en 1986 (0,28 %)."
+198210,000010,B-PSG,BNG,BNG+EG,"Bloque-PSG. El PSG sale y se une a EG (PSG-EG). A: lo continúa el BNG (parte principal). B: grupo con EG, BNG y PSG-EG. Por comprobar."
+198210,000085,UPC,UPC,UPC,No se presenta en la elección siguiente con candidatura identificable: desaparece en las dos versiones. Por comprobar.
+198210,000048,NE,NE,NE,No se presenta en la elección siguiente con candidatura identificable: desaparece en las dos versiones.
+198210,000080,SE,SE,SE,No se presenta en la elección siguiente con candidatura identificable: desaparece en las dos versiones.
+198210,000027,EU,EU-1982,EU-1982,"Misma sigla en 1986 (0,08 %). Por comprobar."
+198210,000061,PCOE,PCOE,PCOE,No se presenta en la elección siguiente con candidatura identificable: desaparece en las dos versiones.
+198210,000013,CC,CC-1982,CC-1982,No se presenta en la elección siguiente con candidatura identificable: desaparece en las dos versiones.
+198210,000082,UCE,UCE,UCE,Misma sigla en 1986.
+198210,000056,PCE (M-L),PCEML,PCEML,No se presenta en la elección siguiente con candidatura identificable: desaparece en las dos versiones.
+198210,000022,EG,EG,BNG+EG,Esquerda Galega. En 1986 se presenta como PSG-EG tras unirse al PSG. A: desaparece (PSG-EG une partes de dos candidaturas de 1982: nueva). B: grupo BNG+EG. Por comprobar.
+198210,000031,FE-JONS,FE-JONS,FE-JONS,"FE de las JONS. Menos del 0,1 %: se añade para emparejarla con la de 1986."
+198210,000087,UPV,UPV,UPV,"Unitat del Poble Valencià. Menos del 0,1 %: se añade para emparejarla con la de 1986."
+198606,000060,PSOE,PSOE,PSOE,Mismo partido.
+198606,000009,AP-PDP-PL,AP,AP,Coalición Popular (AP-PDP-PL). A y B: continúa AP-PDP.
+198606,000015,CDS,CDS,CDS,Mismo partido.
+198606,000017,CIU,CIU,CIU,Mismo partido.
+198606,000030,IU,PCE,PCE,Izquierda Unida. A y B: continúa el PCE (ver la fila del PCE de 1982). Por comprobar.
+198606,000021,EAJ-PNV,PNV,PNV,Mismo partido.
+198606,000028,HB,HB,HB,Misma candidatura.
+198606,000035,MUC,MUC,MUC,"Mesa para la Unidad de los Comunistas: nueva en las dos versiones (libro de códigos de Emanuele, nota sobre España)."
+198606,000050,PRD,PRD,PRD,"Partido Reformista Democrático: nuevo en las dos versiones (libro de códigos de Emanuele, nota sobre España)."
+198606,000022,EE,EE,EE,Mismo partido.
+198606,000036,PA,PA,PA,Mismo partido.
+198606,000025,ERC,ERC,ERC,Mismo partido.
+198606,000016,CG,CG,CG,Coalición Galega. No se presentó en la elección anterior con candidatura identificable: nuevo en las dos versiones.
+198606,000062,PST,PST,PST,Mismo partido.
+198606,000039,PAR,PAR,PAR,En 1982 iba en coalición con AP-PDP en Aragón y no tuvo candidatura propia. Por comprobar. Nuevo en las dos versiones.
+198606,000007,AIC,AIC,AIC,Agrupaciones Independientes de Canarias. No se presentó en la elección anterior con candidatura identificable: nuevo en las dos versiones.
+198606,000068,UV,UV,UV,Unió Valenciana. En 1982 iba en coalición con AP-PDP. Por comprobar. Nuevo en las dos versiones.
+198606,000040,PCC,PCC,PCC,Misma sigla que en 1982.
+198606,000058,PSG-EG,PSG-EG,BNG+EG,PSG-Esquerda Galega. A: nuevo. B: grupo BNG+EG. Por comprobar.
+198606,000027,FE-JONS,FE-JONS,FE-JONS,Misma sigla que en 1982.
+198606,000064,UCE,UCE,UCE,Misma sigla que en 1982.
+198606,000067,UPV,UPV,UPV,Misma sigla que en 1982.
+198606,000001,AC-INC,AC-INC,AC-INC,No se presentó en la elección anterior con candidatura identificable: nuevo en las dos versiones. Por comprobar.
+198606,000033,LV,LV,LV,Los Verdes. No se presentó en la elección anterior con candidatura identificable: nuevo en las dos versiones.
+198606,000012,AV,AV,AV,No se presentó en la elección anterior con candidatura identificable: nuevo en las dos versiones. Por comprobar.
+198606,000069,VERDE,VERDE,VERDE,No se presentó en la elección anterior con candidatura identificable: nuevo en las dos versiones.
+198606,000066,UPR,UPR,UPR,No se presentó en la elección anterior con candidatura identificable: nuevo en las dos versiones. Por comprobar.
+198606,000013,BNG,BNG,BNG+EG,Bloque Nacionalista Galego. A: continúa B-PSG. B: grupo BNG+EG.
+198606,000048,POSI,POSI,POSI,No se presentó en la elección anterior con candidatura identificable: nuevo en las dos versiones.
+198606,000026,EU,EU-1982,EU-1982,Misma sigla que en 1982. Por comprobar.

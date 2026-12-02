@@ -1,0 +1,42 @@
+eleccion,cod_cand,siglas,grupo_a,grupo_b,nota
+201606,000068,PP,PP,PP,"A: continúa el PP. B: grupo con Navarra Suma, que en 2019 continúa la lista UPN-PP de 2016 en Navarra (UPN iba en la candidatura del PP). Por comprobar."
+201606,000077,PSOE,PSOE,PSOE,Mismo partido.
+201606,000059,PODEMOS-IU-EQUO,UP,UP,"Unidos Podemos. A: la continúa Unidas Podemos. B: grupo UP con Compromís-Podemos-EUPV y Podemos-En Marea de 2016, y con Unidas Podemos, Compromís, Podemos-EU y En Marea de 2019 (escisión de las confluencias)."
+201606,000013,C's,CS,CS,Mismo partido.
+201606,000022,ECP,ECP,ECP,En Comú Podem: misma confluencia en 2019 (ECP-Guanyem el canvi).
+201606,000055,PODEMOS-COM,COMPROMIS,UP,Compromís-Podemos-EUPV. En 2019 Compromís va solo y Podemos y EUPV van en Unidas Podemos. A: la continúa Compromís (parte principal de la confluencia). Por comprobar. B: grupo UP (escisión).
+201606,000025,ERC-CATSÍ,ERC,ERC,A y B: la continúa ERC-Sobiranistes.
+201606,000010,CDC,JUNTS,JUNTS,"CDC (desde 2016, PDeCAT). A y B: la continúa JxCAT-JUNTS, coalición del PDeCAT con Junts per Catalunya, sin candidatura propia en 2016. Por comprobar."
+201606,000056,PODEMOS-EN MAREA-ANOVA-EU,PODEMOS-EU,UP,Podemos-En Marea-Anova-EU. En 2019 Podemos y EU van juntos (Podemos-EU) y En Marea va sola. A: la continúa Podemos-EU (la candidatura con los partidos que aportan la mayor parte del voto). Por comprobar. B: grupo UP (escisión).
+201606,000016,EAJ-PNV,PNV,PNV,Mismo partido.
+201606,000041,PACMA,PACMA,PACMA,Mismo partido.
+201606,000023,EH Bildu,BILDU,BILDU,Misma candidatura.
+201606,000007,CCa-PNC,CC,CC,Misma candidatura.
+201606,000081,RECORTES CERO-GRUPO VERDE,RECORTES CERO,RECORTES CERO,Mismo partido.
+201606,000093,UPyD,UPYD,UPYD,No se presenta en abril de 2019: desaparece en las dos versiones.
+201606,000094,VOX,VOX,VOX,Mismo partido.
+201606,000005,BNG-NÓS,BNG,BNG,BNG-Nós. A y B: lo continúa el BNG.
+201606,000049,PCPE,PCPE,PCPE,Mismo partido.
+201904,000096,PSOE,PSOE,PSOE,Mismo partido.
+201904,000083,PP,PP,PP,A: continúa el PP. B: continúa el PP junto con Navarra Suma.
+201904,000022,Cs,CS,CS,Mismo partido.
+201904,000077,PODEMOS-IU-,UP,UP,"Unidas Podemos (Podemos, IU, Equo y otros). A: continúa Unidos Podemos. B: grupo UP."
+201904,000117,VOX,VOX,VOX,Mismo partido.
+201904,000037,ERC-SOBIRAN,ERC,ERC,ERC-Sobiranistes. A y B: continúa ERC-Catalunya Sí.
+201904,000032,ECP-GUANYEM,ECP,ECP,ECP-Guanyem el canvi: continúa En Comú Podem.
+201904,000049,JxCAT-JUNTS,JUNTS,JUNTS,JxCAT-JUNTS. A y B: continúa CDC/PDeCAT.
+201904,000027,EAJ-PNV,PNV,PNV,Mismo partido.
+201904,000054,PACMA,PACMA,PACMA,Mismo partido.
+201904,000033,EH Bildu,BILDU,BILDU,Misma candidatura.
+201904,000075,PODEMOS-EU-,PODEMOS-EU,UP,Podemos-EU (Galicia). A: continúa Podemos-En Marea-Anova-EU. B: grupo UP. Por comprobar.
+201904,000020,COMPROMÍS 2,COMPROMIS,UP,Compromís en solitario. A: continúa Compromís-Podemos-EUPV. B: grupo UP. Por comprobar.
+201904,000015,CCa-PNC,CC,CC,CCa-PNC: misma coalición.
+201904,000042,FRONT REPUB,FRONT REPUBLICA,FRONT REPUBLICA,Front Republicà. No se presentó en la elección anterior con candidatura identificable: nuevo en las dos versiones.
+201904,000052,NA+,NA+,PP,"Navarra Suma (UPN, PP y Cs en Navarra). A: nueva. B: continúa el PP, porque en 2016 UPN y PP se presentaron juntos dentro de la candidatura del PP. Cs se trata como socio menor y no une grupos, como en la tabla de 2019 a 2023. Por comprobar."
+201904,000012,BNG,BNG,BNG,Mismo partido.
+201904,000090,PRC,PRC,PRC,Partido Regionalista de Cantabria: no se presentó en 2016. Nuevo en las dos versiones.
+201904,000104,RECORTES CE,RECORTES CERO,RECORTES CERO,Mismo partido.
+201904,000053,NCa,NCA,NCA,"Nueva Canarias en solitario; en 2016 fue en la lista del PSOE en Las Palmas. Por comprobar. Nueva en las dos versiones (no se une al PSOE, como en la tabla de 2011 a 2015)."
+201904,000056,PACT,PACT,PACT,No se presentó en la elección anterior con candidatura identificable: nuevo en las dos versiones. Por comprobar.
+201904,000036,EN MAREA,EN MAREA,UP,"En Marea en solitario. Menos del 0,1 %: se añade por la regla de la versión B. A: nueva (escisión). B: grupo UP (escisión)."
+201904,000063,PCPE,PCPE,PCPE,"Menos del 0,1 %: se añade para emparejarla con la de 2016."

@@ -1,0 +1,14 @@
+cff-version: 1.2.0
+message: "Si usas este estudio o su código, cítalo así."
+title: "¿Fue el 29-N una elección crítica? Participación, volatilidad y divisiones del voto en las elecciones generales de 2026"
+authors:
+  - family-names: "García Colmena"
+    given-names: "Santos"
+type: software
+repository-code: "https://github.com/santosgarciacol-dev/elecciones-generales-2026"
+keywords:
+  - elecciones generales
+  - España
+  - volatilidad electoral
+  - inferencia ecológica
+  - pre-registro

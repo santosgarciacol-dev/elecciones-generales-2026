@@ -1,0 +1,42 @@
+eleccion,cod_cand,siglas,grupo_a,grupo_b,nota
+200003,000113,PP,PP,PP,Mismo partido.
+200003,000135,PSOE-PROGR.,PSOE,PSOE,PSOE-Progresistas: Nueva Izquierda se integra en el PSOE en 2001. A y B: continúa el PSOE.
+200003,000063,IU,IU,IU,"A: continúa IU. B: grupo con IC-V, que en 2004 va con EUiA en la candidatura de IU en Cataluña (ICV-EUiA). Por comprobar."
+200003,000026,CIU,CIU,CIU,Mismo partido.
+200003,000029,EAJ-PNV,PNV,PNV+EA,"A: continúa el PNV. B: grupo con EA y Nafarroa Bai, coalición de 2004 en la que entran los dos en Navarra (fusión). Por comprobar."
+200003,000013,BNG,BNG,BNG,Mismo partido.
+200003,000014,CC,CC,CC,Mismo partido.
+200003,000086,PA,PA,PA,Mismo partido.
+200003,000036,ERC,ERC,ERC,Mismo partido.
+200003,000058,IC-V,IC-V,IU,A: desaparece (en 2004 va dentro de la candidatura de IU). B: continúa en IU (fusión). Por comprobar.
+200003,000028,EA,EA,PNV+EA,A: continúa EA. B: grupo PNV+EA (ver PNV). Por comprobar.
+200003,000020,CHA,CHA,CHA,Mismo partido.
+200003,000054,GIL,GIL,GIL,No se presenta en la elección siguiente con candidatura identificable: desaparece en las dos versiones.
+200003,000163,VERDES,VERDES,VERDES,No se presenta en la elección siguiente con candidatura identificable: desaparece en las dos versiones. Por comprobar.
+200003,000012,BLOC-VERDS,BLOC,BLOC,BLOC-VERDS. A y B: la continúa BLOC-EV. Por comprobar.
+200003,000159,UV,UV,UV,"No se presenta con candidatura propia con el 0,1 % en 2004. Por comprobar. Desaparece en las dos versiones."
+200003,000152,UPL,UPL,UPL,"Misma sigla en 2004 (0,06 %)."
+200003,000092,PAR,PAR,PAR,Mismo partido.
+200003,000145,UC-CDS,CDS,CDS,UC-CDS: en 2004 se presenta como CDS. Por comprobar.
+200003,000130,PSM-EN,PSM,PSM,"PSM-EN. A y B: la continúa la coalición del PSM con EU, Els Verds y ERC de Baleares (Progressistes per les Illes Balears). Simplificación: los socios menores (EU, en 2000 dentro de IU, y ERC) no unen grupos; el efecto es de centésimas. Por comprobar."
+200403,000146,PSOE,PSOE,PSOE,Mismo partido.
+200403,000130,PP,PP,PP,Mismo partido.
+200403,000070,IU,IU,IU,"Incluye ICV-EUiA en Cataluña. Por comprobar. A: continúa IU (tronco IU, misma marca). B: continúa la suma de IU e IC-V (fusión)."
+200403,000033,CiU,CIU,CIU,Mismo partido.
+200403,000041,ERC,ERC,ERC,Mismo partido.
+200403,000036,EAJ-PNV,PNV,PNV+EA,A: continúa el PNV. B: grupo PNV+EA.
+200403,000017,CC,CC,CC,Mismo partido.
+200403,000015,BNG,BNG,BNG,Mismo partido.
+200403,000098,PA,PA,PA,Mismo partido.
+200403,000027,CHA,CHA,CHA,Mismo partido.
+200403,000035,EA,EA,PNV+EA,A: continúa EA. B: grupo PNV+EA.
+200403,000094,Na-Bai,NA-BAI,PNV+EA,"Nafarroa Bai: coalición de Aralar, PNV, EA y Batzarre en Navarra. Por comprobar. A: nueva. B: grupo PNV+EA (fusión)."
+200403,000014,BLOC-EV,BLOC,BLOC,BLOC-EV. A y B: continúa BLOC-VERDS. Por comprobar.
+200403,000145,"PSM-EN,EU,EV,ER",PSM,PSM,"Progressistes per les Illes Balears (PSM, EU, Els Verds, ERC). A y B: continúa el PSM (ver la fila de 2000). Por comprobar."
+200403,000025,CENB,CENB,CENB,No se presentó en la elección anterior con candidatura identificable: nuevo en las dos versiones. Por comprobar.
+200403,000008,ARALAR-ZUTIK,ARALAR,ARALAR,"Aralar: corriente de EH que sale en 2001; EH no se presentó en 2000, así que no hay candidatura anterior con la que comparar. Nuevo en las dos versiones."
+200403,000084,LV-E,LV-E,LV-E,No se presentó en la elección anterior con candidatura identificable: nuevo en las dos versiones. Por comprobar.
+200403,000103,PAR,PAR,PAR,Mismo partido.
+200403,000024,CDS,CDS,CDS,Continúa UC-CDS. Por comprobar.
+200403,000046,EV-AE,EV-AE,EV-AE,No se presentó en la elección anterior con candidatura identificable: nuevo en las dos versiones. Por comprobar.
+200403,000159,UPL,UPL,UPL,"Misma sigla que en 2000. Menos del 0,1 %: se añade para emparejarla."

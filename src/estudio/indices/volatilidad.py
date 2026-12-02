@@ -7,8 +7,11 @@ cada candidatura nacional un grupo en dos versiones (decisión del
 
 - grupo_a, versión estricta: solo continúa el mismo partido o la
   misma coalición; las coaliciones nuevas son partidos nuevos.
-- grupo_b, versión continuación: una candidatura continúa a todas las
-  de la elección anterior cuyos partidos contiene (se suman).
+- grupo_b, versión continuación: las fusiones y las escisiones se
+  tratan como continuación. Una candidatura continúa a todas las de la
+  elección anterior cuyos partidos contiene (fusión: se suman las de
+  antes), y las candidaturas que salen de una anterior la continúan
+  juntas (escisión: se suman las de después).
 
 Las candidaturas que no están en la tabla (menos del 0,1 % de los
 votos en las dos elecciones) cuentan como nuevas o desaparecidas.
@@ -25,13 +28,18 @@ def leer_equivalencias(ruta_csv):
     return pd.read_csv(ruta_csv, dtype=str)
 
 
-def votos_por_grupo(df_nacional, df_equivalencias, eleccion, version):
+def votos_por_grupo(df_nacional, df_equivalencias, eleccion, version,
+                    cambios=None):
     """Suma los votos nacionales de cada grupo de una elección.
 
     df_nacional: tabla de agregar_nacional (cod_cand, siglas, votos...).
     df_equivalencias: tabla de leer_equivalencias.
     eleccion: "201911", "202307"...
     version: "a" o "b".
+    cambios: opcional, diccionario {cod_cand: grupo} que sustituye la
+        asignación de la tabla para esas candidaturas. Sirve para
+        calcular variantes (por ejemplo, el criterio de otra fuente)
+        sin tocar la tabla.
 
     Devuelve un diccionario {grupo: votos}.
     """
@@ -40,6 +48,9 @@ def votos_por_grupo(df_nacional, df_equivalencias, eleccion, version):
     # diccionario {cod_cand: grupo}.
     eq = df_equivalencias[df_equivalencias["eleccion"] == eleccion]
     a_grupo = dict(zip(eq["cod_cand"], eq[columna]))
+    # .update(otro) sobrescribe las claves que estén en "otro".
+    if cambios:
+        a_grupo.update(cambios)
 
     grupos = {}
     for cod_cand, votos in zip(df_nacional["cod_cand"], df_nacional["votos"]):

@@ -173,3 +173,53 @@ Decisión tomada antes de abrir ningún resultado de 2026 por provincia, municip
 6. **Voto exterior.** Los provisionales no lo incluyen. No afecta a la participación sobre el CER, que ya lo excluye. Los escaños provisionales pueden cambiar con él, y así se dirá. Si el censo de los provisionales no coincide con el CER de los definitivos, la diferencia se documenta.
 
 **Motivo.** Permite publicar la E1 con los primeros datos sin que la elección de la versión de los datos pueda depender del resultado: qué se calcula con cada versión y qué veredicto cuenta quedan fijados antes de verlos.
+
+## 02/12/2026. Inferencia ecológica de noviembre de 2019 a julio de 2023: preparación
+
+Decisiones tomadas antes de ejecutar la inferencia ecológica y antes de abrir los microdatos del CIS 3420. Es el paso 2 del orden de análisis del pre-registro (validación con 2019→2023, que se publica salga como salga).
+
+**Entorno.** R 4.6.2 (instalado con winget desde CRAN) y `lphom` 0.3.5-7 con `lpSolve` 5.6.23, la versión fijada en el pre-registro. La librería de R del proyecto está fuera de `AppData`, en `~/.local/share/R/win-library/4.6`, fijada en el fichero `.Renviron` del repositorio.
+
+**Armonización de secciones** (plan, sección 6.2.4):
+
+1. Diagnóstico previo, solo con el censo: 36.034 secciones están en las dos elecciones, 268 solo en 2019 y 426 solo en 2023. Entre las emparejadas, el censo cambia más de un 10 % en el 9,9 % y más de un 20 % en el 3,5 %.
+2. **Umbral: 20 %.** Una sección es unidad propia si existe en las dos elecciones y su censo cambia un 20 % o menos. Una sección partida o fusionada suele cambiar entre un 30 % y un 50 %; el crecimiento normal en cuatro años, no. El 10 % se calcula como sensibilidad.
+3. Las secciones que no cumplen se agrupan en una unidad «resto del distrito» (provincia, municipio y distrito censal). Si esa unidad tampoco cumple el umbral, el resto se agrupa al municipio.
+4. El CERA queda fuera: no es un territorio con secciones.
+
+**Categorías de la matriz de transferencias** (las de H3 en el pre-registro, más Cs):
+
+- 2019: PP, PSOE, Vox, izquierda del PSOE, Cs, partidos de ámbito territorial, otros, en blanco y nulo, y abstención.
+- 2023: PP, PSOE, Vox, izquierda del PSOE, partidos de ámbito territorial, otros, en blanco y nulo, y abstención. Cs no se presentó.
+- Izquierda del PSOE: las candidaturas con grupo SUMAR en la versión B de la tabla de equivalencias.
+- Ámbito territorial: regla mecánica, para no decidir partido a partido. Es territorial la candidatura (por su cabecera nacional) que solo se presenta en provincias de una comunidad autónoma y no está en otra categoría.
+- Abstención: censo de la unidad menos votantes.
+
+**Método.** `lphom` con `new_and_exit_voters = "raw"`, la opción del pre-registro, que absorbe los cambios de censo entre las dos elecciones.
+
+**Añadido el mismo día, antes de ejecutar la inferencia completa y de abrir las respuestas del CIS 3420:**
+
+5. **Paso 4 de la armonización.** Un resto de municipio que solo existe en una de las dos elecciones (por ejemplo, una sección nueva de 2023 en un municipio cuyas secciones de 2019 eran todas unidad propia) no se puede comparar. En ese caso, todas las secciones del municipio forman una sola unidad. Resultado con el 20 %: 35.323 unidades iguales en las dos elecciones (34.474 secciones propias, 363 restos de distrito y 486 municipios o restos de municipio), con el 94,7 % del censo en secciones propias. 438 restos de municipio siguen cambiando más del 20 %; la regla no sube por encima del municipio y se dejan así. Con el 10 %: 34.649 unidades y el 90,4 % del censo en secciones propias.
+6. **Dos filas nuevas en la tabla de equivalencias:** Más País-Chunta Aragonesista-Equo (Zaragoza, 23.196 votos) y Chunta Aragonesista (2.000 votos) de 2019, con grupo B = SUMAR. Sus partidos firman el pacto de SUMAR en 2023, y la regla de la versión B los incluye aunque estén por debajo del 0,1 %. Pedersen B no cambia (17,38): ese voto pasa de contar como desaparecido a contar dentro de SUMAR, que también baja.
+   - Al añadirlas, el test contra Emanuele falló por 0,003 en la alteración (12,35 frente a 12,3 ± 0,05). Emanuele compara los partidos «hasta el 0,1 %» y no empareja estas dos candidaturas. El test aplica su criterio solo a esas dos filas (`CRITERIO_EMANUELE_2019`), como ya hacía con el PDeCAT. La tolerancia no cambia. Se apunta que el ajuste se hizo después de ver el fallo, justificado por el método documentado de Emanuele.
+   - **Pendiente:** Més Esquerra (Baleares 2019, 18.295 votos) parece una coalición con Més per Mallorca, que firma SUMAR en 2023, pero su composición no está comprobada con un pacto. Mientras tanto queda como TERRITORIAL.
+7. **Comparación con el CIS 3420.** Para cada opción de 2019, el reparto de sus votantes en 2023 según `lphom` frente al reparto según el CIS. Resumen: media de las diferencias absolutas en puntos, ponderada por el tamaño de cada opción de 2019. Se informa de la matriz completa y del resumen, sin umbral de aprobado: el pre-registro pide comparar y publicar, salga como salga.
+8. **Correspondencia del CIS.** Recuerdo de 2019 (`RECUERDO`) y voto de 2023 (`RECUERDO1`), con el peso nacional `PESO`.
+   - 2019: PP (2), PSOE (1), Vox (3), izquierda del PSOE (4 UP, 903 En Comú Podem, 1202 En Común-UP, 7 Más País, 1001 Més Compromís), Cs (5), territoriales (901 ERC, 902 JxCat, 904 CUP, 1601 PNV, 1602 EH Bildu, 1501 Na+, 501 CCa-NC, 1201 BNG, 601 PRC, 202 Teruel Existe), otros (6 PACMA, 8995), blanco y nulo (8996, 9977), abstención (9997), nuevos electores (9995 no tenía edad, 9996 no tenía derecho).
+   - 2023: PP (2), PSOE (1), Vox (3), izquierda del PSOE (21 Sumar), territoriales (901, 902, 1602, 1601, 1201, 503, 1501), otros (6, 8995), blanco y nulo (8996, 9977), abstención (9997).
+   - Fuera: no recuerda (9998) y no contesta (9999) en cualquiera de las dos preguntas.
+   - Las bajas del censo (fallecidos y emigrados) no aparecen en una encuesta. Esa columna de `lphom` no se compara: sus filas se recalculan sin ella.
+9. **Estimación por provincia.** `lphom` no puede estimar las 35.323 unidades de España a la vez: construye una matriz completa que pediría unos 753 GB de memoria. Se estima una matriz por provincia, con sus unidades armonizadas, y las 52 matrices de votos (`VTM.complete.votes`) se suman para obtener la de España, de la que salen las proporciones por fila. El pre-registro dice «inferencia ecológica por secciones con `lphom`», sin precisar si es nacional o provincial; esto no lo contradice. Además relaja el supuesto de homogeneidad: cada provincia tiene su propia matriz. Si una provincia no cabe en memoria, solo en ella las unidades se agrupan por distrito censal (provincia, municipio y distrito), y se informa de qué provincias son. Decisión tomada al encontrar el límite de memoria, antes de ver ningún resultado de la inferencia.
+
+## 02/12/2026. H10: detalles de cálculo fijados antes de abrir los datos del 3584
+
+Santos pidió seguir sin preguntas y documentarlo todo. Estas decisiones concretan lo que el pre-registro (H10) deja abierto. Se toman leyendo solo la sintaxis `ES3584`, antes de abrir las respuestas.
+
+1. **Variables** (posiciones de `ES3584`): P6 en `PROBPARTIDOS_1` a `PROBPARTIDOS_26` (posiciones 60 a 111, dos cifras cada una); edad en `EDADEXACTA` (32-34); provincia en `PROV` (18-19); peso `PESO` (402-409, cinco decimales). Códigos de P6: 0 a 10 nota; 97 «no conoce»; 98 «no sabe»; 99 «no contesta»; 96 «no procede» (partido que no se pregunta en la comunidad del entrevistado).
+2. **Seis partidos de la medida principal:** PP (1), PSOE (2), Vox (3), Frente Amplio (4), Podemos (5) y Se Acabó La Fiesta (6).
+3. **«Quien no puntúa ninguno de los seis queda fuera»:** queda fuera quien no tiene en ninguno de los seis una nota de 0 a 10 ni «no conoce». Es decir, quien solo tiene «no sabe», «no contesta» o «no procede».
+4. **Grupos de edad:** 18 a 29 años y 45 o más, por la edad exacta. Sensibilidad: 18 a 29 frente a 30 o más.
+5. **Proporciones ponderadas:** suma de `PESO` de quienes cruzan entre suma de `PESO` de los disponibles de cada grupo.
+6. **Bootstrap** (regla 2.5): 1.000 réplicas; en cada una se remuestrean con reemplazo las entrevistas dentro de cada provincia, conservando el número de entrevistas de cada provincia; se recalcula la diferencia ponderada; el intervalo son los percentiles 2,5 y 97,5. Semilla 20261129, anotada en el código.
+7. **Sensibilidad con los partidos regionales.** Se asignan a los grupos de H7, fijados en el pre-registro: izquierda, además de los tres nacionales, Adelante Andalucía, CHA, MÉS, Més per Menorca (estos tres firmaron el pacto de Sumar en 2023), ERC, CUP, Compromís, BNG y EH Bildu; derecha, además de los tres nacionales, UPN; ni uno ni otro, CCa, Nueva Canarias, PRC, UPL, Soria Ya!, Por Ávila, Teruel Existe, Junts, Geroa Bai y EAJ-PNV. Los de «ni uno ni otro» cuentan para estar disponible, pero cruzar de bloque sigue siendo considerar al menos un partido de izquierda y uno de derecha, como en la medida principal.
+8. **Ampliación marcada (no decide el veredicto):** junto al intervalo bootstrap se calcula el intervalo de Wald para una diferencia de proporciones (tema 5 de Fundamentos de Estadística), con el tamaño efectivo de Kish de cada grupo, para comparar los dos métodos.

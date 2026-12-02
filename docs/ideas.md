@@ -23,3 +23,18 @@ Propuestas que no están en el plan. Las decide Santos. Cada una dice de dónde 
 - **Qué aportaría:** desarrolla la medida «Pedersen total y entre bloques» que ya está en el plan (sección 3.4) y ayuda a separar realineamiento (cambio entre bloques) de recomposición de la oferta (cambio dentro de cada bloque). Un cálculo de comprobación de la otra sesión, con bloques provisionales, da 2,5 de 17,5 puntos entre bloques de 2019 a 2023.
 - **Límite:** tiene que usar los bloques del pre-registro (sección 6.2.3 del plan), no los provisionales de esa comprobación.
 - **Estado:** propuesta del 02/12/2026, pendiente de decisión.
+
+## 4. Validación externa de la inferencia ecológica de 2023 a 2026
+
+- **De dónde sale:** propuesta de la sesión de escritorio (02/12/2026), a partir de la pregunta de Santos sobre cómo poner a prueba el modelo con datos futuros. El plan (sección 3.5) ya habla de «tres estimaciones independientes de los trasvases, comparadas celda a celda», y H1 usa como fuentes la inferencia ecológica, el preelectoral 3584 y el postelectoral de 2026.
+- **Qué aportaría:** comparar la matriz de `lphom` de 2023 a 2026 (por provincia y sumada) con dos encuestas independientes: el preelectoral 3584 (recuerdo de 2023 frente a intención de voto) y el postelectoral de 2026 del CIS, cuando se publique. Con las mismas medidas que en 2019→2023 (`docs/decisiones.md`, punto 7: media de las diferencias absolutas ponderada por el tamaño de cada fila, sin las bajas del censo, con la matriz completa y el resumen). Es la prueba de verdad del método en la elección que importa.
+- **Qué habría que fijar antes de abrir los datos de 2026:** la correspondencia de categorías del 3584 y del postelectoral, el peso (el 3584 tiene `PESO`, `PESOCCAA` y `PESOPROV`) y que se publica salga como salga. Si se acepta, se deja escrito como entrada fechada en `docs/desviaciones.md` o como añadido al pre-registro antes de ver los datos.
+- **Límite:** en parte ya está cubierta por H1, que compara las tres fuentes para una cantidad concreta (la ganancia de Vox desde la abstención). Esta idea compara la matriz entera.
+- **Estado:** aceptada el 02/12/2026. Reglas fijadas en `docs/desviaciones.md` (entrada del 02/12/2026) antes de abrir los datos de 2026.
+
+## 5. Robustez de la inferencia ecológica con datos provisionales frente a definitivos
+
+- **De dónde sale:** propuesta de la sesión de escritorio (02/12/2026).
+- **Qué aportaría:** si Interior publica provisionales por mesa (la web de 2026 tiene un apartado «Resultados de mesa», hoy vacío), estimar `lphom` de 2023 a 2026 con ellos, repetir con los definitivos e informar de las diferencias celda a celda. Mediría si se puede adelantar el análisis con provisionales sin cambiar las conclusiones.
+- **Límite:** no es una validación del modelo, y así debe decirse: provisionales y definitivos apenas difieren (sobre todo por el voto exterior, que no tiene sección), así que la comparación mide robustez, no acierto. Si solo hay datos por municipio, habría que valorar si compensa hacerlo a ese nivel.
+- **Estado:** propuesta del 02/12/2026, pendiente de decisión.

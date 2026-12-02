@@ -77,7 +77,7 @@ De dónde sale cada dato, cuándo se descargó y qué contiene. Los ficheros est
 - Contenido del ZIP: `codigo3584.pdf`, `DA3584` (datos en ancho fijo), `ES3584` (sintaxis de SPSS), `FT3584.pdf` (ficha técnica), `cues3584.pdf` (cuestionario), `3584.sav` (datos en SPSS), `3584_csv.zip` (datos en CSV).
 - Leído hasta ahora: cuestionario, ficha técnica y sintaxis. Los ficheros de datos no se han abierto (ver `docs/preregistro.md`, sección 1).
 - Ficha técnica: entrevista telefónica (CATI), 45.074 entrevistas realizadas, del 7 al 30 de octubre de 2026. Muestra no proporcional por provincia (mínimo 300). Pesos: `PESO`, `PESOCCAA` y `PESOPROV`, con ajuste por estudios.
-- Uso y redistribución de los microdatos: por comprobar en las condiciones del CIS antes de publicar nada derivado.
+- Uso y redistribución de los microdatos: condiciones generales de reutilización del CIS (ver la entrada siguiente).
 
 ## CIS, estudios 3420 (postelectoral 2023) y 3269 (postelectoral noviembre 2019)
 
@@ -86,3 +86,20 @@ De dónde sale cada dato, cuándo se descargó y qué contiene. Los ficheros est
   - 3269: https://www.cis.es/estudios/barometro-de-diciembre-2019.-postelectoral-elecciones-generales-2019
 - 3420: entrevista telefónica (CATI), 10.101 entrevistas, del 1 al 12 de septiembre de 2023.
 - 3269: entrevista personal en el domicilio (CAPI), 4.804 entrevistas, del 29 de noviembre al 19 de diciembre de 2019.
+- Microdatos descargados el 02/12/2026 con el navegador (el CIS pide un formulario con datos del solicitante, que rellenó Santos), en `datos/originales/cis/`, fuera de git. Cada carpeta tiene un `LEEME.md` con la URL, las variables y sus categorías.
+  - 3420: `MD3420.zip`, 4.810.509 bytes, SHA-256 `26c06cd379b1742da029845effdeaf1ed8eccba14734b177e13c9b860c3dbb2b`. Última actualización según el CIS: 07-11-2023. Pesos: `PESO` y `PESOCCAA`; no hay peso provincial.
+  - 3269: `MD3269.zip`, 1.649.928 bytes, SHA-256 `13402e9f94487d5f5af3bb2e4239a70739c164c464be0749dcd31929fe1d40f6`. Última actualización: por confirmar en la web del CIS (las fechas internas del ZIP son de 2020). Peso: `PESO`; no hay `PESOCCAA` ni peso provincial.
+- Abiertos: del 3420, los datos de las variables de la validación de 2019→2023 (provincia, voto de 2023, recuerdo de 2019 y peso; `src/estudio/leer/cis.py`). Del 3269, solo la sintaxis, el cuestionario y la ficha técnica.
+- Condiciones de uso (Condiciones de reutilización de datos del CIS, https://www.cis.es/es/condiciones-reutilizaci%C3%B3n-datos-del-cis, consultadas el 02/12/2026): reutilización libre, comercial y no comercial, incluidos los datos en bruto, citando «Origen de los datos: Centro de Investigaciones Sociológicas» y la fecha de la última actualización, sin desnaturalizar la información y sin sugerir que el CIS apoya el uso. Cita literal en `datos/originales/cis/3420/LEEME.md`.
+
+## Interior, resultados provisionales de 2023 (copias del Wayback Machine)
+
+- 18 respuestas JSON de la web de resultados provisionales `resultados.generales23j.es` (ya cerrada), recuperadas el 02/12/2026 del archivo de internet sin modificar, en `datos/originales/interior/congreso_202307_provisional_wayback/`. `MANIFIESTO.tsv` da la URL original, la de la captura, la fecha, los bytes y el SHA-256 de cada fichero.
+- Solo el total nacional está al 100 % escrutado (`getScopeDataTopPartidosGanadores`, nivel 1, con 103 candidaturas). No hay ninguna provincia completa. Varios ficheros están comprimidos (gzip o brotli; ver `LEEME.md`).
+- Uso: probar el lector de los provisionales de 2026 contra los definitivos de 2023 (solo a nivel nacional).
+
+## Interior, estructura de la web de resultados de 2026 (sin resultados)
+
+- Web oficial: https://resultados.29neleccionesgenerales.es. Guardados el 02/12/2026 en `datos/originales/interior/congreso_202611_estructura/`: la configuración (`2026_getConfig.json`) y la lista de territorios (`2026_getNomenclator_v14.json`, 15.328.873 bytes, SHA-256 `a6693fcca226fd8d6ad9a0173032bc5874a2b549c06914b57e253191e951fb4b`). Ninguno contiene votos, escaños ni escrutinio.
+- El nomenclátor se guardó desde el navegador con el texto ya descomprimido: el contenido es el que sirve la web, pero los bytes pueden no coincidir con la respuesta original.
+- La web rechaza las consultas automáticas (403); desde el navegador funciona. El área de descargas de Infoelectoral todavía no tiene las generales de 2026 (comprobado el 02/12/2026).

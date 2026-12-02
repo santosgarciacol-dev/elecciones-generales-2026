@@ -52,6 +52,7 @@ Los resultados disponibles están en el borrador del informe, [informe/borrador.
 ├── informe/
 │   ├── capitulos/           texto del informe por capítulos
 │   ├── generado/            tablas y texto con cifras, escritos por programa
+│   ├── figuras/             gráficos, generados por programa
 │   └── borrador.md          informe montado (generado)
 ├── notebooks/               cuadernos de exploración, numerados por sesión
 ├── r/                       script de R para la inferencia ecológica (lphom)
@@ -62,6 +63,7 @@ Los resultados disponibles están en el borrador del informe, [informe/borrador.
 │   ├── indices/             participación, número efectivo, Gallagher, Pedersen
 │   ├── trasvases/           armonización de secciones e inferencia ecológica
 │   ├── modelos/             contraste de hipótesis (H10)
+│   ├── graficos/            gráficos del informe (matplotlib)
 │   ├── informe/             generación y montaje del informe
 │   └── reproducir.py        punto de entrada: reproduce todos los resultados
 └── tests/                   pruebas automáticas contra cifras oficiales y casos conocidos

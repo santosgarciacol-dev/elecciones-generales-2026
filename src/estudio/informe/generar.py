@@ -102,6 +102,24 @@ La volatilidad de Pedersen entre las dos elecciones es de {numero(vol.loc['a', '
 {t2}
 
 {FUENTE_INTERIOR} Componentes según Chiaramonte y Emanuele (2017), con su umbral del 1 % del voto nacional. Serie de Emanuele: actualización 2015-2026 de su base de datos (Emanuele, 2015). Tabla de equivalencias: `datos/equivalencias/candidaturas_2019_2023.csv`.
+
+El Gráfico @ muestra el cambio de cada grupo de candidaturas en la versión B.
+
+**Gráfico @**
+*Cambio del porcentaje de voto por grupo de candidaturas (versión B), de noviembre de 2019 a julio de 2023*
+
+![Cambio del porcentaje de voto por grupo](../figuras/cambio_partidos_2019_2023.png)
+
+{FUENTE_INTERIOR} Grupos con un cambio de al menos 0,5 puntos. SUMAR se compara con la suma de sus antecesoras de 2019.
+
+La desproporcionalidad es mayor en las provincias con menos escaños (Gráfico @): con un solo escaño, Ceuta y Melilla son los casos extremos.
+
+**Gráfico @**
+*Índice de Gallagher por provincia según sus escaños, julio de 2023*
+
+![Índice de Gallagher por provincia](../figuras/gallagher_provincias_2023.png)
+
+{FUENTE_INTERIOR}
 """
     return texto
 
@@ -190,6 +208,13 @@ def h10():
 
 {FUENTE_CIS_3584} Diferencia: porcentaje que cruza de bloque entre los disponibles de 18 a 29 años menos el de los mayores.
 
+**Gráfico @**
+*H10: diferencia entre grupos de edad con su intervalo al 95 % (bootstrap)*
+
+![H10: diferencia con intervalo](../figuras/h10_intervalos.png)
+
+{FUENTE_CIS_3584} La línea discontinua marca el umbral de 5 puntos de la regla pre-registrada.
+
 **Lectura.** Entre quienes consideran más de un partido, la gran mayoría lo hace dentro de un mismo bloque, en todas las edades. El nivel de disponibilidad, que no decide el veredicto, es parecido en los dos grupos ({porcentaje(p['disponibles_jovenes'])} y {porcentaje(p['disponibles_mayores'])}). Según el propio pre-registro, refutar H10 es compatible con el realineamiento, pero no lo demuestra. Origen de los datos: Centro de Investigaciones Sociológicas.
 """
     return texto
@@ -275,6 +300,13 @@ def validacion_trasvases():
 
 {FUENTE_TRASVASES}
 
+**Gráfico @**
+*Diferencia entre lphom y el CIS 3420 en la matriz de transferencias (puntos porcentuales)*
+
+![Diferencia entre lphom y el CIS](../figuras/diferencias_trasvases_2019_2023.png)
+
+{FUENTE_TRASVASES} Rojo: lphom estima una transferencia mayor que la declarada en el CIS; azul: menor. Se etiquetan las celdas con 5 puntos o más.
+
 **Lectura.** La comparación no mide el error de `lphom`, porque el CIS no es una referencia sin error. Los autores del método advierten que, por la poca fiabilidad de las respuestas retrospectivas, comparar sus estimaciones con encuestas no es una forma válida de validarlas (Romero et al., 2020). El recuerdo de voto acumula errores con el paso del tiempo y tiende a reconstruirse a partir de la intención de voto presente (Balaguer, 2010), y en 2023 el recuerdo de voto al PP y a Vox difiere de forma significativa de los resultados (Alaminos y Alaminos-Fernández, 2025). La diferencia observada es, por tanto, una discrepancia entre dos fuentes con errores distintos. Como medida interna, `lphom` da un índice de heterogeneidad (HETe) que resume cuánto se separan las secciones del supuesto de homogeneidad; su mediana entre provincias es {numero(r20['HETe_mediana_provincias'], 2)}. En la aplicación de los autores a la elección presidencial francesa de 2017, el HETe fue de 4,21 (Romero et al., 2020), lo que indica que en este caso el supuesto se cumple peor. Pavía y Romero (2024) proponen dos algoritmos más precisos que `lphom` en elecciones con matriz real conocida; el pre-registro fija `lphom`, y su uso como comprobación queda como posible ampliación.
 """
     return texto
@@ -286,9 +318,10 @@ def reproducibilidad():
         ["Volatilidad de Pedersen y componentes", "`estudio.indices.linea_base`", "`datos/procesados/indices_2019_2023/volatilidad.csv`"],
         ["H10", "`estudio.modelos.ejecutar_h10`", "`datos/procesados/h10/resultados.csv`"],
         ["Transferencias de voto 2019-2023 y comparación con el CIS", "`estudio.trasvases.validacion_2019_2023`", "`datos/procesados/trasvases_2019_2023/`"],
+        ["Gráficos", "`estudio.graficos.figuras`", "`informe/figuras/`"],
         ["Texto y tablas de este informe", "`estudio.informe.generar`", "`informe/generado/`"],
     ]
-    return "## Anexo de reproducibilidad\n\nTodas las cifras del informe salen de los programas siguientes. El orden completo está en `estudio.reproducir`.\n\n" + tabla_markdown(["Resultado", "Programa", "Fichero"], filas) + "\n"
+    return "## Anexo de reproducibilidad\n\nTodas las cifras, tablas y gráficos del informe salen de los programas siguientes. El orden completo está en `estudio.reproducir`.\n\n" + tabla_markdown(["Resultado", "Programa", "Fichero"], filas) + "\n"
 
 
 def main():

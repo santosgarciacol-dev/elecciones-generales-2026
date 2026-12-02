@@ -32,12 +32,20 @@ def montar(capitulos=CAPITULOS, generado=GENERADO):
         partes.append(texto)
     documento = "\n\n".join(partes)
 
-    # Numeración de tablas. Los títulos de tabla llevan «**Tabla @**»; las
-    # referencias del texto, «(Tabla @)». Primero se numeran los títulos
-    # en orden; después, cada referencia toma el número del siguiente
-    # título que aparece tras ella en el texto (el texto cita una tabla
-    # antes de mostrarla).
-    titulos = [m.start() for m in re.finditer(r"\*\*Tabla @\*\*", documento)]
+    # Numeración de tablas y de gráficos, cada una por separado.
+    for etiqueta in ["Tabla", "Gráfico"]:
+        documento = _numerar(documento, etiqueta)
+    return documento
+
+
+def _numerar(documento, etiqueta):
+    """Numera las marcas «etiqueta @». Los títulos llevan «**etiqueta @**»;
+    las referencias del texto, «(etiqueta @)». Los títulos se numeran en
+    orden; cada referencia toma el número del siguiente título que
+    aparece tras ella (el texto cita la tabla o el gráfico antes de
+    mostrarlo)."""
+    marca = f"{etiqueta} @"
+    titulos = [m.start() for m in re.finditer(re.escape(f"**{marca}**"), documento)]
 
     def numero_de(posicion):
         for i, inicio in enumerate(titulos, start=1):
@@ -46,14 +54,13 @@ def montar(capitulos=CAPITULOS, generado=GENERADO):
         return len(titulos)
 
     trozos, ultimo = [], 0
-    for m in re.finditer(r"Tabla @", documento):
+    for m in re.finditer(re.escape(marca), documento):
         trozos.append(documento[ultimo:m.start()])
-        es_titulo = documento[max(0, m.start() - 2):m.start()] == "**"
-        if es_titulo:
+        if documento[max(0, m.start() - 2):m.start()] == "**":
             n = titulos.index(m.start() - 2) + 1
         else:
             n = numero_de(m.start())
-        trozos.append(f"Tabla {n}")
+        trozos.append(f"{etiqueta} {n}")
         ultimo = m.end()
     trozos.append(documento[ultimo:])
     return "".join(trozos)

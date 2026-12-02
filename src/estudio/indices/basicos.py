@@ -42,3 +42,32 @@ def gallagher(votos, escanos):
         diferencia = v / total_votos * 100 - e / total_escanos * 100
         suma_cuadrados += diferencia ** 2
     return math.sqrt(suma_cuadrados / 2)
+
+
+def pedersen(votos_antes, votos_despues):
+    """Índice de volatilidad de Pedersen (1979).
+
+    votos_antes, votos_despues: diccionarios {partido: votos} de dos
+    elecciones. Un partido que solo está en uno de los dos cuenta con
+    0 % en el otro (partido nuevo o desaparecido).
+
+    Devuelve la mitad de la suma de los valores absolutos de los
+    cambios de porcentaje. Va de 0 (nada cambia) a 100 (ningún partido
+    repite).
+    """
+    total_antes = sum(votos_antes.values())
+    total_despues = sum(votos_despues.values())
+
+    # Todos los partidos de las dos elecciones, sin repetir.
+    # set(...) es un conjunto: una colección sin elementos repetidos.
+    # "|" une dos conjuntos.
+    partidos = set(votos_antes) | set(votos_despues)
+
+    suma_cambios = 0
+    for partido in partidos:
+        # .get(partido, 0) da los votos del partido, o 0 si no está.
+        pct_antes = votos_antes.get(partido, 0) / total_antes * 100
+        pct_despues = votos_despues.get(partido, 0) / total_despues * 100
+        # abs(...) quita el signo: abs(-3) da 3.
+        suma_cambios += abs(pct_despues - pct_antes)
+    return suma_cambios / 2

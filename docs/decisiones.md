@@ -73,3 +73,24 @@ Al pasar a noviembre de 2019 las comprobaciones de 2023 (`tests/test_2019.py`):
 **Decisión.** La misma que para 2023 (entrada del 01/12/2026): el censo y los votantes de la participación salen de los totales provinciales del fichero 07, menos las filas del CERA del fichero 09. Los análisis por sección usan el censo de las mesas tal como viene, sin corregirlo.
 
 **Motivo.** Es la regla ya fijada para 2023, aplicada igual a 2019. Calculada con el censo de las mesas, la participación sin CERA de cada provincia cambiaría como mucho 0,08 puntos (Navarra).
+
+## 02/12/2026. Tabla de equivalencias de candidaturas y volatilidad de Pedersen (noviembre de 2019 a julio de 2023)
+
+Tabla hecha a mano en `datos/equivalencias/candidaturas_2019_2023.csv`: una fila por candidatura nacional (código de cabecera nacional) con el 0,1 % de los votos o más en alguna de las dos elecciones, y una nota que justifica cada asignación. Cálculo en `src/estudio/indices/volatilidad.py`.
+
+**Decisiones.**
+
+1. **Dos versiones** (sección 6.2 del plan):
+   - A, estricta: una candidatura solo continúa a otra si es el mismo partido o la misma coalición, aunque cambie el nombre. Las coaliciones nuevas son partidos nuevos.
+   - B, continuación: una candidatura continúa a todas las de la elección anterior cuyos partidos contiene, y se suman sus votos.
+2. **SUMAR 2023.** A: partido nuevo. B: continúa la suma de Unidas Podemos, En Comú Podem, En Común-Unidas Podemos, Más País-Equo, Más País y Més Compromís.
+3. **CCa y NC-bc 2023.** A: nuevos. B: su suma continúa la coalición CCa-PNC-NC de 2019.
+4. **Navarra Suma 2019** (coalición de UPN, PP y Cs). A: desaparece y UPN 2023 es nuevo. B: se asigna entera a UPN. Exagera la caída de UPN, porque en 2023 el PP se presenta aparte, pero no hay forma limpia de repartir los votos de la coalición entre sus partidos.
+5. **PDeCAT 2023:** nuevo en las dos versiones (en 2019 iba dentro de JxCAT-JUNTS: es una escisión, no una suma).
+6. **Cs y PRC:** no se presentan en 2023, desaparecen en las dos versiones.
+7. **Candidaturas con menos del 0,1 % en las dos elecciones:** no entran en la tabla y cuentan como nuevas o desaparecidas. Suman menos del 1 % de los votos en cada elección.
+8. **Base de los porcentajes:** votos a candidaturas, como en el número efectivo y Gallagher.
+
+**Resultado.** Volatilidad nacional de noviembre de 2019 a julio de 2023: 30,68 (A) y 17,51 (B).
+
+**Pendiente.** La composición de las coaliciones (SUMAR, Navarra Suma, PDeCAT en JxCAT) está anotada de conocimiento general y marcada en la tabla como «por comprobar con fuente antes del informe». La referencia Bartolini y Mair (1990) del plan está citada de memoria. No hay cifra publicada comprobada de Pedersen entre estas dos elecciones con las que comparar.

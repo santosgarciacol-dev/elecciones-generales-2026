@@ -150,3 +150,26 @@ Esto **sustituye** el punto 5 de la entrada «Tabla de equivalencias de candidat
 **Resultado nuevo.** Versión B: 17,38 (antes 17,51). Versión A: 30,68, sin cambios. Las cifras de `docs/nota_volatilidad_2019_2023.md` son anteriores a esta corrección.
 
 **Comparación con Emanuele.** Emanuele solo cuenta como escisión la que decide formalmente una minoría dentro del partido. La separación de 2020 fue por bajas individuales, así que para él el PDeCAT es un partido nuevo. Con nuestra regla, la alteración queda en 12,23, a 0,07 de su 12,3. Las tolerancias no se cambian. El test de comparación aplica el criterio de Emanuele solo en ese caso (`CRITERIO_EMANUELE_2023` en `tests/test_volatilidad.py`) para comparar lo mismo con lo mismo, y con él sigue dando 3,74 y 12,30.
+
+## 02/12/2026. Regla de resultados provisionales y definitivos de 2026
+
+Decisión tomada antes de abrir ningún resultado de 2026 por provincia, municipio, sección o mesa (pre-registro, sección 1).
+
+**Contexto.** Interior publica los resultados provisionales de la noche electoral en la web oficial de resultados, como respuestas JSON sin documentar, con detalle hasta el municipio y el distrito municipal, sin secciones ni mesas y sin el voto exterior (CERA). Cada cifra viene en pareja: provisional (`pro`) y definitiva (`def`). Los ficheros para medios acreditados piden credenciales y su formato no es público. Los definitivos por mesa llegan después, en el área de descargas de Infoelectoral, en el mismo formato que 2019 y 2023.
+
+**Decisiones.**
+
+1. **Qué se usa de los provisionales.** Los JSON provinciales de la web oficial de Interior, en su campo provisional (`pro`). Con ellos se calculan para la entrega E1: la participación sobre el CER; el número efectivo de partidos, el índice de Gallagher y la volatilidad de Pedersen, nacional y por provincia; y los escaños, marcados como provisionales.
+2. **Cómo se guardan.** Sin modificar, en `datos/originales/interior/congreso_202611_provisional/`, con la fecha y hora de descarga y la huella SHA-256 de cada fichero. Una sola descarga, con el escrutinio al 100 %, apuntada en `docs/fuentes.md`. La descarga necesita el permiso expreso de Santos.
+3. **Etiqueta.** Cada tabla, gráfico y cifra derivada de los provisionales dice «provisional» y la fecha de descarga.
+4. **Hipótesis.**
+   - H9 se puede calcular con los provisionales, pero se informa como veredicto provisional. El veredicto que cuenta es el que sale de los definitivos.
+   - Las hipótesis por sección (H1, H2, H5, H8b) solo se contrastan con los definitivos por mesa. No se calculan con provisionales.
+5. **Definitivos.** La fuente definitiva es el ZIP de mesas de Interior, leído con el mismo lector que 2019 y 2023. Cuando se publique:
+   - se recalcula todo;
+   - un test compara provisionales y definitivos provincia a provincia, y cada diferencia se documenta;
+   - si algún veredicto cambia, el informe lo dice y explica el cambio; no se esconde ninguna de las dos versiones.
+   - El campo definitivo (`def`) de los JSON solo sirve como comprobación cruzada.
+6. **Voto exterior.** Los provisionales no lo incluyen. No afecta a la participación sobre el CER, que ya lo excluye. Los escaños provisionales pueden cambiar con él, y así se dirá. Si el censo de los provisionales no coincide con el CER de los definitivos, la diferencia se documenta.
+
+**Motivo.** Permite publicar la E1 con los primeros datos sin que la elección de la versión de los datos pueda depender del resultado: qué se calcula con cada versión y qué veredicto cuenta quedan fijados antes de verlos.

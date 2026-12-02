@@ -1,0 +1,47 @@
+eleccion,cod_cand,siglas,grupo_a,grupo_b,nota
+200403,000146,PSOE,PSOE,PSOE,Mismo partido.
+200403,000130,PP,PP,PP,Mismo partido.
+200403,000070,IU,IU,IU,Mismo partido.
+200403,000033,CiU,CIU,CIU,Mismo partido.
+200403,000041,ERC,ERC,ERC,Mismo partido.
+200403,000036,EAJ-PNV,PNV,PNV,Mismo partido.
+200403,000017,CC,CC,CC,"A: la continúa CC-PNC (CC con el PNC, sin candidatura propia con el 0,1 % en 2004). B: la continúan CC-PNC y NC-CCN (escisión de Nueva Canarias en 2005). Por comprobar."
+200403,000015,BNG,BNG,BNG,Mismo partido.
+200403,000098,PA,PA,PA,"A y B: lo continúa la Coalición Andalucista (CA), del PA con el PSA. En B se suma el PSA de 2004 (fusión). Por comprobar."
+200403,000027,CHA,CHA,CHA,Mismo partido.
+200403,000035,EA,EA,EA,Mismo partido.
+200403,000094,Na-Bai,NA-BAI,NA-BAI,Misma candidatura.
+200403,000014,BLOC-EV,BLOC,BLOC,BLOC-EV. A y B: la continúa BLOC-IDPV-EV-EE. Por comprobar.
+200403,000145,"PSM-EN,EU,EV,ER",PSM,PSM,A y B: la continúa Unitat per les Illes. Por comprobar.
+200403,000025,CENB,CENB,CENB,Misma sigla en 2008.
+200403,000008,ARALAR-ZUTIK,ARALAR,ARALAR,Aralar-Zutik. A y B: lo continúa Aralar.
+200403,000084,LV-E,LV-E,LV-E,No se presenta en la elección siguiente con candidatura identificable: desaparece en las dos versiones. Por comprobar.
+200403,000103,PAR,PAR,PAR,Mismo partido.
+200403,000024,CDS,CDS,CDS,No se presenta en la elección siguiente con candidatura identificable: desaparece en las dos versiones.
+200403,000046,EV-AE,EV-AE,EV-AE,"Misma sigla en 2008 (0,05 %)."
+200403,000138,PSA,PSA,PA,"Partido Socialista de Andalucía. Menos del 0,1 %: se añade por la regla de la versión B. A: desaparece. B: continúa en la Coalición Andalucista con el PA (fusión)."
+200403,000086,LV-GV,LV-GV,LV-GV,"Los Verdes-Grupo Verde. Menos del 0,1 %: se añade para emparejarla con la de 2008."
+200803,000225,P.S.O.E.,PSOE,PSOE,Mismo partido.
+200803,000209,P.P.,PP,PP,Mismo partido.
+200803,000116,I.U.,IU,IU,Mismo partido.
+200803,000061,CiU,CIU,CIU,Mismo partido.
+200803,000084,EAJ-PNV,PNV,PNV,Mismo partido.
+200803,000271,UPyD,UPYD,UPYD,Unión Progreso y Democracia: partido fundado en 2007 por dirigentes que salen del PSOE y de otros partidos. Nuevo en las dos versiones (libro de códigos).
+200803,000076,ESQUERRA,ERC,ERC,Mismo partido.
+200803,000026,B.N.G.,BNG,BNG,Mismo partido.
+200803,000050,CC-PNC,CC,CC,CC-PNC. A: continúa CC. B: continúa CC junto con NC-CCN.
+200803,000049,CA,PA,PA,Coalición Andalucista. A: continúa el PA. B: continúa la suma de PA y PSA.
+200803,000152,NA-BAI,NA-BAI,NA-BAI,Misma candidatura.
+200803,000083,EA,EA,EA,Mismo partido.
+200803,000044,C's,CS,CS,Ciutadans-Partido de la Ciudadanía. No se presentó en la elección anterior con candidatura identificable: nuevo en las dos versiones.
+200803,000162,PACMA,PACMA,PACMA,No se presentó en la elección anterior con candidatura identificable: nuevo en las dos versiones.
+200803,000135,VERDES,VERDES,VERDES,No se presentó en la elección anterior con candidatura identificable: nuevo en las dos versiones. Por comprobar.
+200803,000164,PAR,PAR,PAR,Mismo partido.
+200803,000038,CHA,CHA,CHA,Mismo partido.
+200803,000155,NC-CCN,NC,CC,"Nueva Canarias-Centro Canario Nacionalista: Nueva Canarias sale de CC en 2005 tras la decisión de ICAN, partido que la formaba. Por comprobar. A: nueva. B: continúa CC (escisión)."
+200803,000144,LV-GV,LV-GV,LV-GV,Mismo partido.
+200803,000021,aralar,ARALAR,ARALAR,Mismo partido.
+200803,000024,BLOC-IDPV-EV-EE,BLOC,BLOC,BLOC-IDPV-EV-EE. A y B: continúa BLOC-EV. Por comprobar.
+200803,000273,UNITAT PER LES ILLES,PSM,PSM,Unitat per les Illes. A y B: continúa la coalición del PSM de 2004. Por comprobar.
+200803,000040,CENB,CENB,CENB,"Misma sigla que en 2004. Menos del 0,1 %: se añade para emparejarla."
+200803,000067,EV-AE,EV-AE,EV-AE,"Misma sigla que en 2004. Menos del 0,1 %: se añade para emparejarla."

@@ -1,0 +1,40 @@
+eleccion,cod_cand,siglas,grupo_a,grupo_b,nota
+199603,000091,PP,PP,PP,"A: continúa el PP. B: lo continúan el PP y el PAR, que en 2000 vuelve a presentarse solo. Por comprobar."
+199603,000108,PSOE,PSOE,PSOE,"A y B: lo continúa PSOE-Progresistas (el PSOE con Nueva Izquierda, sin candidatura propia en 1996)."
+199603,000041,IU,IU,IU,A: continúa IU. B: la continúan IU e IC-V (escisión). Por comprobar.
+199603,000015,CIU,CIU,CIU,Mismo partido.
+199603,000022,EAJ-PNV,PNV,PNV,Mismo partido.
+199603,000010,CC,CC,CC,Mismo partido.
+199603,000009,BNG,BNG,BNG,Mismo partido.
+199603,000036,HB,HB,HB,En 2000 Euskal Herritarrok no se presenta. No se presenta en la elección siguiente con candidatura identificable: desaparece en las dos versiones.
+199603,000025,ERC,ERC,ERC,Mismo partido.
+199603,000068,PA,PA,PA,Mismo partido.
+199603,000021,EA,EA,EA,Mismo partido.
+199603,000124,UV,UV,UV,Mismo partido.
+199603,000058,LVE,LVE,LVE,"Misma sigla en 2000 (0,097 %). Por comprobar."
+199603,000014,CHA,CHA,CHA,Mismo partido.
+199603,000116,UC,CDS,CDS,UC: en 2000 se presenta como UC-CDS. Por comprobar.
+199603,000122,UPV-BN,BLOC,BLOC,"UPV-BN. A y B: la continúa BLOC-VERDS: el Bloc Nacionalista Valencià, fundado en 1998 por la UPV y otros, con Els Verds. Por comprobar."
+199603,000107,PSM-ENE,PSM,PSM,"PSM-Entesa Nacionalista. Menos del 0,1 %: se añade para emparejarla con la de 2000."
+199603,000119,UPL,UPL,UPL,"Unión del Pueblo Leonés. Menos del 0,1 %: se añade para emparejarla con la de 2000."
+200003,000113,PP,PP,PP,A: continúa el PP. B: continúa el PP junto con el PAR.
+200003,000135,PSOE-PROGR.,PSOE,PSOE,PSOE-Progresistas. A y B: continúa el PSOE.
+200003,000063,IU,IU,IU,A: continúa IU. B: continúa IU junto con IC-V.
+200003,000026,CIU,CIU,CIU,Mismo partido.
+200003,000029,EAJ-PNV,PNV,PNV,Mismo partido.
+200003,000013,BNG,BNG,BNG,Mismo partido.
+200003,000014,CC,CC,CC,Mismo partido.
+200003,000086,PA,PA,PA,Mismo partido.
+200003,000036,ERC,ERC,ERC,Mismo partido.
+200003,000058,IC-V,IC-V,IU,Iniciativa per Catalunya-Verds. En 1996 IC iba en la candidatura de IU en Cataluña; rompe con IU en 1997-1998 por decisión de sus órganos. Por comprobar. A: nueva (escisión como partido nuevo). B: continúa IU (escisión).
+200003,000028,EA,EA,EA,Mismo partido.
+200003,000020,CHA,CHA,CHA,Mismo partido.
+200003,000054,GIL,GIL,GIL,"Grupo Independiente Liberal: en 1996 no se presentó con el 0,1 %. Nuevo en las dos versiones."
+200003,000163,VERDES,VERDES,VERDES,No se presentó en la elección anterior con candidatura identificable: nuevo en las dos versiones. Por comprobar.
+200003,000012,BLOC-VERDS,BLOC,BLOC,BLOC-VERDS. A y B: continúa UPV-BN. Por comprobar.
+200003,000159,UV,UV,UV,Mismo partido.
+200003,000152,UPL,UPL,UPL,Mismo partido.
+200003,000092,PAR,PAR,PP,Partido Aragonés: en 1996 iba en la candidatura del PP en Aragón. Por comprobar. A: nuevo. B: continúa el PP (escisión).
+200003,000145,UC-CDS,CDS,CDS,UC-CDS: continúa UC. Por comprobar.
+200003,000130,PSM-EN,PSM,PSM,Mismo partido.
+200003,000078,LVE,LVE,LVE,"Misma sigla que en 1996. Menos del 0,1 %: se añade para emparejarla. Por comprobar."

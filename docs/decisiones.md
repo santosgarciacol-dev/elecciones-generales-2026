@@ -307,3 +307,92 @@ Concreta la fuente 2 de H1 (pre-registro: «recuerdo de voto de 2023 cruzado con
    - Se informa tal cual, aunque salga mayor que 1 o negativa.
 4. **Intervalo.** Bootstrap con la regla de H10: 1.000 réplicas, remuestreo dentro de cada provincia y semilla 20261129, percentiles 2,5 y 97,5.
 5. **Veredicto.** Esta fuente sola no decide H1: el pre-registro exige dos fuentes. Mientras no haya inferencia ecológica por secciones (definitivos por mesa) ni postelectoral de 2026, se informa como resultado parcial.
+
+## 02/12/2026. Serie histórica de la volatilidad de 1977 a 2023: tablas de equivalencias y comparación con Emanuele
+
+Hecho en ausencia de Santos, a petición suya, sin preguntas intermedias. Completa las entradas «Serie histórica de la volatilidad para H9» y «Serie histórica de H9: participación sobre el CER y tratamiento de 1977 y 1982». No cambia ninguna regla del pre-registro.
+
+**Ficheros.**
+
+- Catorce tablas nuevas en `datos/equivalencias/`, con el formato de `candidaturas_2019_2023.csv`: de `candidaturas_1977_1979.csv` a `candidaturas_2015_2016.csv`, más `candidaturas_2016_2019abr.csv` y `candidaturas_2019abr_2019nov.csv`. En la tabla que ya existía, «2019» es noviembre; en los nombres nuevos se distingue `2019abr` y `2019nov`.
+- Cálculo: `src/estudio/indices/serie_historica.py`. Salida: `datos/procesados/serie_historica/volatilidad.csv` (par, elección, versión, regeneración, alteración, otros, total). Incluye la fila de 2023-2026, leída de `datos/procesados/provisional_2026/volatilidad_2023_2026.csv` (provisional).
+- Tests: `tests/test_serie_historica.py`.
+
+**Contenido de las tablas.** Una fila por candidatura nacional (cabecera nacional de Interior) con el 0,1 % o más en su elección. Se añade también la candidatura de la otra elección aunque quede por debajo del 0,1 % cuando es el mismo partido o hace falta para la versión B; la nota lo dice. Cada fila lleva su justificación. Lo anotado de conocimiento general sin comprobar con una fuente lleva «Por comprobar» en la nota (unas 180 filas, sobre todo de 1977 a 1989).
+
+**Reglas.**
+
+1. **Versión A (estricta).** Una candidatura continúa a la anterior si es el mismo partido o la misma coalición, aunque cambie el nombre o se le sumen partidos que no tuvieron candidatura propia con el 0,1 % en la elección anterior (regla de la tabla de 2023 a 2026). Una coalición o confluencia nueva que une dos o más candidaturas anteriores es nueva. Si una candidatura se divide, la parte principal la continúa y la que se separa es nueva. Cuando un partido se disuelve dentro de otro que conserva su nombre (absorción: PSP y PSPV en el PSOE en 1978, PTE-UC en el PSOE en 1991), continúa el tronco.
+2. **Versión B (continuación).** Regla ya fijada: una candidatura continúa a todas las de la elección anterior cuyos partidos contiene (fusión), y las candidaturas que salen de una anterior la continúan juntas (escisión). Con los criterios del libro de códigos de Emanuele: solo cuentan las escisiones por decisión oficial de una minoría o de un partido de la coalición, y el partido creado por un dirigente que sale o es expulsado es nuevo.
+3. **Simplificaciones.** Un socio menor de una coalición territorial no une grupos cuando eso solo cambia centésimas o encadenaría grupos sin relación: NC en la lista del PSOE en Las Palmas (2015 y 2016), Cs en Navarra Suma, EU y ERC en la coalición del PSM (2004). Cada caso está en su nota.
+
+**Casos conflictivos.**
+
+| Par | Caso | A | B |
+|---|---|---|---|
+| 1977-1979 | PSP-US y PSPV → PSOE | desaparecen (absorción) | se suman al PSOE, con el PSA-PA (iba en Unidad Socialista) |
+| 1977-1979 | PDPC y UDC-IDCC → CiU | CiU nueva | CiU continúa su suma |
+| 1977-1979 | AP → CD; AN18 → UN; ESB y ANV → HB | continúan CD y UN; HB nueva | continúan; HB suma ESB y ANV |
+| 1979-1982 | UCD y CDS | CDS nuevo | CDS nuevo (sin escisión formal; Emanuele) |
+| 1979-1982 | CD → AP-PDP | continúa | continúa |
+| 1982-1986 | PCE → IU | continúa (los socios no tenían candidatura propia) | continúa |
+| 1982-1986 | UCD | desaparece | desaparece (se disuelve sin escisión) |
+| 1982-1986 | MUC y PRD | nuevos | nuevos (Emanuele) |
+| 1986-1989 | CP → PP | continúa | continúa |
+| 1986-1989 | EA | nueva | escisión del PNV (Emanuele) |
+| 1986-1989 | PCPE | nuevo | escisión de IU |
+| 1989-1993 | EE → PSE-EE; PTE-UC → PSOE | desaparecen | se suman al PSOE |
+| 1989-1993 | AIC → CC | continúa | continúa |
+| 1996-2000 | IC-V | nueva | escisión de IU |
+| 1996-2000 | PSOE-Progresistas | continúa el PSOE | continúa el PSOE |
+| 2000-2004 | Nafarroa Bai | nueva | grupo con PNV y EA |
+| 2004-2008 | UPyD | nuevo | nuevo (fundado por dirigentes que salen de otros partidos) |
+| 2004-2008 | NC | nueva | escisión de CC |
+| 2008-2011 | Amaiur y Geroa Bai | nuevas | continúan Nafarroa Bai, EA y Aralar |
+| 2008-2011 | FAC | nuevo | nuevo (dirigente que sale del PP) |
+| 2011-2015 | CiU → DL y Unió | DL continúa; Unió nueva | DL y Unió continúan CiU (Unió sale por decisión de sus órganos) |
+| 2011-2015 | Amaiur → EH Bildu | continúa | continúa |
+| 2011-2015 | Podemos, Cs, Vox | nuevos | nuevos |
+| 2011-2015 | En Comú Podem, Compromís-Podemos, En Marea | nuevas | continúan IU-LV, Equo y Compromís-Q (fusión) |
+| 2015-2016 | Unidos Podemos | nueva | continúa Podemos e IU-UPeC |
+| 2016-2019A | Compromís sale de A la valenciana; En Marea se divide | continúan Compromís y Podemos-EU | un grupo con Unidas Podemos (escisión) |
+| 2016-2019A | Navarra Suma | nueva | continúa el PP (UPN iba en la lista del PP en 2016) |
+| 2019A-2019N | Más País-Equo y Més Compromís | Más País nueva; Més Compromís continúa Compromís | continúan Unidas Podemos (Equo, que firmó Unidas Podemos en abril, firma Más País-Equo) |
+| 2019A-2019N | CCa-PNC-NC | nueva | suma CCa-PNC y NCa |
+
+**Resultado.** B_resto es la versión B con las candidaturas que no están en la tabla juntas en un grupo residual, como hace Emanuele. Solo sirve para la comparación.
+
+| Elección | A | B | Emanuele | B − Emanuele | B_resto |
+|---|---|---|---|---|---|
+| 1979 | 16,43 | 8,76 | 12,9 | −4,14 | 7,87 |
+| 1982 | 44,83 | 44,65 | 43,8 | +0,85 | 43,89 |
+| 1986 | 14,03 | 13,88 | 13,2 | +0,68 | 13,58 |
+| 1989 | 9,73 | 9,44 | 9,45 | −0,01 | 9,14 |
+| 1993 | 13,77 | 12,97 | 11,45 | +1,52 | 12,26 |
+| 1996 | 7,04 | 6,42 | 5,75 | +0,67 | 5,47 |
+| 2000 | 10,69 | 10,17 | 8,85 | +1,32 | 9,37 |
+| 2004 | 12,59 | 12,46 | 10,8 | +1,66 | 11,18 |
+| 2008 | 6,18 | 6,03 | 5,25 | +0,78 | 5,00 |
+| 2011 | 17,99 | 17,12 | 17,0 | +0,12 | 16,55 |
+| 2015 | 37,85 | 32,84 | 35,5 | −2,66 | 32,50 |
+| 2016 | 19,46 | 5,87 | 5,5 | +0,37 | 5,57 |
+| 2019A | 23,44 | 22,96 | 22,85 | +0,11 | 22,59 |
+| 2019N | 13,32 | 11,95 | 11,4 | +0,55 | 11,20 |
+| 2023 | 30,68 | 17,38 | 17,1 | +0,28 | 16,70 |
+| 2026 (provisional) | 12,70 | 10,23 | — | — | — |
+
+1977-1979 se calcula, pero no entra en el ranking (entrada anterior, punto 5).
+
+**Diferencias de más de 1,5 puntos con Emanuele.** Las cuatro son excepciones explícitas en el test. El test aplica el criterio de Emanuele sin tocar la tabla y comprueba que con él la diferencia baja de 1,5; otro test comprueba que sin él sigue por encima, para que la excepción no se quede de más.
+
+- **1979 (−4,14).** Este estudio suma PSP-US y PSPV al PSOE (el PSP se integra en el PSOE en 1978: fusión) y pone el PSA-PA en ese grupo, porque en 1977 iba en Unidad Socialista. Emanuele no hace esa suma: con PSP-US y PSPV como desaparecidos y el PSA-PA como nuevo, la versión B da 11,69. El resto se atribuye a los datos de 1977: Emanuele usa Nohlen y Stöver, que pueden agrupar de otra forma las candidaturas de 1977. Ninguna combinación probada reproduce a la vez sus tres componentes (3,65 / 4,4 / 4,85).
+- **1993 (+1,52) y 2004 (+1,66).** La diferencia está en «otros»: este estudio cuenta como nuevas o desaparecidas las candidaturas de menos del 0,1 %, y Emanuele las junta en una categoría residual. Con su criterio, 12,26 y 11,18. Regeneración y alteración quedan cerca de las suyas (2004: 1,20 y 8,85, frente a 1,2 y 8,7).
+- **2015 (−2,66).** Por la regla de fusión, En Comú Podem, Compromís-Podemos y En Marea continúan IU-LV (ICV, EUiA y EU iban en ella), Equo y Compromís-Q. Emanuele compara IU-LV solo con IU-UPeC, Equo con En Comú Podem y Compromís-Q con Compromís-Podemos, y trata En Marea como nueva. Con su criterio, 36,16 (componentes 19,05 / 15,12 / 1,99, frente a sus 19,0 / 14,85 / 1,65). La tabla no se cambia: la regla de fusión es la que ya se aplicó a SUMAR en 2023 y en la tabla de 2023 a 2026, y se mantiene en toda la serie.
+
+**Efecto en H9 (orientativo; el veredicto se da en el informe).** Las tres mayores de la versión A son 1982, 2015 y 2023; las de la versión B, 1982, 2015 y 2019A. 2026 (provisional) queda fuera de las tres mayores en las dos versiones, y también en la serie de Emanuele. Ninguna de las cuatro excepciones cambia esos puestos.
+
+**Pendiente.**
+
+- Comprobar con fuente las filas marcadas «Por comprobar». Las que más pesan en la cifra: la composición de Unidad Socialista, EC-FED y FDI (1977); la presencia del PAR y de UV en las listas de AP (1982) y del PAR en las del PP (1996 y 2011); IC-V dentro de IU (1996 y 2004); Nafarroa Bai (2004); las confluencias de 2015, y Equo en Unidas Podemos (abril de 2019). Si un pacto contradice la tabla, el cambio va a `docs/desviaciones.md`.
+- La regla de la versión A se ha aplicado par a par; conviene revisarla junto con la tabla de 2019 a 2023, donde Navarra Suma y CCa-PNC-NC se trataron con la misma lógica.
+- La fila de 2023-2026 es provisional; se recalculará con los definitivos.

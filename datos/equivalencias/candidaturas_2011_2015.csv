@@ -1,0 +1,46 @@
+eleccion,cod_cand,siglas,grupo_a,grupo_b,nota
+201111,000128,PP,PP,PP,"A: continúa el PP. B: grupo con Foro, que en 2015 va en la candidatura del PP en Asturias. Por comprobar."
+201111,000137,PSOE,PSOE,PSOE,Mismo partido. En 2015 NC va en la lista del PSOE en Las Palmas; no se unen grupos porque el PSOE y CCa bajan los dos y unirlos no cambia el total.
+201111,000088,IU-LV,IU,IZQ,"IU-LV. A: la continúa IU-UPeC (tronco IU). B: grupo IZQ con Equo y Compromís-Q de 2011 y con IU-UPeC, En Comú Podem, Compromís-Podemos y En Marea de 2015: ICV y EUiA (Cataluña) y EU (Galicia), que iban en IU-LV, entran en esas confluencias (fusión). Por comprobar."
+201111,000168,UPyD,UPYD,UPYD,Mismo partido.
+201111,000026,CiU,CIU,CIU,"A: la continúa Democràcia i Llibertat (DL), con CDC como tronco (parte principal de la escisión). B: la continúan DL y Unió (escisión por decisión formal de los órganos de Unió en junio de 2015). Por comprobar."
+201111,000003,AMAIUR,BILDU,BILDU,"Amaiur. A y B: la continúa EH Bildu, la misma coalición con otro nombre. Por comprobar."
+201111,000054,EAJ-PNV,PNV,PNV,Mismo partido.
+201111,000045,ESQUERRA,ERC,ERC,"A y B: la continúa ERC-Catalunya Sí (ERC con Catalunya Sí, sin candidatura propia en 2011)."
+201111,000039,EQUO,EQUO,IZQ,A: desaparece. B: grupo IZQ (Equo entra en En Comú Podem y en Compromís-Podemos). Por comprobar.
+201111,000014,BNG,BNG,BNG,"A y B: lo continúa Nós-Candidatura Galega, coalición encabezada por el BNG. Por comprobar."
+201111,000024,CC-NC-PNC,CC,CC,CC-NC-PNC. A y B: la continúa CCa-PNC (parte principal). NC va en la lista del PSOE en Las Palmas (ver PSOE). Por comprobar.
+201111,000012,COMPROMÍS-Q,COMPROMIS,IZQ,"Compromís-Q. A: desaparece (en 2015 va en la confluencia Compromís-Podemos-És el moment, nueva). B: grupo IZQ (fusión)."
+201111,000107,PACMA,PACMA,PACMA,Mismo partido.
+201111,000060,FAC,FAC,PP,Foro: en 2015 va en la candidatura del PP en Asturias. Por comprobar. A: desaparece. B: continúa en el PP (fusión).
+201111,000040,Eb,EB,EB,"Misma sigla en 2015 (0,04 %)."
+201111,000106,PA,PA,PA,No se presenta en 2015: desaparece en las dos versiones.
+201111,000149,PxC,PXC,PXC,No se presenta en la elección siguiente con candidatura identificable: desaparece en las dos versiones.
+201111,000132,P.R.C.,PRC,PRC,No se presenta en 2015: desaparece en las dos versiones.
+201111,000061,GBAI,GBAI,GBAI,Misma candidatura.
+201111,000150,PUM+J,PUM+J,PUM+J,"Misma sigla en 2015 (0,02 %)."
+201111,000110,P.C.P.E.,PCPE,PCPE,Mismo partido.
+201512,903316,PP,PP,PP,A: continúa el PP. B: continúa el PP junto con Foro.
+201512,903484,PSOE,PSOE,PSOE,Mismo partido.
+201512,901079,C's,CS,CS,Ciudadanos: no se presentó en 2011. Nuevo en las dos versiones.
+201512,903736,PODEMOS,PODEMOS,PODEMOS,Podemos: partido fundado en 2014. Nuevo en las dos versiones. La candidatura estatal no incluye a partidos con candidatura en 2011; las confluencias van aparte.
+201512,905033,EN COMÚ,ECP,IZQ,"En Comú Podem: Barcelona en Comú, ICV, EUiA, Podemos y Equo. Por comprobar. A: nueva (confluencia). B: grupo IZQ (continúa IU-LV y Equo)."
+201512,904850,IU-UPeC,IU,IZQ,IU-Unidad Popular en Común. A: continúa IU-LV. B: grupo IZQ.
+201512,905008,PODEMOS-COM,PODEMOS-COM,IZQ,Compromís-Podemos-És el moment. Por comprobar. A: nueva (confluencia). B: grupo IZQ (continúa Compromís-Q).
+201512,905063,ERC-CATSI,ERC,ERC,ERC-Catalunya Sí. A y B: continúa ERC.
+201512,904991,DL,CIU,CIU,Democràcia i Llibertat (CDC y otros). A: continúa CiU (parte principal). B: continúa CiU junto con Unió.
+201512,905041,PODEMOS-En,EN MAREA,IZQ,"En Marea: Podemos, Anova, Esquerda Unida y otros. Por comprobar. A: nueva (confluencia). B: grupo IZQ (EU iba en IU-LV)."
+201512,901533,EAJ-PNV,PNV,PNV,Mismo partido.
+201512,902744,PACMA,PACMA,PACMA,Mismo partido.
+201512,901528,EH Bildu,BILDU,BILDU,EH Bildu. A y B: continúa Amaiur. Por comprobar.
+201512,904475,UPYD,UPYD,UPYD,Mismo partido.
+201512,904744,CCa-PNC,CC,CC,CCa-PNC. A y B: continúa CC-NC-PNC. Por comprobar.
+201512,905026,NÓS,BNG,BNG,Nós-Candidatura Galega. A y B: continúa el BNG. Por comprobar.
+201512,904223,unio.cat,UNIO,CIU,Unió: sale de CiU por decisión formal de sus órganos en junio de 2015. A: nueva (escisión como partido nuevo). B: continúa CiU junto con DL (escisión). Por comprobar.
+201512,904688,VOX,VOX,VOX,Vox: partido fundado en 2013. Nuevo en las dos versiones.
+201512,904911,RECORTES CE,RECORTES CERO,RECORTES CERO,No se presentó en la elección anterior con candidatura identificable: nuevo en las dos versiones.
+201512,904976,MÉS,MES,MES,"Més per Mallorca: en 2011 no se presentó con el 0,1 %. Por comprobar. Nuevo en las dos versiones."
+201512,902816,PCPE,PCPE,PCPE,Mismo partido.
+201512,904720,GBAI,GBAI,GBAI,Misma candidatura.
+201512,901471,EB,EB,EB,"Misma sigla que en 2011. Menos del 0,1 %: se añade para emparejarla."
+201512,903755,PUM+J,PUM+J,PUM+J,"Misma sigla que en 2011. Menos del 0,1 %: se añade para emparejarla."

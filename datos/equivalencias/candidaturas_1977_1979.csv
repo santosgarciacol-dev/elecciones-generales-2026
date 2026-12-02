@@ -1,0 +1,63 @@
+eleccion,cod_cand,siglas,grupo_a,grupo_b,nota
+197706,000087,UCD,UCD,UCD,Mismo partido.
+197706,000078,PSOE,PSOE,PSOE,"Mismo partido (la cabecera nacional incluye al PSC-PSOE). B: grupo con PSP-US y PSPV, que se integran en el PSOE en 1978."
+197706,000062,PCE,PCE,PCE,Mismo partido (la cabecera nacional incluye al PSUC).
+197706,000009,AP,AP,AP,"A y B: la continúa Coalición Democrática (CD) en 1979, coalición de AP con partidos que no tuvieron candidatura propia con el 0,1 % en 1977 (regla de la versión A: continúa si no se le suma ninguna candidatura anterior). Por comprobar."
+197706,000080,PSP-US,PSP-US,PSOE,"Unidad Socialista: coalición del PSP con la Federación de Partidos Socialistas; en Andalucía incluía al PSA. Por comprobar. El PSP se integra en el PSOE en 1978. A: desaparece (absorción: continúa el tronco, el PSOE). B: la continúan juntos el PSOE y el PSA-PA de 1979 (fusión del PSP con el PSOE y disolución de la coalición, como CCa-PNC-NC en 2023)."
+197706,000066,PDPC,PDPC,CIU,"Pacte Democràtic per Catalunya, encabezado por CDC. A: desaparece; CiU (1979) es una coalición nueva que une dos candidaturas de 1977. B: continúa en CiU junto con UDC-IDCC (fusión)."
+197706,000069,PNV,PNV,PNV,Mismo partido.
+197706,000032,FDC-EDC,FDC-EDC,FDC,Federación de la Democracia Cristiana (Izquierda Democrática y Federación Popular Democrática). No se presenta en la elección siguiente con candidatura identificable: desaparece en las dos versiones. Por comprobar.
+197706,000088,UDC-IDCC,UDC-IDCC,CIU,Unió del Centre i la Democràcia Cristiana de Catalunya (UDC y Centristes de Catalunya). A: desaparece (CiU es una coalición nueva). B: continúa en CiU con el PDPC (fusión de UDC con CDC). Los Centristes pasan a UCD: no se pueden separar. Por comprobar.
+197706,000028,EC-FED,EC-FED,ERC+PTE,"Esquerra de Catalunya-Front Electoral Democràtic: ERC con el Partit del Treball (PTE de Cataluña). Por comprobar. A: la continúa ERC-FNC (ERFN), con ERC como tronco. B: un grupo con el FDI de 1977 y con ERFN y el PTE de 1979, porque el PTE estaba en las dos candidaturas de 1977."
+197706,000033,FDI,FDI,ERC+PTE,"Frente Democrático de Izquierdas, candidatura del PTE en 1977. Por comprobar. A: la continúa el PTE. B: grupo ERC+PTE (ver EC-FED)."
+197706,000012,ASDCI,PSOE-H,PSOE-H,"Alianza Socialista Democrática, candidatura del PSOE (histórico) con otros partidos en 1977. Por comprobar. A y B: grupo del PSOE (histórico), como etiqueta de la misma candidatura en otras provincias."
+197706,000004,AET,ORT,ORT,"Agrupación Electoral de los Trabajadores, candidatura de la ORT en 1977, que aún no estaba legalizada. Por comprobar. A y B: la continúa la ORT."
+197706,000008,AN18,UN,UN,"Alianza Nacional 18 de Julio (Fuerza Nueva y otros). A y B: la continúa Unión Nacional (1979), con Fuerza Nueva como tronco. Por comprobar."
+197706,000084,RSE,RSE,RSE,Reforma Social Española. No se presenta en la elección siguiente con candidatura identificable: desaparece en las dos versiones. Por comprobar.
+197706,000029,EE,EE,EE,Mismo partido.
+197706,000036,FJONSA,FEJONSA,FEJONSA,Falange Española de las JONS (Auténtica): misma sigla en 1979.
+197706,000040,FUT,FUT,LCR+MC,"Frente por la Unidad de los Trabajadores (LCR, OIC y otros). Por comprobar. A: desaparece. B: lo continúan la LCR y MC-OIC de 1979 (escisión de la coalición)."
+197706,000016,CAIC,PAR,PAR,"Candidatura Aragonesa Independiente de Centro, origen del PAR. A y B: la continúa el PAR. Por comprobar."
+197706,000030,ESB,ESB,HB,Euskal Sozialista Biltzarrea. En 1979 forma parte de Herri Batasuna (coalición nueva). Por comprobar. A: desaparece. B: continúa en HB con ANV (fusión).
+197706,000007,ANV,ANV,HB,"Acción Nacionalista Vasca. Menos del 0,1 %: se añade por la regla de la versión B. A: desaparece. B: continúa en HB con ESB (fusión). Por comprobar."
+197706,000081,PSPV,PSPV,PSOE,Partit Socialista del País Valencià: se integra en el PSOE en 1978 (PSPV-PSOE). A: desaparece (absorción). B: continúa en el grupo del PSOE.
+197706,000053,INDEP,INDEP-1977,INDEP-1977,Candidatura independiente con un escaño. Por comprobar. No se presenta en la elección siguiente con candidatura identificable: desaparece en las dos versiones.
+197706,000077,PSG,UG,UG,"Partido Socialista Galego. En 1979 forma Unidade Galega (PG-POG-PSG) con partidos sin candidatura propia con el 0,1 % en 1977. A y B: la continúa Unidade Galega. Por comprobar."
+197706,000025,DCV,DCV,DCV,Democracia Cristiana Valenciana. Por comprobar. No se presenta en la elección siguiente con candidatura identificable: desaparece en las dos versiones.
+197706,000035,FJONS,FEJONS,UN,Falange Española de las JONS. En 1979 va en Unión Nacional. Por comprobar. A: desaparece. B: continúa en UN junto con AN18 (fusión).
+197706,000090,UNAI,UNAI,UNAI,"Misma sigla en 1979 (0,06 %). Por comprobar."
+197706,000014,BNPG,BNPG,BNPG,Mismo partido.
+197706,000005,AFN,AFN,AFN,Alianza Foral Navarra. No se presenta en la elección siguiente con candidatura identificable: desaparece en las dos versiones.
+197706,000091,URA,URA,URA,No se presenta en la elección siguiente con candidatura identificable: desaparece en las dos versiones. Por comprobar.
+197706,000079,PSOE-H,PSOE-H,PSOE-H,PSOE (histórico): misma sigla en 1979.
+197706,000056,LLIGA,LLIGA,LLIGA,Lliga de Catalunya. No se presenta en la elección siguiente con candidatura identificable: desaparece en las dos versiones.
+197706,000064,PCU,UPC,UPC,"Pueblo Canario Unido. Menos del 0,1 %: se añade porque en 1979 forma Coalición Unión del Pueblo Canario (C-UPC). A y B: la continúa C-UPC. Por comprobar."
+197903,000062,UCD,UCD,UCD,Mismo partido.
+197903,000056,PSOE,PSOE,PSOE,"A: continúa el PSOE (absorbe al PSP y al PSPV). B: continúa la suma de PSOE, PSP-US y PSPV de 1977, junto con el PSA-PA."
+197903,000038,PCE,PCE,PCE,Mismo partido.
+197903,000007,CD,AP,AP,Coalición Democrática: AP con Acción Ciudadana Liberal y otros sin candidatura propia en 1977. A y B: continúa AP. Por comprobar.
+197903,000010,CIU,CIU,CIU,Convergència i Unió (CDC y UDC). A: nueva (coalición que une PDPC y UDC-IDCC). B: continúa su suma (fusión).
+197903,000067,UN,UN,UN,"Unión Nacional (Fuerza Nueva, FE de las JONS y otros). A: continúa AN18. B: continúa AN18 y FE de las JONS. Por comprobar."
+197903,000051,PSA-PA,PSA-PA,PSOE,Partido Socialista de Andalucía-Partido Andaluz. En 1977 iba dentro de Unidad Socialista. Por comprobar. A: nuevo. B: continúa PSP-US junto con el PSOE.
+197903,000047,PNV,PNV,PNV,Mismo partido.
+197903,000060,PTE,PTE,ERC+PTE,Partido del Trabajo de España. A: continúa el FDI. B: grupo ERC+PTE (ver EC-FED de 1977).
+197903,000019,HB,HB,HB,"Herri Batasuna: coalición nueva de ESB, ANV, HASI y LAIA. Por comprobar. A: nueva. B: continúa la suma de ESB y ANV."
+197903,000057,PSOE-H,PSOE-H,PSOE-H,PSOE (histórico). A y B: continúa la suma de sus dos candidaturas de 1977.
+197903,000032,ORT,ORT,ORT,A y B: continúa la candidatura de la ORT de 1977 (AET).
+197903,000015,ERFN,ERC,ERC+PTE,Esquerra Republicana-Front Nacional de Catalunya. Por comprobar. A: continúa EC-FED (tronco ERC). B: grupo ERC+PTE.
+197903,000013,EE,EE,EE,Mismo partido.
+197903,000026,MC-OIC,MC-OIC,LCR+MC,Coalición del Movimiento Comunista y la OIC. A: nueva. B: continúa el FUT con la LCR. Por comprobar.
+197903,000004,BNPG,BNPG,BNPG,Mismo partido.
+197903,000005,C-UPC,UPC,UPC,Coalición Unión del Pueblo Canario. A y B: continúa el PCU de 1977. Por comprobar.
+197903,000003,BEAN,BEAN,BEAN,Bloc d'Esquerra d'Alliberament Nacional. No se presentó en la elección anterior con candidatura identificable: nuevo en las dos versiones.
+197903,000042,PG-POG-PSG,UG,UG,"Unidade Galega (PG, POG y PSG). A y B: continúa el PSG de 1977. Por comprobar."
+197903,000020,IR,IR,IR,Izquierda Republicana. No se presentó en la elección anterior con candidatura identificable: nuevo en las dos versiones.
+197903,000036,PCARL,PCARL,PCARL,Partido Carlista. No se presentó en la elección anterior con candidatura identificable: nuevo en las dos versiones.
+197903,000031,OCEBR-UCE,UCE,UCE,Bandera Roja y Unificación Comunista de España. No se presentó en la elección anterior con candidatura identificable: nuevo en las dos versiones.
+197903,000040,PCT,PCT,PCT,Partido Comunista de los Trabajadores. No se presentó en la elección anterior con candidatura identificable: nuevo en las dos versiones.
+197903,000035,PAR,PAR,PAR,Partido Aragonés Regionalista. A y B: continúa la CAIC de 1977. Por comprobar.
+197903,000024,LCR,LCR,LCR+MC,Liga Comunista Revolucionaria. A: nueva. B: continúa el FUT junto con MC-OIC. Por comprobar.
+197903,000065,UFV,UFV,UFV,No se presentó en la elección anterior con candidatura identificable: nuevo en las dos versiones.
+197903,000018,FJONSA,FEJONSA,FEJONSA,Falange Española de las JONS (Auténtica): misma sigla que en 1977.
+197903,000052,PSAR - PSDA,PSAR,PSAR,No se presentó en la elección anterior con candidatura identificable: nuevo en las dos versiones. Por comprobar.
+197903,000068,UNAI,UNAI,UNAI,"Misma sigla que en 1977. Menos del 0,1 %: se añade para emparejarla. Por comprobar."

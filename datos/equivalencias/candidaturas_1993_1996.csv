@@ -1,0 +1,39 @@
+eleccion,cod_cand,siglas,grupo_a,grupo_b,nota
+199306,000001,PSOE,PSOE,PSOE,Mismo partido.
+199306,000002,PP,PP,PP,"A: continúa el PP. B: grupo con el PAR, que en 1996 va en la candidatura del PP en Aragón. Por comprobar."
+199306,000004,IU,IU,IU,Mismo partido.
+199306,000055,CIU,CIU,CIU,Mismo partido.
+199306,000003,CDS,CDS,CDS,"A y B: lo continúa UC (Unión Centrista), nombre del CDS en 1996. Por comprobar."
+199306,000094,EAJ-PNV,PNV,PNV,Mismo partido.
+199306,000005,CC,CC,CC,Mismo partido.
+199306,000077,HB,HB,HB,Misma candidatura.
+199306,000062,ERC,ERC,ERC,Mismo partido.
+199306,000048,VERDES,VERDES,VERDES,No se presenta en la elección siguiente con candidatura identificable: desaparece en las dos versiones. Por comprobar.
+199306,000030,PAR,PAR,PP,En 1996 va en la candidatura del PP en Aragón. Por comprobar. A: desaparece. B: continúa en el PP (fusión).
+199306,000113,EA-EUE,EA,EA,EA-EUE. A y B: la continúa EA.
+199306,000067,BNG,BNG,BNG,Mismo partido.
+199306,000086,UV,UV,UV,Mismo partido.
+199306,000025,PA,PA,PA,Mismo partido.
+199306,000009,LE,LE,LE,No se presenta en la elección siguiente con candidatura identificable: desaparece en las dos versiones.
+199306,000008,ARM-ADE,ARM-ADE,ARM-ADE,No se presenta en la elección siguiente con candidatura identificable: desaparece en las dos versiones.
+199306,000080,PAP,PAP,PAP,No se presenta en la elección siguiente con candidatura identificable: desaparece en las dos versiones.
+199306,000088,UPV,UPV,UPV,A y B: la continúa UPV-BN. Por comprobar.
+199306,000013,PST,PST,PST,No se presenta en la elección siguiente con candidatura identificable: desaparece en las dos versiones.
+199306,000045,UPCA,UPCA,UPCA,No se presenta en la elección siguiente con candidatura identificable: desaparece en las dos versiones.
+199306,000029,CHA,CHA,CHA,"Chunta Aragonesista. Menos del 0,1 %: se añade para emparejarla con la de 1996."
+199603,000091,PP,PP,PP,A: continúa el PP. B: continúa el PP junto con el PAR.
+199603,000108,PSOE,PSOE,PSOE,Mismo partido.
+199603,000041,IU,IU,IU,Mismo partido.
+199603,000015,CIU,CIU,CIU,Mismo partido.
+199603,000022,EAJ-PNV,PNV,PNV,Mismo partido.
+199603,000010,CC,CC,CC,Mismo partido.
+199603,000009,BNG,BNG,BNG,Mismo partido.
+199603,000036,HB,HB,HB,Misma candidatura.
+199603,000025,ERC,ERC,ERC,Mismo partido.
+199603,000068,PA,PA,PA,Mismo partido.
+199603,000021,EA,EA,EA,Mismo partido.
+199603,000124,UV,UV,UV,Mismo partido.
+199603,000058,LVE,LVE,LVE,No se presentó en la elección anterior con candidatura identificable: nuevo en las dos versiones. Por comprobar.
+199603,000014,CHA,CHA,CHA,Mismo partido.
+199603,000116,UC,CDS,CDS,UC: continúa el CDS. Por comprobar.
+199603,000122,UPV-BN,UPV,UPV,UPV-BN: continúa la UPV. Por comprobar.

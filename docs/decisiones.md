@@ -35,3 +35,16 @@ Los totales provinciales (07 y 08) coinciden con el resultado oficial publicado 
 **Motivo.** La diferencia es demasiado pequeña para alterar ningún resultado por sección, y excluir dos provincias enteras haría perder más información de la que protege. La discrepancia se informa en el notebook `notebooks/03_leer_mesas_2023.ipynb` y en el informe.
 
 La misma comprobación se repetirá con 2019 y 2026.
+
+## 02/12/2026. Reparto de escaños por la ley D'Hondt
+
+El reparto se programa en `src/estudio/escanos/dhondt.py` siguiendo el artículo 163 de la LOREG (texto consolidado del BOE, consultado el 02/12/2026):
+
+- Barrera del 3 % sobre los votos válidos de la circunscripción (votos a candidaturas más votos en blanco, art. 96.5). La comparación se hace con números enteros para que el 3 % justo cuente como dentro («al menos el 3 por 100»).
+- Empate de cocientes: el escaño va a la candidatura con más votos totales (art. 163.1.d).
+- Ceuta y Melilla: la ley elige a la candidatura más votada (art. 163.2). Con un solo escaño, D'Hondt da el mismo resultado, así que se usa la misma función.
+- Los datos de entrada son los totales provinciales oficiales (ficheros 07 y 08), según la decisión del 01/12/2026.
+
+**Decisión.** Si dos candidaturas empatan en cociente y en votos totales por el último escaño, la función se detiene con un error en lugar de asignar el escaño.
+
+**Motivo.** En ese caso la ley manda un sorteo (art. 163.1.d), que un programa no puede sustituir. Detenerse evita dar como resultado un reparto que la ley no establece. En julio de 2023 no se da ningún empate de este tipo: el reparto calculado coincide con los escaños oficiales en las 52 provincias (`tests/test_dhondt.py`). Si apareciera en una simulación, se informará del empate en lugar de resolverlo.

@@ -116,3 +116,19 @@ Regeneración y alteración coinciden: la tabla de equivalencias trata SUMAR, Cs
 4. ***Who Governs* (17,0) queda como fuente sin test:** no se ha leído su método.
 
 **Pendiente.** La serie de Emanuele permite comprobar la versión B elección a elección desde 1979 (H9). Abril de 2019 a noviembre de 2019 (Emanuele: 11,4) necesita los datos de abril de 2019.
+
+## 02/12/2026. Serie histórica de la volatilidad para H9
+
+Decisión tomada antes de abrir ningún dato de 2026.
+
+**Decisión.** La serie de Pedersen de 1977 a 2026 se calcula en las dos versiones que pide el pre-registro (H9), con tablas de equivalencias propias:
+
+1. Una tabla por cada par de elecciones consecutivas, con el mismo formato que `datos/equivalencias/candidaturas_2019_2023.csv`: cada fila lleva su grupo en la versión A (estricta) y en la versión B (continuación), y una nota con la fuente de cada asignación.
+2. Los votos salen de los totales provinciales oficiales de Interior (ficheros 07 y 08), que bastan para Pedersen aunque no haya datos por mesa en las elecciones antiguas. El formato de cada ZIP se comprueba antes de usarlo.
+3. La versión B se compara elección a elección con la serie de Emanuele, con el mismo criterio que en la entrada anterior (regeneración y alteración a 0,05; total a 0,5). Cada diferencia mayor se investiga y se documenta.
+4. La versión A no tiene serie publicada con la que compararla. Se comprueba solo por coherencia interna, y así se declarará en el informe.
+5. No se usa la serie publicada de Emanuele en lugar de la propia: su umbral del 1 % y sus decisiones caso a caso no coinciden del todo con las de este estudio.
+
+**Motivo.** Es la regla del pre-registro, sin cambios. Las tablas de equivalencias hacen falta igualmente para la versión B, y la columna de la versión A solo añade una decisión por fila.
+
+**Calendario.** Es trabajo de varias sesiones. Se planifica como bloque aparte, después de cargar los datos de 2026: la serie solo hace falta para el veredicto de H9.

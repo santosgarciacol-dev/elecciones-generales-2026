@@ -37,6 +37,23 @@ De dónde sale cada dato, cuándo se descargó y qué contiene. Los ficheros est
 - Búsqueda de versiones posteriores (02/12/2026): no hay capturas del PDF después del 04/05/2023. La única otra copia encontrada (publicada por el medio Poder360 en julio de 2023) es el mismo fichero.
 - Uso: comparación externa de los índices de noviembre de 2019 (sesión 5b) y de la serie histórica (H9). Para 2023 y 2026 no hay cifra de Gallagher publicada.
 
+## Emanuele, volatilidad electoral y sus componentes (Europa occidental)
+
+- Datos: Vincenzo Emanuele (Luiss, Roma), *Dataset of Electoral Volatility and its internal components in Western Europe (1945-2015)* y su actualización con las elecciones de 2015 a 2026. Cita que pide el autor: Emanuele, V. (2015), *Dataset of Electoral Volatility and its internal components in Western Europe (1945-2015)*, Rome: Italian Center for Electoral Studies, http://dx.doi.org/10.7802/1112
+- Descarga: 02/12/2026, desde la web del autor, en `datos/originales/referencias/` (datos de un tercero: no se suben al repositorio):
+  - `emanuele_dataset_1945-2015.xlsx`: https://www.vincenzoemanuele.com/uploads/8/0/5/1/80519836/dataset_of_electoral_volatility_and_its_internal_components_in_western_europe__1945-2015_.xlsx (29.816 bytes, SHA-256 `9b7836e0881b84faa1c84a92bbcd6c19e051e6d4bfd0c8f991d03fc706d687fe`).
+  - `emanuele_update_2015-2026.xlsx`: https://www.vincenzoemanuele.com/uploads/8/0/5/1/80519836/update_on_elections_2015-2026.xlsx (12.456 bytes, SHA-256 `b8d55accd198e1e2f7f5653c187b71e44d5a5e63e2b06c95a6b9ea21bda791aa`).
+  - `emanuele_codebook.pdf`: https://www.vincenzoemanuele.com/uploads/8/0/5/1/80519836/codebook_and_dataset_information.pdf (libro de códigos del 21/09/2026; 246.405 bytes, SHA-256 `0eaa425cd158fd9292edcbf6b72436a3ee690e08b994f3e27e4ac2a38834d3c2`).
+- Contenido para España: volatilidad total (TV) y sus componentes de 1979 a 2023. Julio de 2023: regeneración (RegV) 3,75, alteración (AltV) 12,3, partidos por debajo del 1 % (OthV) 1,05, total 17,1. Noviembre de 2019: total 11,4.
+- Método (libro de códigos): fusiones y escisiones según Bartolini y Mair (1990: 311-312), que cuentan como alteración; solo son escisiones las separaciones por decisión oficial de una minoría del partido. Un partido entra o sale del sistema al cruzar el 1 % nacional (regeneración); los que están por debajo del 1 % en las dos elecciones van aparte (OthV), comparados uno a uno hasta el 0,1 %. En España, los porcentajes se recalculan sin los votos en blanco. Las notas de España solo detallan casos de 1982, 1986 y 1989.
+- Condiciones de uso: el libro de códigos solo pide la cita. Por comprobar en la web del autor antes de publicar datos derivados.
+
+## Casal Bértoa, *Who Governs*: volatilidad electoral
+
+- Datos: Casal Bértoa, F. (2026), *Database on WHO GOVERNS in Europe and beyond*, PSGo, https://whogoverns.eu. Fichero `datos/originales/referencias/whogoverns_electoral_volatility_2026.xlsx`, descargado el 02/12/2026 de https://whogoverns.eu/wp-content/uploads/2026/01/Electoral-volatility-2026.xlsx (24.936 bytes, SHA-256 `8add7d84745417d69378575f7a0a76a5f843722f118ba659b14b1d0e89b59ccb`). Dato de un tercero: no se sube al repositorio.
+- Contenido para España (filas «Spain III»): volatilidad total de 1982 a 2023. Julio de 2023: 17,0. Noviembre de 2019: 10,7.
+- Método y condiciones de uso: no leídos todavía.
+
 ## CIS, estudio 3584. Preelectoral elecciones generales 2026
 
 - Dirección: https://www.cis.es/documents/d/guest/MD3584-zip (enlazado desde la página «Avance de resultados del estudio 3584»).

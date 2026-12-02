@@ -1,9 +1,9 @@
 """Tests de la volatilidad de Pedersen y de la tabla de equivalencias.
 
-No hay cifra publicada comprobada de Pedersen entre noviembre de 2019
-y julio de 2023 con estas mismas equivalencias: la fórmula se comprueba
-con casos calculados a mano, y la tabla, con su cobertura y su
-coherencia con los ficheros de Interior.
+La fórmula se comprueba con casos calculados a mano; la tabla de
+equivalencias, con su cobertura y su coherencia con los ficheros de
+Interior; y la versión B de 2019 a 2023, con la descomposición
+publicada por Emanuele (ver docs/fuentes.md).
 """
 
 from pathlib import Path
@@ -13,6 +13,7 @@ import pytest
 from estudio.indices.basicos import pedersen
 from estudio.indices.por_territorio import agregar_nacional
 from estudio.indices.volatilidad import (
+    descomponer_volatilidad,
     leer_equivalencias,
     volatilidad_nacional,
     votos_por_grupo,
@@ -117,3 +118,59 @@ def test_volatilidad_2019_2023(equivalencias, nacionales):
     # La versión estricta da más volatilidad que la de continuación:
     # trata como nuevos a SUMAR, CCa, NC-bc y UPN.
     assert 0 < vol["b"] < vol["a"] < 100
+
+
+# ---------------------------------------------------------------------
+# Descomposición y comparación con Emanuele
+# ---------------------------------------------------------------------
+
+def test_descomposicion_caso_a_mano():
+    # A: 60 % -> 50 % (por encima del 1 % en las dos: alteración, 5).
+    # B: 39,5 % -> 49,5 % (alteración, 5).
+    # C: 0,5 % -> 0 % (por debajo en las dos: otros, 0,25).
+    # D: 0 % -> 0,5 % (otros, 0,25).
+    partes = descomponer_volatilidad(
+        {"A": 600, "B": 395, "C": 5}, {"A": 500, "B": 495, "D": 5}
+    )
+    assert partes["alteracion"] == pytest.approx(10)
+    assert partes["otros"] == pytest.approx(0.5)
+    assert partes["regeneracion"] == pytest.approx(0)
+    assert partes["total"] == pytest.approx(10.5)
+
+
+def test_descomposicion_partido_que_entra():
+    # B pasa del 0 % al 20 %: entra en el sistema (regeneración, 10).
+    # A pierde 20 puntos y sigue dentro (alteración, 10).
+    partes = descomponer_volatilidad({"A": 100}, {"A": 80, "B": 20})
+    assert partes["regeneracion"] == pytest.approx(10)
+    assert partes["alteracion"] == pytest.approx(10)
+
+
+@necesita_zips
+def test_descomposicion_suma_lo_mismo_que_pedersen(equivalencias, nacionales):
+    for version in ["a", "b"]:
+        antes = votos_por_grupo(nacionales["201911"], equivalencias, "201911", version)
+        despues = votos_por_grupo(nacionales["202307"], equivalencias, "202307", version)
+        partes = descomponer_volatilidad(antes, despues)
+        assert partes["total"] == pytest.approx(pedersen(antes, despues))
+
+
+@necesita_zips
+def test_version_b_coincide_con_emanuele(equivalencias, nacionales):
+    # Emanuele, actualización 2015-2026, España, 23/07/2023:
+    # regeneración 3,75; alteración 12,3; otros 1,05; total 17,1.
+    # Tolerancias (docs/decisiones.md, 02/12/2026, fijadas conociendo
+    # ya el total publicado):
+    # - regeneración y alteración: 0,05, el paso de redondeo con el que
+    #   publica Emanuele. Son los componentes que dependen de la tabla
+    #   de equivalencias.
+    # - total: 0,5. La diferencia está en los partidos por debajo del
+    #   1 % en las dos elecciones: contamos como nuevas o desaparecidas
+    #   las candidaturas de menos del 0,1 %, y Emanuele compara solo
+    #   hasta el 0,1 %.
+    antes = votos_por_grupo(nacionales["201911"], equivalencias, "201911", "b")
+    despues = votos_por_grupo(nacionales["202307"], equivalencias, "202307", "b")
+    partes = descomponer_volatilidad(antes, despues)
+    assert partes["regeneracion"] == pytest.approx(3.75, abs=0.05)
+    assert partes["alteracion"] == pytest.approx(12.3, abs=0.05)
+    assert partes["total"] == pytest.approx(17.1, abs=0.5)

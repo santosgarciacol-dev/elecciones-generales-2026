@@ -10,11 +10,31 @@ De dónde sale cada dato, cuándo se descargó y qué contiene. Los ficheros est
 - Condiciones de uso (aviso legal de Infoelectoral, https://infoelectoral.interior.gob.es/es/aviso-legal/): reutilización permitida, incluso con modificación, citando «Origen de los datos: Ministerio del Interior», indicando la fecha de actualización si consta, sin desnaturalizar la información y sin sugerir que el Ministerio participa en el estudio o lo apoya.
 - Comprobaciones: ver `notebooks/03_leer_mesas_2023.ipynb`. Discrepancia entre los ficheros de mesa y los totales oficiales en Toledo y Cantabria: ver `docs/decisiones.md` (01/12/2026).
 
+## Interior, resultados del Congreso de noviembre de 2019 por mesa
+
+- Dirección: https://infoelectoral.interior.gob.es/estaticos/docxl/apliextr/02201911_MESA.zip (área de descargas de Infoelectoral: Congreso, noviembre 2019, nivel mesa). Descarga con el navegador.
+- Descarga: 02/12/2026. Fichero `02201911_MESA.zip`, 5.752.461 bytes, SHA-256 `e7b621f295d7bf79b794941d4f11e7bcf7bd971ecbd6eb21dd4269d59926e441`. Fecha de los ficheros en el servidor: 26/12/2019.
+- Contenido: ficheros `01021911.DAT` a `10021911.DAT` y el mismo diseño de registro que 2023 (`FICHEROS.doc` / `FICHEROS.rtf`, de 2010).
+- Condiciones de uso: las mismas que 2023 (aviso legal de Infoelectoral).
+- Primera lectura con el lector de 2023, sin tests todavía: las longitudes de línea coinciden con el diseño de registro, 52 provincias, 350 escaños, 59.607 filas de mesa (52 del CERA) y 106 candidaturas. Pendiente: las comprobaciones de coherencia y contra el BOE, como en 2023.
+
 ## BOE, resultados oficiales de las elecciones generales de 2023
 
 - Resolución de 30 de agosto de 2023 de la Presidencia de la Junta Electoral Central, BOE núm. 209, de 1 de septiembre de 2023: https://www.boe.es/diario_boe/txt.php?id=BOE-A-2023-18907
 - Corrección de errores: BOE-A-2023-19537 (14/09/2023), solo afecta a una cifra del Senado en Madrid.
 - Consultada el 01/12/2026 para la comprobación 4 (Toledo y Cantabria).
+- Consultada de nuevo el 02/12/2026 para los tests de índices: cuadro I (electores, votantes, votos válidos, a candidaturas, en blanco y nulos por provincia y total estatal; los electores incluyen el CERA) y cuadro II (votos y escaños por candidatura, total estatal; el PSC figura aparte del PSOE). El cuadro I está publicado como imagen en la versión de texto del BOE.
+
+## Gallagher, «Election indices» (índices de desproporcionalidad y número efectivo de partidos)
+
+- Autor: Michael Gallagher (Trinity College Dublin). Documento `ElectionIndices.pdf`, 61 páginas, creado el 18/01/2023 según los metadatos del propio PDF.
+- Dirección original (ya no existe, da error 404 desde enero de 2024): https://www.tcd.ie/Political_Science/people/michael_gallagher/ElSystems/Docts/ElectionIndices.pdf
+- Copia usada: Wayback Machine, captura del 04/05/2023: https://web.archive.org/web/20230504231304/https://www.tcd.ie/Political_Science/people/michael_gallagher/ElSystems/Docts/ElectionIndices.pdf
+- Descarga: 02/12/2026. Fichero `datos/originales/referencias/ElectionIndices.pdf`, 358.404 bytes, SHA-256 `4da394677d3c9d1e0e8cc8e41e17f03ecb4464ff6d3b9ea602033c650e3f807b`. Es obra de un tercero: no se sube al repositorio.
+- España (página 41 del PDF): índice de mínimos cuadrados (LSq), número efectivo de partidos electorales (Eff Nv) y parlamentarios (Eff Ns), de 1977 a noviembre de 2019. No incluye 2023 porque el documento es anterior a esas elecciones.
+- Método: el documento remite al apéndice B de Gallagher y Mitchell (eds.), *The Politics of Electoral Systems* (Oxford University Press, 2008). Cuando el total de votos publicado no coincide con la suma de los partidos, usa la suma de los partidos. No dice cómo trata los votos en blanco ni las coaliciones; por comprobar antes de fijar la tolerancia de la comparación.
+- Búsqueda de versiones posteriores (02/12/2026): no hay capturas del PDF después del 04/05/2023. La única otra copia encontrada (publicada por el medio Poder360 en julio de 2023) es el mismo fichero.
+- Uso: comparación externa de los índices de noviembre de 2019 (sesión 5b) y de la serie histórica (H9). Para 2023 y 2026 no hay cifra de Gallagher publicada.
 
 ## CIS, estudio 3584. Preelectoral elecciones generales 2026
 

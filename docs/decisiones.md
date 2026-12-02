@@ -48,3 +48,17 @@ El reparto se programa en `src/estudio/escanos/dhondt.py` siguiendo el artículo
 **Decisión.** Si dos candidaturas empatan en cociente y en votos totales por el último escaño, la función se detiene con un error en lugar de asignar el escaño.
 
 **Motivo.** En ese caso la ley manda un sorteo (art. 163.1.d), que un programa no puede sustituir. Detenerse evita dar como resultado un reparto que la ley no establece. En julio de 2023 no se da ningún empate de este tipo: el reparto calculado coincide con los escaños oficiales en las 52 provincias (`tests/test_dhondt.py`). Si apareciera en una simulación, se informará del empate en lugar de resolverlo.
+
+## 02/12/2026. Cálculo de los índices de participación, número efectivo y Gallagher
+
+Funciones en `src/estudio/indices/` (`basicos.py` con las fórmulas y `por_territorio.py` con su aplicación a las tablas de Interior).
+
+**Decisiones.**
+
+1. **Participación sobre el CER.** Se calcula con los totales oficiales de cada provincia (fichero 07, que incluyen el CERA) menos las filas del CERA del fichero 09. Así se respeta la decisión del 01/12/2026 de usar los totales provinciales oficiales. Votantes = votos en blanco + nulos + votos a candidaturas.
+2. **Base de los porcentajes del número efectivo y de Gallagher:** la suma de los votos a candidaturas, sin votos en blanco. Es el criterio que describe Gallagher en las notas de su serie de índices (`docs/fuentes.md`), con la que se compararán los resultados de noviembre de 2019.
+3. **Total de España:** cada candidatura se suma a su cabecera nacional (campo del fichero 03). El PSC y el resto de federaciones socialistas cuentan como PSOE; las listas territoriales de SUMAR, como SUMAR. El BOE da el PSC aparte del PSOE; el resto de cifras por candidatura coincide con el BOE (`tests/test_indices.py`).
+4. **Escaños:** los oficiales del fichero 08, que coinciden con el reparto D'Hondt propio en las 52 provincias.
+5. **Divisiones entre 0:** las funciones no las evitan. Un censo de 0 o una lista vacía son errores en los datos y deben detener el cálculo, no producir un 0.
+
+**Motivo.** Los criterios 2 y 3 hacen comparables las cifras propias con la serie de Gallagher y con la literatura, que tratan a PSOE y PSC como un solo partido. Para 2023 no hay cifra publicada de Gallagher: los índices se comprueban con casos de resultado conocido y con Toledo calculado a mano.

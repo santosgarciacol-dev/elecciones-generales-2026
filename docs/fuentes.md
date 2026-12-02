@@ -17,7 +17,13 @@ De dónde sale cada dato, cuándo se descargó y qué contiene. Los ficheros est
 - Contenido: ficheros `01021911.DAT` a `10021911.DAT` y el mismo diseño de registro que 2023 (`FICHEROS.doc` / `FICHEROS.rtf`, de 2010).
 - Condiciones de uso: las mismas que 2023 (aviso legal de Infoelectoral).
 - Lectura con el lector de 2023: las longitudes de línea coinciden con el diseño de registro, 52 provincias, 350 escaños, 59.607 filas de mesa (52 del CERA) y 106 candidaturas.
-- Comprobaciones (`tests/test_2019.py`): los votos de las mesas cuadran con los totales provinciales en todas las provincias y candidaturas; el censo de escrutinio difiere en 46 provincias (ver `docs/decisiones.md`, 02/12/2026); el reparto D'Hondt propio coincide con los escaños oficiales; el número efectivo de partidos y el índice de Gallagher nacionales coinciden con la serie de Gallagher (6,36, 6,07 y 4,68). Pendiente: comparar los totales con el BOE de 2019.
+- Comprobaciones (`tests/test_2019.py`): los votos de las mesas cuadran con los totales provinciales en todas las provincias y candidaturas; el censo de escrutinio difiere en 46 provincias (ver `docs/decisiones.md`, 02/12/2026); el reparto D'Hondt propio coincide con los escaños oficiales; el número efectivo de partidos y el índice de Gallagher nacionales coinciden con la serie de Gallagher (6,36, 6,07 y 4,68). Los totales nacionales y de Toledo, Navarra y Badajoz, y los votos y escaños por candidatura, coinciden con el BOE de 2019 (entrada siguiente).
+
+## BOE, resultados oficiales de las elecciones generales de noviembre de 2019
+
+- Resolución de 29 de noviembre de 2019 de la Presidencia de la Junta Electoral Central, BOE núm. 289, de 2 de diciembre de 2019: https://www.boe.es/diario_boe/txt.php?id=BOE-A-2019-17344 (cuadros publicados como imagen en la versión de texto; PDF: https://www.boe.es/boe/dias/2019/12/02/pdfs/BOE-A-2019-17344.pdf).
+- Corrección de errores: BOE-A-2019-18147 (Resolución de 17 de diciembre de 2019, BOE núm. 303, de 18 de diciembre): https://www.boe.es/diario_boe/txt.php?id=BOE-A-2019-18147. En Zaragoza, 23.196 votos atribuidos a Más País-Equo eran de la coalición Más País-Chunta Aragonesista-Equo; Más País-Equo pasa de 353.541 a 330.345 votos en el total estatal, con los mismos 2 escaños. El cuadro I no cambia.
+- Consultada el 02/12/2026 para los tests de `tests/test_2019.py`: cuadro I (total estatal y Toledo, Navarra y Badajoz) y cuadro II (votos y escaños por candidatura, total estatal; el PSC y PP-FORO figuran aparte del PSOE y del PP). Los ficheros de Interior ya recogen la corrección.
 
 ## BOE, resultados oficiales de las elecciones generales de 2023
 

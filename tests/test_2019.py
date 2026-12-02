@@ -116,3 +116,66 @@ def test_indices_coinciden_con_gallagher(votos_prov):
     assert indices["gallagher"] == pytest.approx(6.36, abs=0.005)
     assert indices["nep_votos"] == pytest.approx(6.07, abs=0.005)
     assert indices["nep_escanos"] == pytest.approx(4.68, abs=0.005)
+
+
+# ---------------------------------------------------------------------
+# Resultado oficial (BOE-A-2019-17344, con la corrección BOE-A-2019-18147)
+# ---------------------------------------------------------------------
+
+def test_totales_coinciden_con_boe(totales_prov):
+    # Cuadro I, total estatal (CERA incluido).
+    assert totales_prov["censo_escrutinio"].sum() == 37001379
+    votantes = (
+        totales_prov["votos_blanco"] + totales_prov["votos_nulos"]
+        + totales_prov["votos_candidaturas"]
+    )
+    assert votantes.sum() == 24507715
+    assert totales_prov["votos_candidaturas"].sum() == 24041001
+    assert totales_prov["votos_blanco"].sum() == 217227
+    assert totales_prov["votos_nulos"].sum() == 249487
+
+
+def test_provincias_coinciden_con_boe(totales_prov):
+    # Cuadro I: electores, votos a candidaturas, blancos y nulos de las
+    # tres provincias con más diferencia de censo entre mesas y total
+    # (Navarra, Badajoz) y de Toledo.
+    boe = {
+        "45": (525752, 360813, 2661, 5145),
+        "31": (512826, 331531, 3451, 3014),
+        "06": (554994, 366560, 3599, 6781),
+    }
+    columnas = ["censo_escrutinio", "votos_candidaturas", "votos_blanco", "votos_nulos"]
+    for provincia, valores in boe.items():
+        fila = totales_prov[totales_prov["provincia"] == provincia].iloc[0]
+        assert tuple(fila[columnas]) == valores
+
+
+def test_nacional_coincide_con_boe(votos_prov):
+    # Cuadro II, total estatal. El BOE da aparte el PSC (794.666 votos,
+    # 12 escaños) y PP-FORO (129.945, 2); con la cabecera nacional se
+    # suman al PSOE (5.997.533, 108) y al PP (4.917.095, 87).
+    # MÁS PAÍS-EQUO: 330.345 votos según la corrección de errores
+    # (en la primera publicación, 353.541).
+    nacional = agregar_nacional(votos_prov, leer_candidaturas(ZIP_2019))
+    boe = {
+        "PSOE": (5997533 + 794666, 108 + 12),
+        "PP": (4917095 + 129945, 87 + 2),
+        "VOX": (3656979, 52),
+        "PODEMOS-IU": (2381960, 26),
+        "Cs": (1650318, 10),
+        "ERC-SOBIRANISTES": (874859, 13),
+        "ECP-GUANYEM": (549173, 7),
+        "JxCAT-JUNTS": (530225, 8),
+        "EAJ-PNV": (379002, 6),
+        "EH Bildu": (277621, 5),
+        "CUP-PR": (246971, 2),
+        "PODEMOS-EU": (188231, 2),
+        "CCa-PNC-NC": (124289, 2),
+        "NA+": (99078, 2),
+        "BNG": (120456, 1),
+        "PRC": (68830, 1),
+    }
+    por_siglas = nacional.set_index("siglas")
+    for siglas, (votos, escanos) in boe.items():
+        assert por_siglas.loc[siglas, "votos"] == votos
+        assert por_siglas.loc[siglas, "escanos"] == escanos

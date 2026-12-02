@@ -116,7 +116,7 @@ def test_volatilidad_2019_2023(equivalencias, nacionales):
         "201911", "202307",
     )
     # La versión estricta da más volatilidad que la de continuación:
-    # trata como nuevos a SUMAR, CCa, NC-bc y UPN.
+    # trata como nuevos a SUMAR, CCa, NC-bc, UPN y PDeCAT-E-CiU.
     assert 0 < vol["b"] < vol["a"] < 100
 
 
@@ -155,6 +155,24 @@ def test_descomposicion_suma_lo_mismo_que_pedersen(equivalencias, nacionales):
         assert partes["total"] == pytest.approx(pedersen(antes, despues))
 
 
+# Criterio de Emanuele para el PDeCAT de 2023: solo cuenta como
+# escisión la decidida formalmente por un órgano del partido, y la
+# separación de 2020 fue por bajas individuales. Para él es un partido
+# nuevo. Este estudio, siguiendo el pre-registro (escisiones como
+# continuación en la versión B), lo suma a JUNTS (docs/decisiones.md,
+# 02/12/2026). Para comparar lo mismo con lo mismo, el test aplica el
+# criterio de Emanuele en ese único caso.
+CRITERIO_EMANUELE_2023 = {"000055": "PDECAT"}
+
+
+@necesita_zips
+def test_junts_version_b_suma_el_pdecat(equivalencias, nacionales):
+    # En la versión B, JUNTS 2023 incluye a PDeCAT-E-CiU (32.016 votos).
+    grupos = votos_por_grupo(nacionales["202307"], equivalencias, "202307", "b")
+    assert grupos["JUNTS"] == 395429 + 32016
+    assert "PDECAT" not in grupos
+
+
 @necesita_zips
 def test_version_b_coincide_con_emanuele(equivalencias, nacionales):
     # Emanuele, actualización 2015-2026, España, 23/07/2023:
@@ -169,7 +187,10 @@ def test_version_b_coincide_con_emanuele(equivalencias, nacionales):
     #   las candidaturas de menos del 0,1 %, y Emanuele compara solo
     #   hasta el 0,1 %.
     antes = votos_por_grupo(nacionales["201911"], equivalencias, "201911", "b")
-    despues = votos_por_grupo(nacionales["202307"], equivalencias, "202307", "b")
+    despues = votos_por_grupo(
+        nacionales["202307"], equivalencias, "202307", "b",
+        cambios=CRITERIO_EMANUELE_2023,
+    )
     partes = descomponer_volatilidad(antes, despues)
     assert partes["regeneracion"] == pytest.approx(3.75, abs=0.05)
     assert partes["alteracion"] == pytest.approx(12.3, abs=0.05)

@@ -132,3 +132,21 @@ Decisión tomada antes de abrir ningún dato de 2026.
 **Motivo.** Es la regla del pre-registro, sin cambios. Las tablas de equivalencias hacen falta igualmente para la versión B, y la columna de la versión A solo añade una decisión por fila.
 
 **Calendario.** Es trabajo de varias sesiones. Se planifica como bloque aparte, después de cargar los datos de 2026: la serie solo hace falta para el veredicto de H9.
+
+## 02/12/2026. Composición de las coaliciones y el PDeCAT en la versión B
+
+La composición de las coaliciones de la tabla de equivalencias (`datos/equivalencias/candidaturas_2019_2023.csv`) se ha comprobado con los pactos de coalición presentados ante la Junta Electoral Central (`docs/fuentes.md`). Las notas de la tabla citan ahora esa fuente en lugar de «por comprobar».
+
+**Correcciones de las notas, sin efecto en las cifras:**
+
+- Navarra Suma 2019 es formalmente una coalición de UPN y Cs. El PP no firma el pacto: entra en la lista porque UPN le cede los puestos 3 y 5 al Congreso.
+- CCa-PNC-NC 2019 la firman Coalición Canaria y Nueva Canarias. El PNC iba aliado con CCa, pero no firma.
+- La etiqueta «MÁS PAÍS» de 2019 es la coalición Más País-Equo con otra denominación en algunas provincias.
+
+**Decisión sobre el PDeCAT.** El pacto de 2019 muestra que JxCAT-JUNTS era una coalición del PDeCAT y Junts per Catalunya. En 2023 se presentan por separado (JUNTS y PDeCAT-E-CiU): es una escisión. El pre-registro (H9) define la versión B como «escisiones como continuación». Por eso, en la versión B, JUNTS y PDeCAT-E-CiU de 2023 continúan juntas a JxCAT-JUNTS de 2019. En la versión A, PDeCAT-E-CiU es un partido nuevo.
+
+Esto **sustituye** el punto 5 de la entrada «Tabla de equivalencias de candidaturas y volatilidad de Pedersen», que trataba el PDeCAT como nuevo también en la versión B. Aquel punto contradecía la letra del pre-registro. Se corrige antes de abrir los datos de 2026, porque es la misma regla que se aplicará a la división de Sumar.
+
+**Resultado nuevo.** Versión B: 17,38 (antes 17,51). Versión A: 30,68, sin cambios. Las cifras de `docs/nota_volatilidad_2019_2023.md` son anteriores a esta corrección.
+
+**Comparación con Emanuele.** Emanuele solo cuenta como escisión la que decide formalmente una minoría dentro del partido. La separación de 2020 fue por bajas individuales, así que para él el PDeCAT es un partido nuevo. Con nuestra regla, la alteración queda en 12,23, a 0,07 de su 12,3. Las tolerancias no se cambian. El test de comparación aplica el criterio de Emanuele solo en ese caso (`CRITERIO_EMANUELE_2023` en `tests/test_volatilidad.py`) para comparar lo mismo con lo mismo, y con él sigue dando 3,74 y 12,30.

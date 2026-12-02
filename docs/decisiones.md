@@ -62,3 +62,14 @@ Funciones en `src/estudio/indices/` (`basicos.py` con las fórmulas y `por_terri
 5. **Divisiones entre 0:** las funciones no las evitan. Un censo de 0 o una lista vacía son errores en los datos y deben detener el cálculo, no producir un 0.
 
 **Motivo.** Los criterios 2 y 3 hacen comparables las cifras propias con la serie de Gallagher y con la literatura, que tratan a PSOE y PSC como un solo partido. Para 2023 no hay cifra publicada de Gallagher: los índices se comprueban con casos de resultado conocido y con Toledo calculado a mano.
+
+## 02/12/2026. Censo de los ficheros de mesa de noviembre de 2019
+
+Al pasar a noviembre de 2019 las comprobaciones de 2023 (`tests/test_2019.py`):
+
+- Los votos (por candidatura, en blanco y nulos) de las mesas coinciden con los totales provinciales en las 52 provincias.
+- El censo de escrutinio de las mesas difiere del total provincial (fichero 07) en 46 provincias. En total, 37.002.468 electores en las mesas frente a 37.001.379 en los totales provinciales: 1.089 de diferencia (un 0,003 %). Las mayores, Navarra (+570) y Badajoz (−145). No se sabe a qué se debe.
+
+**Decisión.** La misma que para 2023 (entrada del 01/12/2026): el censo y los votantes de la participación salen de los totales provinciales del fichero 07, menos las filas del CERA del fichero 09. Los análisis por sección usan el censo de las mesas tal como viene, sin corregirlo.
+
+**Motivo.** Es la regla ya fijada para 2023, aplicada igual a 2019. Calculada con el censo de las mesas, la participación sin CERA de cada provincia cambiaría como mucho 0,08 puntos (Navarra).

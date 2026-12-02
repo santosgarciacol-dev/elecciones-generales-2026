@@ -16,7 +16,8 @@ De dónde sale cada dato, cuándo se descargó y qué contiene. Los ficheros est
 - Descarga: 02/12/2026. Fichero `02201911_MESA.zip`, 5.752.461 bytes, SHA-256 `e7b621f295d7bf79b794941d4f11e7bcf7bd971ecbd6eb21dd4269d59926e441`. Fecha de los ficheros en el servidor: 26/12/2019.
 - Contenido: ficheros `01021911.DAT` a `10021911.DAT` y el mismo diseño de registro que 2023 (`FICHEROS.doc` / `FICHEROS.rtf`, de 2010).
 - Condiciones de uso: las mismas que 2023 (aviso legal de Infoelectoral).
-- Primera lectura con el lector de 2023, sin tests todavía: las longitudes de línea coinciden con el diseño de registro, 52 provincias, 350 escaños, 59.607 filas de mesa (52 del CERA) y 106 candidaturas. Pendiente: las comprobaciones de coherencia y contra el BOE, como en 2023.
+- Lectura con el lector de 2023: las longitudes de línea coinciden con el diseño de registro, 52 provincias, 350 escaños, 59.607 filas de mesa (52 del CERA) y 106 candidaturas.
+- Comprobaciones (`tests/test_2019.py`): los votos de las mesas cuadran con los totales provinciales en todas las provincias y candidaturas; el censo de escrutinio difiere en 46 provincias (ver `docs/decisiones.md`, 02/12/2026); el reparto D'Hondt propio coincide con los escaños oficiales; el número efectivo de partidos y el índice de Gallagher nacionales coinciden con la serie de Gallagher (6,36, 6,07 y 4,68). Pendiente: comparar los totales con el BOE de 2019.
 
 ## BOE, resultados oficiales de las elecciones generales de 2023
 

@@ -287,3 +287,23 @@ Decisión tomada con una revisión de la literatura y de los ficheros de Interio
 - Font Fàbregas, J. (1995), *REIS*, 71-72, 11-37.
 - Linz y Montero (1999).
 - Libro de códigos de Emanuele (21/09/2026).
+
+## 02/12/2026. H1, fuente encuesta: variables del 3584, fijadas antes de cruzarlas
+
+Concreta la fuente 2 de H1 (pre-registro: «recuerdo de voto de 2023 cruzado con intención de voto») y la regla 3 de la validación externa (`docs/desviaciones.md`). Se fija leyendo solo la sintaxis `ES3584`, antes de cruzar las respuestas.
+
+1. **Variables.**
+   - `RECUERDO` (posiciones 390-393, «Participación + Recuerdo de voto en las elecciones generales de julio de 2023»): 3 = Vox; 9997 = no votó; 9995 = no tenía edad.
+   - `INTENCIONG` (posiciones 48-51, «Intención de voto en las elecciones generales de 2026»): 3 = Vox; 9997 = no votaría.
+   - `PESO` (402-409) y `PROV` (18-19).
+2. **Categorías.**
+   - Origen: Vox 2023; no votante 2023 (no votó + no tenía edad, que son las altas del censo); resto de opciones 2023.
+   - Destino: Vox 2026; no votaría; resto de opciones 2026.
+   - **Fuera:** no recuerda, no sabe, no contesta, no tenía derecho a voto, «no sabe todavía» y las respuestas genéricas «algún partido de izquierdas / de derechas» (8993, 8994).
+   - Las bajas del censo no aparecen en una encuesta.
+3. **Medida (la del pre-registro, con proporciones ponderadas de la muestra válida):**
+   - ganancia neta desde la no votación = % (no votante 2023 → Vox 2026) − % (Vox 2023 → no votaría);
+   - proporción = esa ganancia / (% Vox 2026 − % Vox 2023).
+   - Se informa tal cual, aunque salga mayor que 1 o negativa.
+4. **Intervalo.** Bootstrap con la regla de H10: 1.000 réplicas, remuestreo dentro de cada provincia y semilla 20261129, percentiles 2,5 y 97,5.
+5. **Veredicto.** Esta fuente sola no decide H1: el pre-registro exige dos fuentes. Mientras no haya inferencia ecológica por secciones (definitivos por mesa) ni postelectoral de 2026, se informa como resultado parcial.

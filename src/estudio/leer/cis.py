@@ -56,6 +56,10 @@ CAMPOS_3584 = {
     "PROV": (17, 19),
     "EDADEXACTA": (31, 34),
     "PESO": (401, 409),
+    # H1 (decisión del 02/12/2026): intención de voto en 2026 ("48-51")
+    # y participación + recuerdo de voto de 2023 ("390-393").
+    "INTENCIONG": (47, 51),
+    "RECUERDO": (389, 393),
 }
 for _k in range(1, 27):
     _inicio = 59 + 2 * (_k - 1)
@@ -88,4 +92,7 @@ def leer_3584(ruta_zip):
     })
     for k in range(1, 27):
         salida[f"PROBPARTIDOS_{k}"] = df[f"PROBPARTIDOS_{k}"].astype(int)
+    # Códigos del CIS sin cambiar (3 = Vox; 9997 = no votaría / no votó...).
+    salida["intencion"] = df["INTENCIONG"].astype(int)
+    salida["recuerdo"] = df["RECUERDO"].astype(int)
     return salida

@@ -251,3 +251,39 @@ Tomada en ausencia de Santos, que pidió seguir sin preguntas y buscar la mejor 
 ## 02/12/2026. Provisionales de 2026: escrutinio del 99,99 %
 
 La regla de provisionales pedía descargar con el escrutinio al 100 %. El escrutinio provisional terminó en el 99,99 % de las mesas (61.031 de 61.033; envío 144, 30/11/2026 02:12 UTC): no llega al 100 % en Lleida (99,82 %) y Sevilla (99,96 %). Es el máximo que publicó Interior, y se usa así. La diferencia que queda la corregirán los definitivos.
+
+## 02/12/2026. Serie histórica de H9: participación sobre el CER y tratamiento de 1977 y 1982
+
+Decisión tomada con una revisión de la literatura y de los ficheros de Interior. Completa la entrada «Serie histórica de la volatilidad para H9» y no cambia la regla del pre-registro.
+
+**Participación sobre el CER (duda A).**
+
+1. **El CERA va separado en los ficheros de Interior desde 1986.**
+   - En el fichero 09 aparece como municipio 999 (FICHEROS.doc, posiciones 14-16).
+   - Comprobado en los ZIP descargados: 1977 y 1979 no traen filas de mesa; 1982 trae mesas sin filas CERA; desde 1986, 52 filas CERA en cada elección.
+   - El origen es la LOREG de 1985, que escruta el voto CERA aparte (Álvarez Vélez y Corres-Illera, 2024, *Revista de Derecho Político*, 120, 181-208, doi:10.5944/rdp.120.2024.41766, p. 188).
+   - Interior da sus cifras desde 1986 (García-Guereta, 2017, *Las elecciones generales en España 1977-2016*, Ministerio del Interior, NIPO 126-17-028-1, pp. 16-18).
+2. **Definición principal:** votantes / CER, con CER = censo de escrutinio sin las filas CERA. Desde 1986 se calcula así.
+3. **1977, 1979 y 1982:** se usa el censo de escrutinio municipal (fichero 05) y se declara el límite.
+   - En 1979 y 1982, los inscritos en el censo especial de residentes ausentes (RD 3341/1977) están censados en un municipio y no se pueden separar.
+   - En esas tres elecciones la suma de municipios no casa con el total oficial (diferencias de entre −84.000 y +77.000 electores).
+   - Ese tramo se marca en el gráfico y la tabla como de definición distinta.
+   - No se restan cifras del INE: el INE solo publica el censo de residentes y no residentes desde 2002, con referencia anual y no por elección.
+   - No se ha encontrado literatura académica que construya una serie homogénea sobre el CER desde 1977. Interior (2017, p. 48) usa el censo total.
+4. **H9 se contrasta sobre la serie que empieza en 1986** (definición homogénea). La serie desde 1977 se informa como sensibilidad. El veredicto solo se da por sólido si las dos dan el mismo resultado.
+
+**Volatilidad (duda B).**
+
+5. **1977 sale del ranking:** no tiene una elección anterior comparable. Así lo hacen Emanuele (la serie española empieza en 1979) y Casal Bértoa. Linz y Montero (1999, *The Party Systems of Spain*, Instituto Juan March, Working Paper 1999/138, tabla 6) calculan 1979-1977 = 9,9.
+6. **1982 en la versión B:** el CDS es un partido nuevo, porque no hubo una escisión formal de UCD (libro de códigos de Emanuele, nota sobre España), y CD continúa en AP-PDP. Con eso, 1982 queda en torno a 43-46, como en Linz y Montero (42,8) y Emanuele (43,8).
+7. **El 19,7 que da Who Governs para 1982 no se usa como referencia.** Su regla de sucesión no está documentada y ninguna regla habitual lo reproduce.
+8. **La serie propia se contrasta con Emanuele elección a elección.** Toda diferencia de más de 1,5 puntos se explica.
+9. **Se publica una tabla de sensibilidad:** el puesto de 2026 en el ranking según la versión A, la versión B, la serie de Emanuele y las variantes de 1982.
+
+**Referencias** (comprobadas por la sesión de escritorio el 02/12/2026; el informe completo, con lo leído entero y lo leído solo en resumen, está en el historial de la sesión):
+- García-Guereta (2017).
+- Álvarez Vélez y Corres-Illera (2024).
+- Montero, J. R. (1984), *REIS*, 28, 223-242.
+- Font Fàbregas, J. (1995), *REIS*, 71-72, 11-37.
+- Linz y Montero (1999).
+- Libro de códigos de Emanuele (21/09/2026).

@@ -23,3 +23,29 @@ Cada cambio en hipótesis, umbrales, medidas o decisiones de tratamiento hecho d
   4. **Medida.** La misma que en 2019→2023: para cada opción de 2023, el reparto de sus votantes en 2026 según `lphom` frente al de cada encuesta; resumen = media de las diferencias absolutas en puntos, ponderada por el tamaño de cada opción de 2023. Las bajas del censo no se comparan (no aparecen en una encuesta). Sin umbral de aprobado.
   5. **Publicación.** Se publican la matriz completa de cada fuente, las diferencias y el resumen, salga como salga. Si el postelectoral de 2026 no se ha publicado al cerrar la entrega correspondiente, la comparación con él queda pendiente y se dice así.
 - **Por qué:** la validación de 2019→2023 prueba el método en una elección anterior. Esta lo prueba en la elección que estudia el trabajo, con dos fuentes independientes, y con reglas cerradas antes de ver los datos para que el resultado no pueda influir en cómo se compara.
+
+## 02/12/2026. H7b: tres variantes del perímetro de Unidad del Pueblo Canario
+
+- **Qué cambia.** H7b se calcula con tres tratamientos de Unidad del Pueblo Canario (UPC), que incluye a Nueva Canarias (NC-bc). NC-bc se presentó sola en 2023 y no iba en Sumar:
+  1. «entera»: UPC se suma entera;
+  2. «sin_upc»: UPC no se suma;
+  3. «menos_nc»: a UPC se le restan los votos de NC-bc de 2023 en Las Palmas (42.430) y Santa Cruz de Tenerife (3.165), con un mínimo de 0, y solo el resto se suma.
+- **Veredicto.** Solo cuenta si las tres variantes coinciden. Si no, el veredicto es «no concluyente».
+- **Cuándo se fija.** Después de ver el resultado provisional con UPC entera (0 escaños de diferencia). Por eso va aquí.
+- **Resultado provisional.** Las tres variantes dan 0 escaños de diferencia para la izquierda: **refutada en las tres**. Agrupadas, las candidaturas de Sumar 2023 pasan de 13 a 14 escaños, pero el escaño sale de otro partido del grupo izquierda.
+- **Por qué.**
+  - La literatura avisa de que una coalición no suma los votos de sus miembros. Gago Rivas (2023, *Revista Internacional de Sociología*, 81(3), e235, doi:10.3989/ris.2023.81.3.22.00660, p. 3) estudia Unidos Podemos en 2016. Gschwend y Hooghe (2008, *European Journal of Political Research*, 47(5), 556-577, doi:10.1111/j.1475-6765.2008.00787.x, pp. 557-559) describen la deserción de los votantes de los socios pequeños. Benoit (2002, *Electoral Studies*, 21(1), 35-46, doi:10.1016/S0261-3794(00)00033-0; leído solo el resumen) muestra que, sin el efecto psicológico, el efecto mecánico se sobreestima.
+  - Por tanto, H7b mide **solo el efecto mecánico de D'Hondt con los votos fijos**, una cota superior, y así se informará.
+  - Las tres variantes evitan que el veredicto dependa de cómo se trata un socio que no estaba en el perímetro de 2023.
+
+## 02/12/2026. Tabla de equivalencias de 2023 a 2026: comprobación con los pactos oficiales
+
+- **Qué se ha hecho.** La tabla se cerró con la prensa porque no se podían leer los pactos oficiales. El 02/12/2026 se leyeron los pactos de coalición de la Junta Electoral Central, después de ver los datos provisionales. Están en `datos/originales/jec/pactos_coalicion_2026/`, con los firmantes en el LEEME.
+- **Resultado.** **No hay que cambiar ninguna asignación.**
+  - Frente Amplio: IU, Movimiento Sumar, Catalunya en Comú, Más Madrid, CHA, Izquierda Asturiana, Recortes Cero, Batzarre, Verdes Equo, Iniciativa del Pueblo Andaluz y Somos Partido Progresista. Podemos no firma.
+  - Compromís: Front Valencià incluye a Podemos, EUPV, ERPV y Recortes Cero.
+  - UPC: NC-bc, Podemos, Movimiento Sumar e IU Canaria.
+  - La candidatura de Ceuta «PODEMOS (PAZ,CASA Y TRABAJO)» es de la agrupación de Podemos (lista de candidaturas de Interior).
+  - La coalición ERC-EH Bildu es solo para el Senado: no hay EH Bildu-ERC al Congreso en Navarra. La regla de territorio no se llega a aplicar.
+  - D21 incluye a Ciudadanos. Cs no se presentó en 2023, así que D21 sigue siendo nueva en las dos versiones.
+- **Matiz que no cambia nada.** En la versión A, Frente Amplio continúa a SUMAR aunque incorpora a Recortes Cero, que en 2023 se presentó sola (0,03 % de los votos). Según la regla A de la tabla, eso no rompe la continuidad, y el efecto en Pedersen es despreciable.

@@ -75,7 +75,7 @@ De dónde sale cada dato, cuándo se descargó y qué contiene. Los ficheros est
 - Dirección: https://www.cis.es/documents/d/guest/MD3584-zip (enlazado desde la página «Avance de resultados del estudio 3584»).
 - Descarga: 30/11/2026. Fichero `MD3584.zip`, 16.155.019 bytes, SHA-256 `141512b1263f4b2bc7ac687b8e210d0fe940146ff0c42c8d89ff94075bb5f5cb`.
 - Contenido del ZIP: `codigo3584.pdf`, `DA3584` (datos en ancho fijo), `ES3584` (sintaxis de SPSS), `FT3584.pdf` (ficha técnica), `cues3584.pdf` (cuestionario), `3584.sav` (datos en SPSS), `3584_csv.zip` (datos en CSV).
-- Leído hasta ahora: cuestionario, ficha técnica y sintaxis. Los ficheros de datos no se han abierto (ver `docs/preregistro.md`, sección 1).
+- Leído hasta el 30/11/2026: cuestionario, ficha técnica y sintaxis (ver `docs/preregistro.md`, sección 1). El 02/12/2026 se abrió el fichero de datos `DA3584` para contrastar H10, leyendo solo provincia, edad, peso y la pregunta P6 (`src/estudio/leer/cis.py`, `leer_3584`). Variables y reglas fijadas antes de abrirlo: `docs/decisiones.md`, entrada «H10: detalles de cálculo».
 - Ficha técnica: entrevista telefónica (CATI), 45.074 entrevistas realizadas, del 7 al 30 de octubre de 2026. Muestra no proporcional por provincia (mínimo 300). Pesos: `PESO`, `PESOCCAA` y `PESOPROV`, con ajuste por estudios.
 - Uso y redistribución de los microdatos: condiciones generales de reutilización del CIS (ver la entrada siguiente).
 

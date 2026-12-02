@@ -46,3 +46,46 @@ def leer_3420(ruta_zip):
         # El peso viene con coma decimal ("1,41998"): se cambia por punto.
         "peso": df["PESO"].str.replace(",", ".").astype(float),
     })
+
+
+# Estudio 3584 (preelectoral de las generales de noviembre de 2026).
+# Posiciones del DATA LIST de ES3584 (decisión del 02/12/2026, H10).
+# P6: PROBPARTIDOS_1 a PROBPARTIDOS_26, dos cifras cada una, desde la
+# posición 60 ("PROBPARTIDOS_1 60-61" -> (59, 61)).
+CAMPOS_3584 = {
+    "PROV": (17, 19),
+    "EDADEXACTA": (31, 34),
+    "PESO": (401, 409),
+}
+for _k in range(1, 27):
+    _inicio = 59 + 2 * (_k - 1)
+    CAMPOS_3584[f"PROBPARTIDOS_{_k}"] = (_inicio, _inicio + 2)
+
+
+def leer_3584(ruta_zip):
+    """Variables del estudio 3584 que usa H10.
+
+    Devuelve una tabla con una fila por entrevista: provincia (dos
+    cifras), edad (entero), peso (número con decimales) y las 26
+    columnas PROBPARTIDOS_1 ... PROBPARTIDOS_26 como enteros, con los
+    códigos del CIS sin cambiar (0 a 10 nota, 96 no procede, 97 no
+    conoce, 98 no sabe, 99 no contesta).
+    """
+    with zipfile.ZipFile(ruta_zip) as z:
+        texto = z.read("DA3584").decode("ISO-8859-1")
+    df = pd.read_fwf(
+        io.StringIO(texto),
+        colspecs=list(CAMPOS_3584.values()),
+        names=list(CAMPOS_3584.keys()),
+        dtype=str,
+        header=None,
+    )
+    salida = pd.DataFrame({
+        "provincia": df["PROV"].str.strip().str.zfill(2),
+        "edad": df["EDADEXACTA"].astype(int),
+        # Coma decimal, como en el 3420.
+        "peso": df["PESO"].str.replace(",", ".").astype(float),
+    })
+    for k in range(1, 27):
+        salida[f"PROBPARTIDOS_{k}"] = df[f"PROBPARTIDOS_{k}"].astype(int)
+    return salida

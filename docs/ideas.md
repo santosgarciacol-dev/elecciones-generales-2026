@@ -38,3 +38,10 @@ Propuestas que no están en el plan. Las decide Santos. Cada una dice de dónde 
 - **Qué aportaría:** si Interior publica provisionales por mesa (la web de 2026 tiene un apartado «Resultados de mesa», hoy vacío), estimar `lphom` de 2023 a 2026 con ellos, repetir con los definitivos e informar de las diferencias celda a celda. Mediría si se puede adelantar el análisis con provisionales sin cambiar las conclusiones.
 - **Límite:** no es una validación del modelo, y así debe decirse: provisionales y definitivos apenas difieren (sobre todo por el voto exterior, que no tiene sección), así que la comparación mide robustez, no acierto. Si solo hay datos por municipio, habría que valorar si compensa hacerlo a ese nivel.
 - **Estado:** propuesta del 02/12/2026, pendiente de decisión.
+
+## 6. Comprobación de la inferencia ecológica con los algoritmos tslphom y nslphom
+
+- **De dónde sale:** Pavía y Romero (2024, *Sociological Methods & Research*, 53(3), 1491-1533, https://doi.org/10.1177/00491241221092725) proponen dos algoritmos de programación lineal que, en casi 500 elecciones con matriz real conocida, son más precisos que el algoritmo de referencia de `lphom`. Están en el mismo paquete `lphom` (funciones `tslphom` y `nslphom`).
+- **Qué aportaría:** repetir la estimación de 2019→2023 (y después la de 2023→2026) con esos algoritmos y comparar las matrices con las de `lphom`. Si coinciden, refuerza la estimación; si no, delimita su incertidumbre.
+- **Límite:** el pre-registro fija `lphom` con la opción `raw`. Esto solo sería una comprobación de sensibilidad, que no cambia ningún veredicto. Habría que comprobar antes su consumo de memoria con las provincias grandes.
+- **Estado:** propuesta del 02/12/2026, pendiente de decisión.

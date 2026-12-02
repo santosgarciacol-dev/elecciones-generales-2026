@@ -227,3 +227,27 @@ Santos pidió seguir sin preguntas y documentarlo todo. Estas decisiones concret
 ## 02/12/2026. Formato y estilo del informe (decisión delegada)
 
 Santos delegó en la sesión de escritorio las decisiones de formato, estructura y estilo del trabajo final («Decídelo tú todo como creas mejor», 02/12/2026). La delegación no cubre el pre-registro, las hipótesis, los umbrales ni los métodos. Las reglas están en `docs/guia_estilo.md`: estructura en ocho capítulos más anexos, ficha fija por hipótesis (enunciado, regla, datos, cifra con intervalo al 95 %, veredicto y sensibilidad), APA 7, coma decimal, decimales por tipo de cifra, vocabulario neutral y anexo de reproducibilidad. Siguen abiertos el formato de salida (decisión 6 de la sesión 1) y la extensión, que depende de la normativa del máster (no comprobada).
+
+## 02/12/2026. Tabla de equivalencias de 2023 a 2026, cerrada antes de leer los votos de 2026
+
+Tomada en ausencia de Santos, que pidió seguir sin preguntas y buscar la mejor solución analítica. Se cierra **antes de leer ningún voto de 2026**, como exige H7 del pre-registro. Para cerrarla solo se ha usado información previa a la elección: la lista de candidaturas de la web de resultados (sin votos), el BOE de candidaturas proclamadas (BOE-A-2026-23103) y la composición de las coaliciones según la prensa (EFE y Europa Press), porque los pactos oficiales de la Junta Electoral Central no se pudieron leer (su web bloquea las consultas automáticas y el Wayback Machine estaba fuera de servicio). Fichero: `datos/equivalencias/candidaturas_2023_2026.csv`.
+
+**Reglas.**
+
+1. **Versión A, «escisiones como partidos nuevos»** (pre-registro, H9): una candidatura continúa a otra si contiene las mismas candidaturas de 2023, aunque cambie de nombre o se le sumen partidos que en 2023 no tuvieron candidatura propia. Cuando una candidatura de 2023 se divide, la parte principal la continúa y las que se separan son nuevas.
+2. **Versión B, «escisiones como continuación»** (regla de Bartolini y Mair que aplica Emanuele): las candidaturas de 2026 que salen de una de 2023 la continúan juntas (escisión), y una candidatura de 2026 que reúne partidos de varias candidaturas de 2023 las continúa a todas (fusión).
+3. **Regla de territorio.** Un socio de coalición solo une grupos si su partido tuvo candidatura propia, o formaba parte de otra, en esa misma provincia en 2023. Evita fusiones sin contenido: por ejemplo, EH Bildu-ERC en Navarra no une a ERC con EH Bildu, porque ERC no se presentó en Navarra en 2023.
+4. Las candidaturas que no están en la tabla cuentan como nuevas o desaparecidas.
+
+**Consecuencias principales.**
+
+- **SUMAR 2023.** A: la continúa Frente Amplio, presentado como su relevo; Podemos, Compromís-Front Valencià, Unidad del Pueblo Canario (UPC) y Drago son nuevos. B: un solo grupo (SUMAR+NC) con Frente Amplio, Podemos, Compromís-Front Valencià, UPC y Drago en 2026, y SUMAR, NC-bc y Recortes Cero en 2023 (NC-bc entra porque forma UPC con Podemos, Sumar e IU).
+- **PP y UPN.** En 2026 se presentan juntos en Navarra (UPN-PP). A: UPN-PP es nueva y UPN desaparece. B: PP y UPN forman un solo grupo en las dos elecciones.
+- **H7.** La continuadora de Sumar es Frente Amplio (grupo A). Las candidaturas de 2026 que en 2023 iban dentro de Sumar (simulación de H7b) son Frente Amplio, Podemos, Compromís-Front Valencià, UPC y Drago. UPC incluye a NC-bc, que no iba en Sumar en 2023: es un límite que se dirá al informar de H7b.
+- **Desaparecen** en las dos versiones: PDeCAT y la CUP, que no se presentan. **Nuevas** en las dos: SALF y D21.
+
+**Pendiente de comprobar con los pactos oficiales** cuando se puedan leer: la composición de Frente Amplio y sus marcas territoriales, de Compromís-Front Valencià y de UPC, y si la candidatura de Ceuta «PODEMOS (PAZ,CASA Y TRABAJO)» es de Podemos. Si algún pacto contradice la tabla, el cambio irá a `docs/desviaciones.md`, porque se habrá hecho después de ver los datos.
+
+## 02/12/2026. Provisionales de 2026: escrutinio del 99,99 %
+
+La regla de provisionales pedía descargar con el escrutinio al 100 %. El escrutinio provisional terminó en el 99,99 % de las mesas (61.031 de 61.033; envío 144, 30/11/2026 02:12 UTC): no llega al 100 % en Lleida (99,82 %) y Sevilla (99,96 %). Es el máximo que publicó Interior, y se usa así. La diferencia que queda la corregirán los definitivos.

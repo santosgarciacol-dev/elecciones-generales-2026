@@ -98,6 +98,22 @@ De dónde sale cada dato, cuándo se descargó y qué contiene. Los ficheros est
 - Solo el total nacional está al 100 % escrutado (`getScopeDataTopPartidosGanadores`, nivel 1, con 103 candidaturas). No hay ninguna provincia completa. Varios ficheros están comprimidos (gzip o brotli; ver `LEEME.md`).
 - Uso: probar el lector de los provisionales de 2026 contra los definitivos de 2023 (solo a nivel nacional).
 
+## Interior, resultados provisionales de 2026
+
+- Respuestas JSON de la web oficial de resultados (https://resultados.29neleccionesgenerales.es), descargadas sin modificar el 02/12/2026 entre las 21:33:58 y las 21:34:30 UTC con el navegador, por la sesión de escritorio con autorización de Santos. Carpeta `datos/originales/interior/congreso_202611_provisional/` (fuera de git): paquete original `provisionales_2026_paquete.json` (111.412.605 bytes, SHA-256 `506c2aa10035eff2919be04b52b277d49860aa3e62383278ddaeed819b16b41b`), las respuestas separadas en `json/` y `MANIFIESTO.tsv` con la URL, la hora, el tamaño y el SHA-256 de cada una.
+- Contenido: lista de candidaturas sin votos; España, 19 comunidades y 52 provincias; municipios de cada provincia; distritos de siete municipios. Sin voto exterior (CERA). Escrutinio provisional final: 99,99 % de las mesas (`docs/decisiones.md`, 02/12/2026).
+- Uso: según la regla de provisionales y definitivos (`docs/decisiones.md`), con la etiqueta «provisional». Condiciones: «Origen de los datos: Ministerio del Interior».
+
+## BOE, candidaturas proclamadas de 2026
+
+- BOE-A-2026-23103 (BOE de 3 de noviembre de 2026), candidaturas proclamadas para las elecciones al Congreso de los Diputados y al Senado convocadas por el Real Decreto 806/2026: https://www.boe.es/buscar/doc.php?id=BOE-A-2026-23103. Consultado el 02/12/2026 para la tabla de equivalencias de 2023 a 2026 (534 candidaturas proclamadas al Congreso y 21 no proclamadas).
+
+## Prensa, coaliciones de las elecciones de 2026
+
+- Composición de las coaliciones registradas ante la Junta Electoral Central, según EFE y Europa Press (17 y 18/10/2026), consultada el 02/12/2026 porque los pactos oficiales no se pudieron leer: https://www.infobae.com/espana/agencias/2026/10/17/nueve-coaliciones-se-registran-ante-la-jec-para-las-elecciones-del-29n/ ; https://www.galiciapress.es/articulo/politica/2026-10-17/6055565-registradas-jec-nueve-coaliciones-electorales-congreso-tres-senado-cuatro-autonomicas ; https://www.democrata.es/politica/nueve-coaliciones-se-inscriben-en-la-jec-para-las-generales-dos-al-congreso-tres-al-senado-y-cuatro-autonomicas/
+- Frente Amplio como relevo de Sumar: https://www.elsaltodiario.com/partidos-politicos/nuevo-sumar-se-llamara-frente-amplio-espera-presentar-candidato-tres-semanas (25/09/2026). La CUP no se presenta: https://www.democrata.es/politica/ampliacion-la-militancia-de-la-cup-avala-no-concurrir-al-29n-con-un-68-9-de-apoyos/
+- Son fuentes secundarias. Pendiente: comprobarlas con los pactos oficiales de la JEC.
+
 ## Interior, estructura de la web de resultados de 2026 (sin resultados)
 
 - Web oficial: https://resultados.29neleccionesgenerales.es. Guardados el 02/12/2026 en `datos/originales/interior/congreso_202611_estructura/`: la configuración (`2026_getConfig.json`) y la lista de territorios (`2026_getNomenclator_v14.json`, 15.328.873 bytes, SHA-256 `a6693fcca226fd8d6ad9a0173032bc5874a2b549c06914b57e253191e951fb4b`). Ninguno contiene votos, escaños ni escrutinio.

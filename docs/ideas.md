@@ -45,3 +45,14 @@ Propuestas que no están en el plan. Las decide Santos. Cada una dice de dónde 
 - **Qué aportaría:** repetir la estimación de 2019→2023 (y después la de 2023→2026) con esos algoritmos y comparar las matrices con las de `lphom`. Si coinciden, refuerza la estimación; si no, delimita su incertidumbre.
 - **Límite:** el pre-registro fija `lphom` con la opción `raw`. Esto solo sería una comprobación de sensibilidad, que no cambia ningún veredicto. Habría que comprobar antes su consumo de memoria con las provincias grandes.
 - **Estado:** propuesta del 02/12/2026, pendiente de decisión.
+
+## Exploratorio realizado: convergencia territorial de la participación (02/12/2026)
+
+- **De dónde sale.** Del mandato de Santos del 02/12/2026 (hacer el proyecto «lo más interesante posible y original»), aplicado con los provisionales por municipio. No estaba pre-registrado: va en el capítulo de análisis exploratorios.
+- **Qué hace.** Compara la participación sobre el CER de cada municipio en 2023 (definitivos, sin CERA) y en 2026 (provisionales), por tramo de tamaño y por quintil de renta neta media por hogar del Atlas de renta del INE (2023). Código: `src/estudio/exploratorio/participacion_municipal.py`.
+- **Primer resultado, provisional y descriptivo, sobre municipios:**
+  - en 2023, los municipios pequeños votaban más (75,7 % por debajo de 1.000 habitantes, frente a 68,9 % entre 20.000 y 100.000);
+  - en 2026, la participación se iguala en torno al 79-81 % en todos los tramos;
+  - el salto crece con la renta media del municipio: +6,0 puntos en el quintil más bajo y +9,8 en el más alto.
+- **Límite.** Son municipios, no personas (falacia ecológica). Los indicadores de renta son de 2023. Lo que diga de las personas solo puede venir del CIS.
+- **Estado.** Hecho como exploratorio. Si Santos quiere convertirlo en contraste, tendría que pre-registrarse antes de los definitivos por sección.

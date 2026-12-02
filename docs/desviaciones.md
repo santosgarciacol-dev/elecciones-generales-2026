@@ -49,3 +49,16 @@ Cada cambio en hipótesis, umbrales, medidas o decisiones de tratamiento hecho d
   - La coalición ERC-EH Bildu es solo para el Senado: no hay EH Bildu-ERC al Congreso en Navarra. La regla de territorio no se llega a aplicar.
   - D21 incluye a Ciudadanos. Cs no se presentó en 2023, así que D21 sigue siendo nueva en las dos versiones.
 - **Matiz que no cambia nada.** En la versión A, Frente Amplio continúa a SUMAR aunque incorpora a Recortes Cero, que en 2023 se presentó sola (0,03 % de los votos). Según la regla A de la tabla, eso no rompe la continuidad, y el efecto en Pedersen es despreciable.
+
+## 03/12/2026. H2, sensibilidad municipal: estimación del grupo de 18 a 34 años
+
+- **Qué cambia.** El pre-registro prevé repetir H2 por municipio como sensibilidad, pero el INE solo publica la edad por municipio en grupos de cinco años.
+  - **Variable de interés:** el porcentaje de 18 a 34 años, estimado como la población de 20 a 34 más 2/5 de la de 15 a 19.
+  - **Además se informa** el porcentaje de 20 a 34 años, que se mide sin estimar.
+  - **Fuente:** INE, Censo anual de población a 1 de enero de 2026, operación 463.
+- **Cuándo se fija.** Al construir la variable, mientras se calculaba la sensibilidad (03/12/2026). No se puede garantizar que fuera antes de ver el coeficiente: por eso se informan las dos.
+- **Resultado (provisional, sobre municipios).**
+  - 18 a 34 estimado: +1,57 puntos [0,39; 2,75] por cada 10 puntos más de población de 18 a 34 años. Con la regla de H2, «apoya».
+  - 20 a 34 medido: +1,06 [−0,35; 2,47]. Con la regla de H2, «no concluyente».
+  - **La sensibilidad no es robusta** a la definición del grupo de edad.
+- **Lo que no cambia.** El veredicto de H2 se decide por sección con los resultados definitivos.

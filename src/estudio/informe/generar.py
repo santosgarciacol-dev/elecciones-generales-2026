@@ -538,6 +538,74 @@ def exploratorio_trasvases_municipal():
 """
 
 
+def exploratorio_geografia():
+    r = pd.read_csv(PROCESADOS / "exploratorio" / "geografia" / "resumen.csv")
+    d = pd.read_csv(PROCESADOS / "exploratorio" / "geografia" / "resumen_distritos.csv")
+    sel = r[r["agrupacion"].isin(["total", "tamaño"])]
+    filas = [[x.grupo if x.agrupacion != "total" else "Total", numero(x.unidades, 0), numero(x.cambio_participacion),
+              numero(x.cambio_PP), numero(x.cambio_PSOE), numero(x.cambio_VOX), numero(x.cambio_IZQ_PSOE),
+              numero(x.cambio_SALF)] for x in sel.itertuples()]
+    t1 = tabla_markdown(["Municipios", "N", "Participación", "PP", "PSOE", "Vox", "Izquierda del PSOE", "SALF"], filas)
+    ciu = d[d["agrupacion"] == "ciudad"]
+    filas2 = [[x.grupo.title(), numero(x.cambio_participacion), numero(x.cambio_PP), numero(x.cambio_PSOE),
+               numero(x.cambio_VOX), numero(x.cambio_IZQ_PSOE)] for x in ciu.itertuples()]
+    t2 = tabla_markdown(["Ciudad", "Participación", "PP", "PSOE", "Vox", "Izquierda del PSOE"], filas2)
+    return f"""## Exploratorio: geografía del voto
+
+**No pre-registrado.** Comparaciones entre municipios y distritos, con los resultados provisionales de 2026: no permiten afirmar nada sobre el comportamiento de las personas. Cambios de 2023 a 2026 en puntos (participación sobre el censo de residentes; partidos sobre votos a candidaturas), medias ponderadas por el censo de 2026 (Tabla @, Tabla @, Gráfico @ y Gráfico @).
+
+**Tabla @**
+*Cambio de la participación y del voto por tamaño del municipio, 2023-2026 (puntos)*
+
+{t1}
+
+{FUENTE_PROV}
+
+**Tabla @**
+*Cambio de la participación y del voto en las ciudades con distritos, 2023-2026 (puntos)*
+
+{t2}
+
+{FUENTE_PROV}
+
+**Gráfico @**
+*Cambio de la participación por municipio, 2023-2026*
+
+![Cambio de la participación por municipio](../figuras/geografia_cambio_participacion.png)
+
+{FUENTE_PROV} Contornos: INE, secciones censales a 1-1-2025, unidas por municipio.
+
+**Gráfico @**
+*Cambio del porcentaje de Vox por municipio, 2023-2026*
+
+![Cambio de Vox por municipio](../figuras/geografia_cambio_vox.png)
+
+{FUENTE_PROV} Contornos: INE, secciones censales a 1-1-2025, unidas por municipio.
+"""
+
+
+def h2_sensibilidad():
+    h = pd.read_csv(PROCESADOS / "h2" / "municipal.csv")
+    filas = [[x.especificacion, numero(x.efecto_10_puntos, 2), intervalo(x.ic95_inf, x.ic95_sup, decimales=2, en_puntos=False),
+              numero(x.p_valor, 3), numero(x.r2, 3), x.veredicto_regla_h2] for x in h.itertuples()]
+    t = tabla_markdown(["Especificación", "Efecto por 10 puntos de 18-34", "IC 95 %", "p", "R²", "Regla de H2"], filas)
+    return f"""## H2. Participación y edad (sensibilidad municipal provisional)
+
+**Enunciado.** La participación subió más en las secciones con más población de 18 a 34 años, con la participación de 2023 controlada.
+
+**Estado.** El contraste pre-registrado es por sección con los resultados definitivos y queda pendiente. El pre-registro prevé repetir la regresión por municipio como sensibilidad; aquí se adelanta con los provisionales: regresión lineal ponderada por el censo, con errores agrupados por provincia, controlando la participación de 2023, la renta media por hogar (INE, 2023) y el tamaño del municipio (Tabla @).
+
+**Tabla @**
+*H2, sensibilidad municipal: cambio de participación por cada 10 puntos más de población de 18 a 34 años*
+
+{t}
+
+{FUENTE_PROV} Población por edad: INE, Censo anual de población a 1-1-2026, en grupos quinquenales; el grupo de 18 a 34 se estima con 2/5 del de 15 a 19 (`docs/desviaciones.md`, 03/12/2026).
+
+**Lectura.** La sensibilidad no es robusta a la definición del grupo de edad: con el grupo estimado apoyaría la hipótesis y con el de 20 a 34 años medido sería no concluyente. No decide el veredicto.
+"""
+
+
 def reproducibilidad():
     filas = [
         ["Participación, fragmentación y desproporcionalidad (línea de base)", "`estudio.indices.linea_base`", "`datos/procesados/indices_2019_2023/nacional.csv`"],
@@ -554,6 +622,8 @@ def reproducibilidad():
         ["Volatilidad entre bloques", "`estudio.indices.bloques`", "`datos/procesados/bloques/`"],
         ["Institucionalización e innovación", "`estudio.indices.institucionalizacion`", "`datos/procesados/serie_historica/institucionalizacion.csv`"],
         ["Transferencias 2023-2026 por municipio (exploratorio)", "`estudio.trasvases.municipal_2023_2026`", "`datos/procesados/exploratorio/trasvases_municipal_2023_2026/`"],
+        ["Geografía del voto (exploratorio)", "`estudio.exploratorio.geografia_voto`", "`datos/procesados/exploratorio/geografia/`"],
+        ["H2, sensibilidad municipal", "`estudio.modelos.h2_municipal`", "`datos/procesados/h2/municipal.csv`"],
         ["Provisional frente a definitivo (2023)", "`estudio.exploratorio.provisional_definitivo_2023`", "`datos/procesados/exploratorio/`"],
         ["Gráficos", "`estudio.graficos.figuras`", "`informe/figuras/`"],
         ["Texto y tablas de este informe", "`estudio.informe.generar`", "`informe/generado/`"],
@@ -573,6 +643,8 @@ def main():
         "exploratorio_participacion.md": exploratorio_participacion(),
         "exploratorio_bloques.md": exploratorio_bloques(),
         "exploratorio_trasvases_municipal.md": exploratorio_trasvases_municipal(),
+        "exploratorio_geografia.md": exploratorio_geografia(),
+        "h2_sensibilidad.md": h2_sensibilidad(),
         "validacion_trasvases.md": validacion_trasvases(),
         "reproducibilidad.md": reproducibilidad(),
     }

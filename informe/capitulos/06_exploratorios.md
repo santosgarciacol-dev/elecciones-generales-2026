@@ -8,6 +8,8 @@ Análisis no pre-registrados, presentados aparte y marcados como exploratorios.
 
 <!-- incluir: exploratorio_trasvases_municipal.md -->
 
+<!-- incluir: exploratorio_geografia.md -->
+
 # 7. Discusión
 
 Pendiente de los resultados de 2026.

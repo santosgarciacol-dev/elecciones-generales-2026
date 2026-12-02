@@ -361,6 +361,25 @@ Fuente: elaboración propia a partir de datos del Ministerio del Interior (resul
 Fuente: elaboración propia a partir del estudio 3584 del Centro de Investigaciones Sociológicas (preelectoral de las elecciones generales de 2026).
 
 
+## H2. Participación y edad (sensibilidad municipal provisional)
+
+**Enunciado.** La participación subió más en las secciones con más población de 18 a 34 años, con la participación de 2023 controlada.
+
+**Estado.** El contraste pre-registrado es por sección con los resultados definitivos y queda pendiente. El pre-registro prevé repetir la regresión por municipio como sensibilidad; aquí se adelanta con los provisionales: regresión lineal ponderada por el censo, con errores agrupados por provincia, controlando la participación de 2023, la renta media por hogar (INE, 2023) y el tamaño del municipio (Tabla 11).
+
+**Tabla 11**
+*H2, sensibilidad municipal: cambio de participación por cada 10 puntos más de población de 18 a 34 años*
+
+| Especificación | Efecto por 10 puntos de 18-34 | IC 95 % | p | R² | Regla de H2 |
+|---|---|---|---|---|---|
+| principal: % 18-34 (20-34 + 2/5 de 15-19) | 1,57 | [0,39; 2,75] | 0,010 | 0,676 | apoya |
+| sensibilidad: % 20-34 (exacto) | 1,06 | [-0,35; 2,47] | 0,136 | 0,669 | no concluyente |
+
+Fuente: elaboración propia a partir de datos del Ministerio del Interior (resultados provisionales del 29-N, escrutinio del 99,99 % de las mesas, sin voto exterior, descargados el 02/12/2026; definitivos de 2019 y 2023). Población por edad: INE, Censo anual de población a 1-1-2026, en grupos quinquenales; el grupo de 18 a 34 se estima con 2/5 del de 15 a 19 (`docs/desviaciones.md`, 03/12/2026).
+
+**Lectura.** La sensibilidad no es robusta a la definición del grupo de edad: con el grupo estimado apoyaría la hipótesis y con el de 20 a 34 años medido sería no concluyente. No decide el veredicto.
+
+
 
 # 6. Análisis exploratorios
 
@@ -370,9 +389,9 @@ Análisis no pre-registrados, presentados aparte y marcados como exploratorios.
 
 **No pre-registrado.** Análisis descriptivo de municipios. No permite afirmar nada sobre las personas (falacia ecológica).
 
-Participación sobre el censo de residentes de cada municipio en julio de 2023 (definitivos) y en noviembre de 2026 (provisionales), ponderada por el censo, por tramo de tamaño del municipio y por quintil de renta neta media por hogar del Atlas de renta del INE (datos de 2023) (Tabla 11).
+Participación sobre el censo de residentes de cada municipio en julio de 2023 (definitivos) y en noviembre de 2026 (provisionales), ponderada por el censo, por tramo de tamaño del municipio y por quintil de renta neta media por hogar del Atlas de renta del INE (datos de 2023) (Tabla 12).
 
-**Tabla 11**
+**Tabla 12**
 *Participación por tamaño y por renta media del municipio, 2023 y 2026*
 
 | Agrupación | Grupo | Municipios | Participación 2023 | Participación 2026 (provisional) | Cambio (puntos) |
@@ -398,9 +417,9 @@ Fuente: elaboración propia a partir de datos del Ministerio del Interior (resul
 
 **No pre-registrado.** Bloques de H7 del pre-registro; 2026 con los resultados provisionales.
 
-**Volatilidad entre bloques.** Es la parte de la volatilidad total que cruza de un bloque a otro (Bartolini y Mair, 1990); su cociente con la total es la saliencia de la división (Emanuele, Marino y Angelucci, 2020) (Tabla 12). Entre 2023 y 2026, la mitad del cambio neto cruza de bloque. Entre 2019 y 2023 la conclusión depende de dónde se sitúe a Cs, que desaparece en 2023.
+**Volatilidad entre bloques.** Es la parte de la volatilidad total que cruza de un bloque a otro (Bartolini y Mair, 1990); su cociente con la total es la saliencia de la división (Emanuele, Marino y Angelucci, 2020) (Tabla 13). Entre 2023 y 2026, la mitad del cambio neto cruza de bloque. Entre 2019 y 2023 la conclusión depende de dónde se sitúe a Cs, que desaparece en 2023.
 
-**Tabla 12**
+**Tabla 13**
 *Volatilidad entre bloques, 2019-2026*
 
 | Par | Izquierda (%) | Derecha (%) | Volatilidad total (B) | Entre bloques | Saliencia |
@@ -411,9 +430,9 @@ Fuente: elaboración propia a partir de datos del Ministerio del Interior (resul
 
 Fuente: elaboración propia a partir de datos del Ministerio del Interior (resultados provisionales del 29-N, escrutinio del 99,99 % de las mesas, sin voto exterior, descargados el 02/12/2026; definitivos de 2019 y 2023). Porcentajes sobre votos a candidaturas.
 
-**Institucionalización e innovación.** Índice PSI de Chiaramonte y Emanuele (2019), que combina volatilidad y regeneración de las tres últimas elecciones (por debajo de 85, sistema poco institucionalizado), e innovación de Emanuele y Chiaramonte (2018): voto de los partidos que superan el 1 % (Tabla 13).
+**Institucionalización e innovación.** Índice PSI de Chiaramonte y Emanuele (2019), que combina volatilidad y regeneración de las tres últimas elecciones (por debajo de 85, sistema poco institucionalizado), e innovación de Emanuele y Chiaramonte (2018): voto de los partidos que superan el 1 % (Tabla 14).
 
-**Tabla 13**
+**Tabla 14**
 *Institucionalización e innovación del sistema de partidos, elecciones seleccionadas*
 
 | Elección | PSI (0-100) | Innovación (% de voto) |
@@ -438,7 +457,7 @@ Fuente: elaboración propia a partir de datos del Ministerio del Interior (resul
 
 **No pre-registrado.** Inferencia ecológica con `lphom` (opción `raw`, una estimación por provincia) entre julio de 2023 (definitivos, sin voto exterior) y noviembre de 2026 (provisionales), con los 8.130 municipios como unidades. Sin intervalos de confianza. El contraste pre-registrado de H1 y H7a se hará por secciones con los resultados definitivos.
 
-**Tabla 14**
+**Tabla 15**
 *Transferencias de voto 2023-2026 estimadas por municipio (% de cada origen)*
 
 | 2023 \ 2026 | PP | PSOE | Vox | Izquierda del PSOE | Ámbito territorial | Otros | Blanco y nulo | Abstención | Bajas del censo |
@@ -456,6 +475,55 @@ Fuente: elaboración propia a partir de datos del Ministerio del Interior (resul
 Fuente: elaboración propia a partir de datos del Ministerio del Interior (resultados provisionales del 29-N, escrutinio del 99,99 % de las mesas, sin voto exterior, descargados el 02/12/2026; definitivos de 2019 y 2023). Filas: opción en 2023; columnas: opción en 2026.
 
 **Lectura.** Con esta matriz, la ganancia neta de Vox desde la no votación equivale a 0,69 de su aumento neto de votos, frente a 0,37 en la encuesta preelectoral 3584 (apartado de H1). De los votantes de Sumar en 2023 que no votan a las candidaturas de su grupo en 2026, entre 0,37 y 0,80 van al PSOE, a la abstención o a partidos de ámbito territorial: la horquilla es amplia porque la categoría territorial reúne candidaturas de grupos distintos. El HETe mediano por provincia es 5,55. Las dos fuentes de H1 no coinciden, que es justamente lo que el pre-registro resuelve exigiendo dos fuentes concordantes; la estimación por secciones con los definitivos decidirá.
+
+
+## Exploratorio: geografía del voto
+
+**No pre-registrado.** Comparaciones entre municipios y distritos, con los resultados provisionales de 2026: no permiten afirmar nada sobre el comportamiento de las personas. Cambios de 2023 a 2026 en puntos (participación sobre el censo de residentes; partidos sobre votos a candidaturas), medias ponderadas por el censo de 2026 (Tabla 16, Tabla 16, Gráfico 5 y Gráfico 5).
+
+**Tabla 16**
+*Cambio de la participación y del voto por tamaño del municipio, 2023-2026 (puntos)*
+
+| Municipios | N | Participación | PP | PSOE | Vox | Izquierda del PSOE | SALF |
+|---|---|---|---|---|---|---|---|
+| Total | 8.130 | 9,1 | 0,1 | -2,7 | 3,8 | -5,3 | 1,7 |
+| <1.000 | 5.312 | 4,7 | -0,2 | 0,1 | 3,8 | -3,8 | 1,1 |
+| 1.000-5.000 | 1.737 | 7,3 | -0,4 | -1,6 | 4,5 | -5,1 | 1,6 |
+| 5.000-20.000 | 780 | 9,3 | -0,3 | -2,7 | 4,6 | -5,8 | 1,9 |
+| 20.000-100.000 | 255 | 10,0 | 0,4 | -3,4 | 4,0 | -5,8 | 1,9 |
+| 100.000-500.000 | 41 | 9,7 | 0,4 | -2,5 | 3,8 | -6,4 | 1,6 |
+| >500.000 | 5 | 9,1 | 0,5 | -3,4 | 2,0 | -2,7 | 1,2 |
+
+Fuente: elaboración propia a partir de datos del Ministerio del Interior (resultados provisionales del 29-N, escrutinio del 99,99 % de las mesas, sin voto exterior, descargados el 02/12/2026; definitivos de 2019 y 2023).
+
+**Tabla 17**
+*Cambio de la participación y del voto en las ciudades con distritos, 2023-2026 (puntos)*
+
+| Ciudad | Participación | PP | PSOE | Vox | Izquierda del PSOE |
+|---|---|---|---|---|---|
+| Barcelona | 10,9 | 3,2 | -4,6 | 1,7 | -3,6 |
+| Bilbao | 12,8 | 3,2 | 2,4 | 0,7 | -8,6 |
+| Madrid | 8,7 | 0,2 | -2,1 | 1,5 | -1,9 |
+| Málaga | 10,3 | -1,6 | -7,9 | 4,9 | -10,6 |
+| Sevilla | 10,4 | -1,1 | -7,6 | 2,9 | -11,4 |
+| València | 6,8 | 0,0 | -4,7 | 3,0 | -0,3 |
+| Zaragoza | 8,5 | 1,3 | -3,7 | 3,2 | 0,5 |
+
+Fuente: elaboración propia a partir de datos del Ministerio del Interior (resultados provisionales del 29-N, escrutinio del 99,99 % de las mesas, sin voto exterior, descargados el 02/12/2026; definitivos de 2019 y 2023).
+
+**Gráfico 5**
+*Cambio de la participación por municipio, 2023-2026*
+
+![Cambio de la participación por municipio](../figuras/geografia_cambio_participacion.png)
+
+Fuente: elaboración propia a partir de datos del Ministerio del Interior (resultados provisionales del 29-N, escrutinio del 99,99 % de las mesas, sin voto exterior, descargados el 02/12/2026; definitivos de 2019 y 2023). Contornos: INE, secciones censales a 1-1-2025, unidas por municipio.
+
+**Gráfico 6**
+*Cambio del porcentaje de Vox por municipio, 2023-2026*
+
+![Cambio de Vox por municipio](../figuras/geografia_cambio_vox.png)
+
+Fuente: elaboración propia a partir de datos del Ministerio del Interior (resultados provisionales del 29-N, escrutinio del 99,99 % de las mesas, sin voto exterior, descargados el 02/12/2026; definitivos de 2019 y 2023). Contornos: INE, secciones censales a 1-1-2025, unidas por municipio.
 
 
 # 7. Discusión
@@ -524,6 +592,8 @@ Todas las cifras, tablas y gráficos del informe salen de los programas siguient
 | Volatilidad entre bloques | `estudio.indices.bloques` | `datos/procesados/bloques/` |
 | Institucionalización e innovación | `estudio.indices.institucionalizacion` | `datos/procesados/serie_historica/institucionalizacion.csv` |
 | Transferencias 2023-2026 por municipio (exploratorio) | `estudio.trasvases.municipal_2023_2026` | `datos/procesados/exploratorio/trasvases_municipal_2023_2026/` |
+| Geografía del voto (exploratorio) | `estudio.exploratorio.geografia_voto` | `datos/procesados/exploratorio/geografia/` |
+| H2, sensibilidad municipal | `estudio.modelos.h2_municipal` | `datos/procesados/h2/municipal.csv` |
 | Provisional frente a definitivo (2023) | `estudio.exploratorio.provisional_definitivo_2023` | `datos/procesados/exploratorio/` |
 | Gráficos | `estudio.graficos.figuras` | `informe/figuras/` |
 | Texto y tablas de este informe | `estudio.informe.generar` | `informe/generado/` |

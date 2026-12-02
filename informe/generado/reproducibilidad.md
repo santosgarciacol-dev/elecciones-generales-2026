@@ -18,6 +18,8 @@ Todas las cifras, tablas y gráficos del informe salen de los programas siguient
 | Volatilidad entre bloques | `estudio.indices.bloques` | `datos/procesados/bloques/` |
 | Institucionalización e innovación | `estudio.indices.institucionalizacion` | `datos/procesados/serie_historica/institucionalizacion.csv` |
 | Transferencias 2023-2026 por municipio (exploratorio) | `estudio.trasvases.municipal_2023_2026` | `datos/procesados/exploratorio/trasvases_municipal_2023_2026/` |
+| Geografía del voto (exploratorio) | `estudio.exploratorio.geografia_voto` | `datos/procesados/exploratorio/geografia/` |
+| H2, sensibilidad municipal | `estudio.modelos.h2_municipal` | `datos/procesados/h2/municipal.csv` |
 | Provisional frente a definitivo (2023) | `estudio.exploratorio.provisional_definitivo_2023` | `datos/procesados/exploratorio/` |
 | Gráficos | `estudio.graficos.figuras` | `informe/figuras/` |
 | Texto y tablas de este informe | `estudio.informe.generar` | `informe/generado/` |

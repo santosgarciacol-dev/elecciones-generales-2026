@@ -119,3 +119,23 @@ De dónde sale cada dato, cuándo se descargó y qué contiene. Los ficheros est
 - Web oficial: https://resultados.29neleccionesgenerales.es. Guardados el 02/12/2026 en `datos/originales/interior/congreso_202611_estructura/`: la configuración (`2026_getConfig.json`) y la lista de territorios (`2026_getNomenclator_v14.json`, 15.328.873 bytes, SHA-256 `a6693fcca226fd8d6ad9a0173032bc5874a2b549c06914b57e253191e951fb4b`). Ninguno contiene votos, escaños ni escrutinio.
 - El nomenclátor se guardó desde el navegador con el texto ya descomprimido: el contenido es el que sirve la web, pero los bytes pueden no coincidir con la respuesta original.
 - La web rechaza las consultas automáticas (403); desde el navegador funciona. El área de descargas de Infoelectoral todavía no tiene las generales de 2026 (comprobado el 02/12/2026).
+
+## INE, Censo anual de población, 1 de enero de 2026: población por municipio y edad
+
+- **Tablas:** «Población por sexo y edad (grupos quinquenales)» de la operación 463, una por provincia (69097 a 69297, 69345 y 65042).
+- **Descarga:** 03/12/2026, con la API Tempus3 del INE (`servicios.ine.es/wstempus/js/ES/DATOS_TABLA/{tabla}`).
+- **Carpeta:** `datos/originales/ine/padron_municipal_edad/`. URL, bytes y SHA-256 de cada fichero en su LEEME.
+- **Uso:** variable de interés de la sensibilidad municipal de H2.
+- **Condiciones de uso del INE:** el texto exacto, por comprobar.
+
+## INE, cartografía digitalizada de secciones censales a 1 de enero de 2025
+
+- **Fichero:** https://www.ine.es/prodyser/cartografia/seccionado_2025.zip, 60.298.555 bytes, SHA-256 `55c9da7e34d3bb3cb725400c35b58e72f4db2ea8321ef91237a89e708d2dbcc4`. Descargado el 03/12/2026.
+- **Ubicación:** `datos/originales/cartografia/`, con LEEME.
+- **Por qué esta:** la del Censo 2021 (`Cartografia_secc.zip`) da 404.
+- **Uso:** mapas exploratorios, con contornos municipales obtenidos uniendo las secciones de cada municipio.
+
+## INE, Atlas de Distribución de Renta de los Hogares, edición de 2024 (datos de 2015 a 2024)
+
+- **Ficheros:** tablas 30824 (renta) y 30832 (demográficos), descargadas el 02/12/2026.
+- **Ubicación:** `datos/originales/ine/adrh_2024/`. URL, bytes y SHA-256 en su LEEME.

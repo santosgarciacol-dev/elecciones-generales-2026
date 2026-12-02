@@ -100,3 +100,13 @@ Mandato de Santos: hacer los seis análisis propuestos («hasta acabar las 6, no
   - Hay soluciones de esquina (IZQUIERDA→PSOE = 0 en varias provincias).
   - Es un análisis de municipios, no de personas.
 - **Estado.** Hecho como exploratorio. No adelanta ningún veredicto.
+
+## Exploratorio realizado: geografía del voto por municipio y distrito (03/12/2026)
+
+- **Qué hace.** Cambio de 2023 a 2026 de la participación y del porcentaje de PP, PSOE, Vox, izquierda del PSOE y SALF, por municipio (8.130) y por distrito de las siete ciudades con distritos (92). Resúmenes por tamaño, renta, porcentaje de población de 65 y más años y porcentaje de población española. Mapas por municipio. Código: `src/estudio/exploratorio/geografia_voto.py`.
+- **Primer resultado, provisional y sobre municipios:**
+  - Vox sube en todos los tramos de tamaño (+3,8 puntos en el total ponderado), menos en las ciudades de más de 500.000 electores (+2,0) y en el quintil de renta más alto (+2,8);
+  - la izquierda del PSOE baja en todos los tramos (−5,3);
+  - en los municipios más envejecidos la participación apenas sube (+2,3).
+- **Una pregunta abierta.** El cambio de participación por renta va en sentidos opuestos según la unidad. Entre municipios sube con la renta. Entre los distritos de las grandes ciudades, baja (+10,4 en los quintiles bajos frente a +7,5 en el alto). Es un ejemplo del problema de la unidad de análisis (MAUP; Openshaw, 1984, en la bibliografía del plan, por comprobar). Merece analizarse con las secciones definitivas.
+- **Pendiente:** repetirlo con los definitivos y por sección. Buscar una tabla del INE con la edad año a año por municipio, para no estimar los 18-19 años.

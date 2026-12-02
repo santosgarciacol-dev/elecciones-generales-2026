@@ -9,3 +9,5 @@ Un apartado por hipótesis, con la misma ficha: enunciado, regla pre-registrada,
 <!-- incluir: h7b.md -->
 
 <!-- incluir: h1_parcial.md -->
+
+<!-- incluir: h2_sensibilidad.md -->

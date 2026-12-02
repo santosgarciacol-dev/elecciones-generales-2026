@@ -56,3 +56,19 @@ Propuestas que no están en el plan. Las decide Santos. Cada una dice de dónde 
   - el salto crece con la renta media del municipio: +6,0 puntos en el quintil más bajo y +9,8 en el más alto.
 - **Límite.** Son municipios, no personas (falacia ecológica). Los indicadores de renta son de 2023. Lo que diga de las personas solo puede venir del CIS.
 - **Estado.** Hecho como exploratorio. Si Santos quiere convertirlo en contraste, tendría que pre-registrarse antes de los definitivos por sección.
+
+## Exploratorios realizados el 03/12/2026 con los provisionales de 2026
+
+Mandato de Santos: hacer los seis análisis propuestos («hasta acabar las 6, no me preguntes»). Ninguno estaba pre-registrado como contraste: van en el capítulo de exploratorios.
+
+1. **Volatilidad entre bloques y saliencia de la división izquierda-derecha** (Bartolini y Mair, 1990; Emanuele, Marino y Angelucci, 2020). Código: `src/estudio/indices/bloques.py`.
+   - Bloques de H7 del pre-registro. Para 2019, Cs y Navarra Suma a la derecha, con sensibilidad Cs fuera de los bloques.
+   - **2023→2026: 5,32 de 10,23 puntos cruzan de bloque (saliencia 0,52).** La derecha pasa del 46,0 % al 51,3 %.
+   - **2019→2023:** con Cs en la derecha, la saliencia es de 0,15. Con Cs fuera de los bloques, de 0,54. Esa conclusión depende de la asignación de Cs; la de 2023→2026, no.
+2. **Institucionalización (PSI) e innovación** (Chiaramonte y Emanuele, 2019; Emanuele y Chiaramonte, 2018). Código: `src/estudio/indices/institucionalizacion.py`.
+   - PSI de 2026: 92,3. Solo 2015 baja del umbral de 85 (84,9).
+   - Innovación de 2026: 4,6 % (SALF, Adelante Andalucía y BNG cruzan el 1 %). En 2015 fue del 26,8 %.
+3. **Provisional frente a definitivo en 2023.** Código: `src/estudio/exploratorio/provisional_definitivo_2023.py`.
+   - Pedersen entre versiones: 0,05. Diferencia máxima: 0,02 puntos.
+   - Un escaño de Madrid pasa del PSOE al PP con el voto exterior.
+   - Implica que los veredictos provisionales de 2026 (H9, H7b) tienen margen de sobra. Algún escaño suelto puede cambiar.

@@ -4,6 +4,8 @@ Análisis no pre-registrados, presentados aparte y marcados como exploratorios.
 
 <!-- incluir: exploratorio_participacion.md -->
 
+<!-- incluir: exploratorio_bloques.md -->
+
 # 7. Discusión
 
 Pendiente de los resultados de 2026.

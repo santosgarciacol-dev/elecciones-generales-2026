@@ -15,5 +15,8 @@ Todas las cifras, tablas y gráficos del informe salen de los programas siguient
 | H7b | `estudio.modelos.h7b` | `datos/procesados/provisional_2026/h7b_resumen.csv` |
 | H1 (fuente 3584) | `estudio.modelos.h1_cis` | `datos/procesados/h1/fuente_3584.csv` |
 | Exploratorio: participación por municipio | `estudio.exploratorio.participacion_municipal` | `datos/procesados/exploratorio/` |
+| Volatilidad entre bloques | `estudio.indices.bloques` | `datos/procesados/bloques/` |
+| Institucionalización e innovación | `estudio.indices.institucionalizacion` | `datos/procesados/serie_historica/institucionalizacion.csv` |
+| Provisional frente a definitivo (2023) | `estudio.exploratorio.provisional_definitivo_2023` | `datos/procesados/exploratorio/` |
 | Gráficos | `estudio.graficos.figuras` | `informe/figuras/` |
 | Texto y tablas de este informe | `estudio.informe.generar` | `informe/generado/` |

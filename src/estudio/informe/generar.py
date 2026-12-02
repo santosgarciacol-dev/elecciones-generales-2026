@@ -466,6 +466,48 @@ Participación sobre el censo de residentes de cada municipio en julio de 2023 (
 """
 
 
+def exploratorio_bloques():
+    n = pd.read_csv(PROCESADOS / "bloques" / "nacional.csv")
+    inst = pd.read_csv(PROCESADOS / "serie_historica" / "institucionalizacion.csv", dtype={"eleccion": str})
+    pd23 = pd.read_csv(PROCESADOS / "exploratorio" / "provisional_definitivo_2023_resumen.csv").iloc[0]
+    filas = []
+    for x in n.itertuples():
+        nombre = x.par + ("" if x.cs_en_derecha else " (Cs fuera de los bloques)")
+        filas.append([nombre, f"{numero(x.izquierda_antes)} → {numero(x.izquierda_despues)}",
+                      f"{numero(x.derecha_antes)} → {numero(x.derecha_despues)}",
+                      numero(x.volatilidad_total_b, 2), numero(x.volatilidad_entre_bloques, 2),
+                      numero(x.saliencia, 2)])
+    t1 = tabla_markdown(["Par", "Izquierda (%)", "Derecha (%)", "Volatilidad total (B)",
+                         "Entre bloques", "Saliencia"], filas)
+    sel = inst[inst["eleccion"].isin(["1986", "1993", "2004", "2011", "2015", "2016", "2019A", "2019N", "2023", "2026"])]
+    filas2 = [[e, "—" if pd.isna(p) else numero(p, 1), numero(i, 1)] for e, p, i in zip(sel["eleccion"], sel["psi"], sel["innovacion"])]
+    t2 = tabla_markdown(["Elección", "PSI (0-100)", "Innovación (% de voto)"], filas2)
+    return f"""## Exploratorio: bloques, institucionalización y margen de los provisionales
+
+**No pre-registrado.** Bloques de H7 del pre-registro; 2026 con los resultados provisionales.
+
+**Volatilidad entre bloques.** Es la parte de la volatilidad total que cruza de un bloque a otro (Bartolini y Mair, 1990); su cociente con la total es la saliencia de la división (Emanuele, Marino y Angelucci, 2020) (Tabla @). Entre 2023 y 2026, la mitad del cambio neto cruza de bloque. Entre 2019 y 2023 la conclusión depende de dónde se sitúe a Cs, que desaparece en 2023.
+
+**Tabla @**
+*Volatilidad entre bloques, 2019-2026*
+
+{t1}
+
+{FUENTE_PROV} Porcentajes sobre votos a candidaturas.
+
+**Institucionalización e innovación.** Índice PSI de Chiaramonte y Emanuele (2019), que combina volatilidad y regeneración de las tres últimas elecciones (por debajo de 85, sistema poco institucionalizado), e innovación de Emanuele y Chiaramonte (2018): voto de los partidos que superan el 1 % (Tabla @).
+
+**Tabla @**
+*Institucionalización e innovación del sistema de partidos, elecciones seleccionadas*
+
+{t2}
+
+{FUENTE_PROV}
+
+**Margen de los provisionales.** En 2023, del escrutinio provisional al definitivo los porcentajes se movieron como máximo {numero(pd23['max_dif_puntos'], 2)} puntos (Pedersen entre versiones de {numero(pd23['pedersen_pro_def'], 2)}) y cambió {int(pd23['escanos_que_cambian'])} escaño, por el voto exterior. Los veredictos provisionales de 2026 tienen un margen mucho mayor que ese cambio.
+"""
+
+
 def reproducibilidad():
     filas = [
         ["Participación, fragmentación y desproporcionalidad (línea de base)", "`estudio.indices.linea_base`", "`datos/procesados/indices_2019_2023/nacional.csv`"],
@@ -479,6 +521,9 @@ def reproducibilidad():
         ["H7b", "`estudio.modelos.h7b`", "`datos/procesados/provisional_2026/h7b_resumen.csv`"],
         ["H1 (fuente 3584)", "`estudio.modelos.h1_cis`", "`datos/procesados/h1/fuente_3584.csv`"],
         ["Exploratorio: participación por municipio", "`estudio.exploratorio.participacion_municipal`", "`datos/procesados/exploratorio/`"],
+        ["Volatilidad entre bloques", "`estudio.indices.bloques`", "`datos/procesados/bloques/`"],
+        ["Institucionalización e innovación", "`estudio.indices.institucionalizacion`", "`datos/procesados/serie_historica/institucionalizacion.csv`"],
+        ["Provisional frente a definitivo (2023)", "`estudio.exploratorio.provisional_definitivo_2023`", "`datos/procesados/exploratorio/`"],
         ["Gráficos", "`estudio.graficos.figuras`", "`informe/figuras/`"],
         ["Texto y tablas de este informe", "`estudio.informe.generar`", "`informe/generado/`"],
     ]
@@ -495,6 +540,7 @@ def main():
         "h7b.md": h7b(),
         "h1_parcial.md": h1_parcial(),
         "exploratorio_participacion.md": exploratorio_participacion(),
+        "exploratorio_bloques.md": exploratorio_bloques(),
         "validacion_trasvases.md": validacion_trasvases(),
         "reproducibilidad.md": reproducibilidad(),
     }

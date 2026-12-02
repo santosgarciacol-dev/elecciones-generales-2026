@@ -94,3 +94,25 @@ Tabla hecha a mano en `datos/equivalencias/candidaturas_2019_2023.csv`: una fila
 **Resultado.** Volatilidad nacional de noviembre de 2019 a julio de 2023: 30,68 (A) y 17,51 (B).
 
 **Pendiente.** La composición de las coaliciones (SUMAR, Navarra Suma, PDeCAT en JxCAT) está anotada de conocimiento general y marcada en la tabla como «por comprobar con fuente antes del informe». La referencia Bartolini y Mair (1990) del plan está citada de memoria. No hay cifra publicada comprobada de Pedersen entre estas dos elecciones con las que comparar.
+
+## 02/12/2026. Comparación de la volatilidad de 2019 a 2023 con Emanuele
+
+Fuentes en `docs/fuentes.md` (Emanuele y *Who Governs*). Función nueva `descomponer_volatilidad` en `src/estudio/indices/volatilidad.py`, que divide Pedersen en los tres componentes de Emanuele con su umbral del 1 % del voto nacional: regeneración (partidos que entran o salen del sistema), alteración (partidos por encima del 1 % en las dos elecciones) y otros (por debajo del 1 % en las dos).
+
+**Resultado.** Versión B de noviembre de 2019 a julio de 2023:
+
+| | Regeneración | Alteración | Otros | Total |
+|---|---|---|---|---|
+| Emanuele | 3,75 | 12,3 | 1,05 | 17,1 |
+| Este estudio | 3,74 | 12,30 | 1,47 | 17,51 |
+
+Regeneración y alteración coinciden: la tabla de equivalencias trata SUMAR, Cs, CCa, NC-bc y Navarra Suma de forma compatible con la regla de Bartolini y Mair que aplica Emanuele. La diferencia está en «otros». Unos 0,76 puntos vienen de 86 candidaturas con menos del 0,1 % en las dos elecciones, que este estudio cuenta como nuevas o desaparecidas. Emanuele dice que compara los partidos «hasta el 0,1 %»; no detalla cómo trata los que quedan por debajo.
+
+**Decisiones.**
+
+1. **Tolerancias del test** (`tests/test_volatilidad.py`): 0,05 en regeneración y alteración, que es el paso de redondeo con el que publica Emanuele; 0,5 en el total, por la diferencia de método en los partidos pequeños.
+2. **Las tolerancias se fijaron conociendo ya el total publicado** (17,1, citado en `docs/nota_volatilidad_2019_2023.md` antes de este paso). Se justifican por la precisión de la fuente y por la diferencia de método, no por la diferencia observada. Se apunta aquí para que quede claro.
+3. **La tabla de equivalencias no se cambia.** Tratar el PDeCAT como escisión de Junts (17,38) o quitar Navarra Suma de UPN (17,72) no acerca el resultado de forma que justifique cambiar decisiones ya tomadas.
+4. ***Who Governs* (17,0) queda como fuente sin test:** no se ha leído su método.
+
+**Pendiente.** La serie de Emanuele permite comprobar la versión B elección a elección desde 1979 (H9). Abril de 2019 a noviembre de 2019 (Emanuele: 11,4) necesita los datos de abril de 2019.

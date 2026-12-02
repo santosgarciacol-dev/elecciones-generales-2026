@@ -68,3 +68,53 @@ def volatilidad_nacional(nacional_antes, nacional_despues, df_equivalencias,
         )
         resultado[version] = pedersen(antes, despues)
     return resultado
+
+
+# Umbral de Emanuele para separar los componentes: 1 % del voto
+# nacional (libro de códigos del 21/09/2026, ver docs/fuentes.md).
+UMBRAL_SISTEMA = 1
+
+
+def descomponer_volatilidad(votos_antes, votos_despues):
+    """Divide la volatilidad de Pedersen en los tres componentes de
+    Emanuele (Chiaramonte y Emanuele, 2017).
+
+    votos_antes, votos_despues: diccionarios {grupo: votos}, como los
+    que devuelve votos_por_grupo.
+
+    Cada grupo aporta la mitad de su cambio de porcentaje a uno de
+    los tres componentes, según cómo cruza el umbral del 1 %:
+
+    - regeneracion: está por encima del 1 % en una elección y por
+      debajo en la otra (entra o sale del sistema).
+    - alteracion: está por encima del 1 % en las dos.
+    - otros: está por debajo del 1 % en las dos.
+
+    Devuelve un diccionario con los tres componentes y el total
+    (la suma de los tres, igual a pedersen(votos_antes, votos_despues)).
+    """
+    total_antes = sum(votos_antes.values())
+    total_despues = sum(votos_despues.values())
+
+    componentes = {"regeneracion": 0, "alteracion": 0, "otros": 0}
+    # set(a) | set(b): todos los grupos de las dos elecciones, sin repetir.
+    for grupo in set(votos_antes) | set(votos_despues):
+        # .get(grupo, 0): los votos del grupo, o 0 si no se presentó.
+        pct_antes = votos_antes.get(grupo, 0) / total_antes * 100
+        pct_despues = votos_despues.get(grupo, 0) / total_despues * 100
+        # La mitad del cambio, sin signo (abs), como en pedersen.
+        aporte = abs(pct_despues - pct_antes) / 2
+
+        # True/False: ¿está por encima del umbral en cada elección?
+        dentro_antes = pct_antes >= UMBRAL_SISTEMA
+        dentro_despues = pct_despues >= UMBRAL_SISTEMA
+        if dentro_antes and dentro_despues:
+            componentes["alteracion"] += aporte
+        elif not dentro_antes and not dentro_despues:
+            componentes["otros"] += aporte
+        else:
+            # Uno sí y otro no: entra o sale del sistema.
+            componentes["regeneracion"] += aporte
+
+    componentes["total"] = sum(componentes.values())
+    return componentes

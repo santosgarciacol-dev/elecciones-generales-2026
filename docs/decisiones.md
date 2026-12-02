@@ -48,3 +48,49 @@ El reparto se programa en `src/estudio/escanos/dhondt.py` siguiendo el artículo
 **Decisión.** Si dos candidaturas empatan en cociente y en votos totales por el último escaño, la función se detiene con un error en lugar de asignar el escaño.
 
 **Motivo.** En ese caso la ley manda un sorteo (art. 163.1.d), que un programa no puede sustituir. Detenerse evita dar como resultado un reparto que la ley no establece. En julio de 2023 no se da ningún empate de este tipo: el reparto calculado coincide con los escaños oficiales en las 52 provincias (`tests/test_dhondt.py`). Si apareciera en una simulación, se informará del empate en lugar de resolverlo.
+
+## 02/12/2026. Cálculo de los índices de participación, número efectivo y Gallagher
+
+Funciones en `src/estudio/indices/` (`basicos.py` con las fórmulas y `por_territorio.py` con su aplicación a las tablas de Interior).
+
+**Decisiones.**
+
+1. **Participación sobre el CER.** Se calcula con los totales oficiales de cada provincia (fichero 07, que incluyen el CERA) menos las filas del CERA del fichero 09. Así se respeta la decisión del 01/12/2026 de usar los totales provinciales oficiales. Votantes = votos en blanco + nulos + votos a candidaturas.
+2. **Base de los porcentajes del número efectivo y de Gallagher:** la suma de los votos a candidaturas, sin votos en blanco. Es el criterio que describe Gallagher en las notas de su serie de índices (`docs/fuentes.md`), con la que se compararán los resultados de noviembre de 2019.
+3. **Total de España:** cada candidatura se suma a su cabecera nacional (campo del fichero 03). El PSC y el resto de federaciones socialistas cuentan como PSOE; las listas territoriales de SUMAR, como SUMAR. El BOE da el PSC aparte del PSOE; el resto de cifras por candidatura coincide con el BOE (`tests/test_indices.py`).
+4. **Escaños:** los oficiales del fichero 08, que coinciden con el reparto D'Hondt propio en las 52 provincias.
+5. **Divisiones entre 0:** las funciones no las evitan. Un censo de 0 o una lista vacía son errores en los datos y deben detener el cálculo, no producir un 0.
+
+**Motivo.** Los criterios 2 y 3 hacen comparables las cifras propias con la serie de Gallagher y con la literatura, que tratan a PSOE y PSC como un solo partido. Para 2023 no hay cifra publicada de Gallagher: los índices se comprueban con casos de resultado conocido y con Toledo calculado a mano.
+
+## 02/12/2026. Censo de los ficheros de mesa de noviembre de 2019
+
+Al pasar a noviembre de 2019 las comprobaciones de 2023 (`tests/test_2019.py`):
+
+- Los votos (por candidatura, en blanco y nulos) de las mesas coinciden con los totales provinciales en las 52 provincias.
+- El censo de escrutinio de las mesas difiere del total provincial (fichero 07) en 46 provincias. En total, 37.002.468 electores en las mesas frente a 37.001.379 en los totales provinciales: 1.089 de diferencia (un 0,003 %). Las mayores, Navarra (+570) y Badajoz (−145). No se sabe a qué se debe.
+
+**Decisión.** La misma que para 2023 (entrada del 01/12/2026): el censo y los votantes de la participación salen de los totales provinciales del fichero 07, menos las filas del CERA del fichero 09. Los análisis por sección usan el censo de las mesas tal como viene, sin corregirlo.
+
+**Motivo.** Es la regla ya fijada para 2023, aplicada igual a 2019. Calculada con el censo de las mesas, la participación sin CERA de cada provincia cambiaría como mucho 0,08 puntos (Navarra).
+
+## 02/12/2026. Tabla de equivalencias de candidaturas y volatilidad de Pedersen (noviembre de 2019 a julio de 2023)
+
+Tabla hecha a mano en `datos/equivalencias/candidaturas_2019_2023.csv`: una fila por candidatura nacional (código de cabecera nacional) con el 0,1 % de los votos o más en alguna de las dos elecciones, y una nota que justifica cada asignación. Cálculo en `src/estudio/indices/volatilidad.py`.
+
+**Decisiones.**
+
+1. **Dos versiones** (sección 6.2 del plan):
+   - A, estricta: una candidatura solo continúa a otra si es el mismo partido o la misma coalición, aunque cambie el nombre. Las coaliciones nuevas son partidos nuevos.
+   - B, continuación: una candidatura continúa a todas las de la elección anterior cuyos partidos contiene, y se suman sus votos.
+2. **SUMAR 2023.** A: partido nuevo. B: continúa la suma de Unidas Podemos, En Comú Podem, En Común-Unidas Podemos, Más País-Equo, Más País y Més Compromís.
+3. **CCa y NC-bc 2023.** A: nuevos. B: su suma continúa la coalición CCa-PNC-NC de 2019.
+4. **Navarra Suma 2019** (coalición de UPN, PP y Cs). A: desaparece y UPN 2023 es nuevo. B: se asigna entera a UPN. Exagera la caída de UPN, porque en 2023 el PP se presenta aparte, pero no hay forma limpia de repartir los votos de la coalición entre sus partidos.
+5. **PDeCAT 2023:** nuevo en las dos versiones (en 2019 iba dentro de JxCAT-JUNTS: es una escisión, no una suma).
+6. **Cs y PRC:** no se presentan en 2023, desaparecen en las dos versiones.
+7. **Candidaturas con menos del 0,1 % en las dos elecciones:** no entran en la tabla y cuentan como nuevas o desaparecidas. Suman menos del 1 % de los votos en cada elección.
+8. **Base de los porcentajes:** votos a candidaturas, como en el número efectivo y Gallagher.
+
+**Resultado.** Volatilidad nacional de noviembre de 2019 a julio de 2023: 30,68 (A) y 17,51 (B).
+
+**Pendiente.** La composición de las coaliciones (SUMAR, Navarra Suma, PDeCAT en JxCAT) está anotada de conocimiento general y marcada en la tabla como «por comprobar con fuente antes del informe». La referencia Bartolini y Mair (1990) del plan está citada de memoria. No hay cifra publicada comprobada de Pedersen entre estas dos elecciones con las que comparar.

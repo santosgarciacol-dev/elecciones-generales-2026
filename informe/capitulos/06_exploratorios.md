@@ -1,6 +1,8 @@
 # 6. Análisis exploratorios
 
-Análisis no pre-registrados, presentados aparte y marcados como exploratorios. Pendiente.
+Análisis no pre-registrados, presentados aparte y marcados como exploratorios.
+
+<!-- incluir: exploratorio_participacion.md -->
 
 # 7. Discusión
 

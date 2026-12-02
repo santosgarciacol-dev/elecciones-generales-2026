@@ -312,12 +312,173 @@ def validacion_trasvases():
     return texto
 
 
+# ---------------------------------------------------------------------
+# 2026 con los provisionales: índices, H9, H7b, H1 (parcial), exploratorio
+# ---------------------------------------------------------------------
+
+FUENTE_PROV = ("Fuente: elaboración propia a partir de datos del Ministerio del Interior "
+               "(resultados provisionales del 29-N, escrutinio del 99,99 % de las mesas, sin voto "
+               "exterior, descargados el 02/12/2026; definitivos de 2019 y 2023).")
+AVISO_PROV = ("**Datos provisionales.** Las cifras de 2026 de este apartado salen del escrutinio "
+              "provisional y se recalcularán con los definitivos por mesa (regla de "
+              "`docs/decisiones.md`, 02/12/2026).")
+
+
+def e1_2026():
+    nac = pd.read_csv(PROCESADOS / "indices_2019_2023" / "nacional.csv", dtype={"eleccion": str}).set_index("eleccion")
+    n26 = pd.read_csv(PROCESADOS / "provisional_2026" / "nacional.csv").iloc[0]
+    part = pd.read_csv(PROCESADOS / "serie_historica" / "participacion.csv", dtype={"eleccion": str}).set_index("eleccion")
+    vol = pd.read_csv(PROCESADOS / "provisional_2026" / "volatilidad_2023_2026.csv").set_index("version")
+    filas = []
+    for e, nombre in [("201911", "Noviembre de 2019"), ("202307", "Julio de 2023")]:
+        r = nac.loc[e]
+        filas.append([nombre, f"{numero(part.loc[e, 'participacion_cer'])} %",
+                      numero(r["nep_votos"], 2), numero(r["nep_escanos"], 2), numero(r["gallagher"], 2)])
+    filas.append(["Noviembre de 2026 (provisional)", f"{numero(n26['participacion_cer'])} %",
+                  numero(n26["nep_votos"], 2), numero(n26["nep_escanos"], 2), numero(n26["gallagher"], 2)])
+    t = tabla_markdown(["Elección", "Participación sobre el CER", "Número efectivo (votos)",
+                        "Número efectivo (escaños)", "Gallagher"], filas)
+    return f"""## Noviembre de 2026: primeros índices
+
+{AVISO_PROV}
+
+La participación sobre el censo de residentes fue del {numero(n26['participacion_cer'])} %, {numero(part.loc['202611', 'salto_cer'])} puntos más que en julio de 2023. La volatilidad de Pedersen entre 2023 y 2026 es de {numero(vol.loc['a', 'total'], 2)} en la versión A (escisiones como partidos nuevos) y de {numero(vol.loc['b', 'total'], 2)} en la versión B (escisiones como continuación) (Tabla @).
+
+**Tabla @**
+*Participación, fragmentación y desproporcionalidad, 2019-2026*
+
+{t}
+
+{FUENTE_PROV} Participación: votantes sobre el censo de residentes en España (sin voto exterior).
+"""
+
+
+def h9():
+    t = pd.read_csv(PROCESADOS / "serie_historica" / "h9.csv")
+    vol = pd.read_csv(PROCESADOS / "serie_historica" / "volatilidad.csv")
+    p = t.iloc[0]
+    s = t.iloc[1]
+    filas = []
+    for nombre, x in [("Principal (participación desde 1986)", p), ("Sensibilidad (participación desde 1977)", s)]:
+        filas.append([nombre, f"{numero(x['salto_2026_puntos'])} ({int(x['puesto_salto'])}.º de {int(x['saltos_en_serie'])})",
+                      f"{numero(x['volatilidad_a_2026'], 2)} ({int(x['puesto_a'])}.º de {int(x['elecciones_a'])})",
+                      f"{numero(x['volatilidad_b_2026'], 2)} ({int(x['puesto_b'])}.º de {int(x['elecciones_b'])})",
+                      x["veredicto_provisional"]])
+    tabla = tabla_markdown(["Especificación", "Salto de participación de 2026 (puntos y puesto)",
+                            "Volatilidad A (puesto)", "Volatilidad B (puesto)", "Veredicto"], filas)
+    b = vol[vol["version"] == "b"].sort_values("total", ascending=False).head(3)
+    tres = "; ".join(f"{r.eleccion}: {numero(r.total, 2)}" for r in b.itertuples())
+    return f"""## H9. Excepcionalidad histórica
+
+{AVISO_PROV}
+
+**Enunciado.** El salto de participación de 2026 está entre los dos mayores de la serie 1977-2026, y la volatilidad agregada no está entre las tres mayores.
+
+**Regla pre-registrada.** Se apoya si el salto está entre los dos mayores y la volatilidad queda fuera de las tres mayores en las dos versiones; se refuta si el salto queda fuera de los dos mayores o la volatilidad está entre las tres mayores en las dos versiones; es no concluyente si las dos versiones de la volatilidad no coinciden.
+
+**Datos y nivel.** Nación. Serie propia con los ficheros de Interior de todas las elecciones generales desde 1977. La participación sobre el censo de residentes es homogénea desde 1986, cuando el voto exterior aparece separado; la serie desde 1977 se informa como sensibilidad. La volatilidad se calcula con una tabla de equivalencias por par de elecciones; la versión B se ha contrastado elección a elección con la serie de Emanuele (`docs/decisiones.md`). 1977 no entra en el ranking de volatilidad porque no tiene elección anterior.
+
+**Resultado.** Ver Tabla @. Las tres mayores volatilidades de la versión B son {tres}.
+
+**Tabla @**
+*H9: posición de 2026 en la serie histórica*
+
+{tabla}
+
+{FUENTE_PROV}
+
+**Veredicto (provisional): {p['veredicto_provisional']}.** La sensibilidad con la serie desde 1977 da el mismo veredicto.
+
+**Lectura.** El 29-N combina uno de los mayores aumentos de participación de la democracia con una volatilidad neta moderada. Como recuerda el plan (sección 2.4), la volatilidad agregada es un saldo neto y puede esconder movimientos individuales que se compensan; los trasvases (H1 y H7a) se estiman con los datos por sección.
+"""
+
+
+def h7b():
+    r = pd.read_csv(PROCESADOS / "provisional_2026" / "h7b_resumen.csv")
+    nombres = {"entera": "UPC entera", "sin_upc": "Sin UPC", "menos_nc": "UPC menos el voto de NC-bc de 2023"}
+    filas = [[nombres[x.variante], int(x.izquierda_separadas), int(x.izquierda_agrupadas),
+              f"{int(x.diferencia):+d}" if x.diferencia else "0", int(x.sumar2023_separadas),
+              int(x.sumar2023_agrupadas), x.veredicto_variante] for x in r.itertuples()]
+    tabla = tabla_markdown(["Perímetro", "Escaños izquierda (separadas)", "Escaños izquierda (agrupadas)",
+                            "Diferencia", "Escaños Sumar 2023 (separadas)", "Escaños Sumar 2023 (agrupadas)",
+                            "Veredicto"], filas)
+    return f"""## H7b. Escaños de la izquierda con las candidaturas agrupadas
+
+{AVISO_PROV}
+
+**Enunciado.** Presentarse en más candidaturas reduce los escaños de la izquierda para los mismos votos.
+
+**Regla pre-registrada.** Simulación D'Hondt por provincia, con la barrera del 3 %, sumando los votos de 2026 de las candidaturas que en 2023 iban dentro de Sumar. Se apoya si la izquierda obtiene al menos un escaño más agrupada; se refuta si no hay ningún escaño de diferencia. Determinista, sin intervalo.
+
+**Datos y nivel.** Provincia. Candidaturas de 2026 que en 2023 iban dentro de Sumar, según la tabla de equivalencias cerrada antes de leer los votos: Frente Amplio, Podemos, Compromís: Front Valencià, Unidad del Pueblo Canario (UPC) y Drago Canarias. UPC incluye a Nueva Canarias, que en 2023 no iba en Sumar; por eso se calculan tres perímetros (`docs/desviaciones.md`, 02/12/2026).
+
+**Resultado.** Ver Tabla @.
+
+**Tabla @**
+*H7b: escaños con las candidaturas separadas y agrupadas*
+
+{tabla}
+
+{FUENTE_PROV}
+
+**Veredicto (provisional): {r['veredicto_provisional'].iloc[0]}.**
+
+**Lectura.** Agrupadas, las candidaturas de Sumar 2023 ganarían un escaño, pero ese escaño lo pierde otro partido del grupo izquierda, de modo que el total del grupo no cambia. La simulación mide solo el efecto mecánico con los votos fijos: supone que todos los votos se habrían sumado, y la literatura muestra que una coalición no suma los votos de sus miembros (Gago Rivas, 2023; Gschwend y Hooghe, 2008). Es, por tanto, una cota superior del efecto.
+"""
+
+
+def h1_parcial():
+    r = pd.read_csv(PROCESADOS / "h1" / "fuente_3584.csv").iloc[0]
+    return f"""## H1. Movilización (resultado parcial)
+
+**Enunciado.** Más de la mitad del aumento neto de votos de Vox entre 2023 y 2026 procede de personas que no votaron en 2023.
+
+**Regla pre-registrada.** Tres fuentes (inferencia ecológica por secciones, preelectoral 3584 y postelectoral de 2026). Se apoya con una proporción mayor de 0,5 en al menos dos fuentes y el intervalo entero por encima de 0,5; se refuta con la proporción menor de 0,5 en al menos dos fuentes y el intervalo entero por debajo.
+
+**Fuente disponible: preelectoral 3584.** Recuerdo de voto de 2023 cruzado con intención de voto en 2026, con el peso `PESO` ({numero(r['entrevistas_validas'], 0)} entrevistas válidas). La ganancia neta de Vox desde la no votación es de {numero(r['ganancia_neta_no_voto'] * 100)} puntos de la muestra, sobre un aumento neto de Vox de {numero(r['cambio_neto_vox'] * 100)} puntos: una proporción de {numero(r['proporcion'], 3)} {intervalo(r['ic_inf'], r['ic_sup'], decimales=3, en_puntos=False)}.
+
+**Veredicto: pendiente.** Una sola fuente no decide H1. Faltan la inferencia ecológica por secciones (datos definitivos por mesa) y el postelectoral de 2026.
+
+{FUENTE_CIS_3584}
+"""
+
+
+def exploratorio_participacion():
+    r = pd.read_csv(PROCESADOS / "exploratorio" / "participacion_municipal_resumen.csv")
+    filas = [[x.agrupacion, x.grupo, numero(x.municipios, 0), f"{numero(x.participacion_2023)} %",
+              f"{numero(x.participacion_2026)} %", numero(x.cambio_puntos)] for x in r.itertuples()]
+    tabla = tabla_markdown(["Agrupación", "Grupo", "Municipios", "Participación 2023",
+                            "Participación 2026 (provisional)", "Cambio (puntos)"], filas)
+    return f"""## Exploratorio: el salto de participación por municipio
+
+**No pre-registrado.** Análisis descriptivo de municipios. No permite afirmar nada sobre las personas (falacia ecológica).
+
+Participación sobre el censo de residentes de cada municipio en julio de 2023 (definitivos) y en noviembre de 2026 (provisionales), ponderada por el censo, por tramo de tamaño del municipio y por quintil de renta neta media por hogar del Atlas de renta del INE (datos de 2023) (Tabla @).
+
+**Tabla @**
+*Participación por tamaño y por renta media del municipio, 2023 y 2026*
+
+{tabla}
+
+{FUENTE_PROV} Renta: INE, Atlas de Distribución de Renta de los Hogares (edición de 2024, datos de 2023). Medias ponderadas por el censo de 2026. Quintiles de renta entre municipios.
+
+**Lectura.** En 2023 la participación era más alta en los municipios pequeños; en 2026 se iguala en torno al 79-81 % en todos los tramos de tamaño, porque el aumento es mayor en los municipios medianos y grandes. Entre municipios, el aumento crece con la renta media.
+"""
+
+
 def reproducibilidad():
     filas = [
         ["Participación, fragmentación y desproporcionalidad (línea de base)", "`estudio.indices.linea_base`", "`datos/procesados/indices_2019_2023/nacional.csv`"],
         ["Volatilidad de Pedersen y componentes", "`estudio.indices.linea_base`", "`datos/procesados/indices_2019_2023/volatilidad.csv`"],
         ["H10", "`estudio.modelos.ejecutar_h10`", "`datos/procesados/h10/resultados.csv`"],
         ["Transferencias de voto 2019-2023 y comparación con el CIS", "`estudio.trasvases.validacion_2019_2023`", "`datos/procesados/trasvases_2019_2023/`"],
+        ["Índices de 2026 (provisionales)", "`estudio.indices.provisional_2026`", "`datos/procesados/provisional_2026/`"],
+        ["Serie de participación 1977-2026", "`estudio.indices.serie_participacion`", "`datos/procesados/serie_historica/participacion.csv`"],
+        ["Serie de volatilidad 1977-2026", "`estudio.indices.serie_historica`", "`datos/procesados/serie_historica/volatilidad.csv`"],
+        ["H9", "`estudio.modelos.h9`", "`datos/procesados/serie_historica/h9.csv`"],
+        ["H7b", "`estudio.modelos.h7b`", "`datos/procesados/provisional_2026/h7b_resumen.csv`"],
+        ["H1 (fuente 3584)", "`estudio.modelos.h1_cis`", "`datos/procesados/h1/fuente_3584.csv`"],
+        ["Exploratorio: participación por municipio", "`estudio.exploratorio.participacion_municipal`", "`datos/procesados/exploratorio/`"],
         ["Gráficos", "`estudio.graficos.figuras`", "`informe/figuras/`"],
         ["Texto y tablas de este informe", "`estudio.informe.generar`", "`informe/generado/`"],
     ]
@@ -329,6 +490,11 @@ def main():
     piezas = {
         "linea_base.md": linea_base(),
         "h10.md": h10(),
+        "e1_2026.md": e1_2026(),
+        "h9.md": h9(),
+        "h7b.md": h7b(),
+        "h1_parcial.md": h1_parcial(),
+        "exploratorio_participacion.md": exploratorio_participacion(),
         "validacion_trasvases.md": validacion_trasvases(),
         "reproducibilidad.md": reproducibilidad(),
     }

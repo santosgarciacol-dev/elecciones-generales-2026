@@ -172,7 +172,7 @@ Pendiente de redacción a partir de `docs/decisiones.md` y `docs/desviaciones.md
 
 # 4. El 29-N en cifras
 
-Pendiente de los datos de 2026. La regla de uso de los resultados provisionales y definitivos está en `docs/decisiones.md` (02/12/2026). El capítulo parte de la línea de base de 2019 y 2023.
+El capítulo parte de la línea de base de 2019 y 2023 y añade los primeros índices de 2026 con los resultados provisionales. La regla de uso de los resultados provisionales y definitivos está en `docs/decisiones.md` (02/12/2026).
 
 ## Línea de base: noviembre de 2019 y julio de 2023
 
@@ -223,10 +223,28 @@ La desproporcionalidad es mayor en las provincias con menos escaños (Gráfico 3
 Fuente: elaboración propia a partir de datos del Ministerio del Interior (resultados de noviembre de 2019 y julio de 2023).
 
 
+## Noviembre de 2026: primeros índices
+
+**Datos provisionales.** Las cifras de 2026 de este apartado salen del escrutinio provisional y se recalcularán con los definitivos por mesa (regla de `docs/decisiones.md`, 02/12/2026).
+
+La participación sobre el censo de residentes fue del 79,5 %, 9,1 puntos más que en julio de 2023. La volatilidad de Pedersen entre 2023 y 2026 es de 12,70 en la versión A (escisiones como partidos nuevos) y de 10,23 en la versión B (escisiones como continuación) (Tabla 6).
+
+**Tabla 6**
+*Participación, fragmentación y desproporcionalidad, 2019-2026*
+
+| Elección | Participación sobre el CER | Número efectivo (votos) | Número efectivo (escaños) | Gallagher |
+|---|---|---|---|---|
+| Noviembre de 2019 | 69,9 % | 6,07 | 4,68 | 6,36 |
+| Julio de 2023 | 70,4 % | 4,08 | 3,44 | 5,66 |
+| Noviembre de 2026 (provisional) | 79,5 % | 4,43 | 3,61 | 4,97 |
+
+Fuente: elaboración propia a partir de datos del Ministerio del Interior (resultados provisionales del 29-N, escrutinio del 99,99 % de las mesas, sin voto exterior, descargados el 02/12/2026; definitivos de 2019 y 2023). Participación: votantes sobre el censo de residentes en España (sin voto exterior).
+
+
 
 # 5. Resultados
 
-Un apartado por hipótesis, con la misma ficha: enunciado, regla pre-registrada, datos y nivel, resultado con su intervalo al 95 %, veredicto y sensibilidad. Estado a la fecha de esta versión: H10 contrastada; el resto, pendiente de los datos de 2026 (resultados por mesa y postelectoral del CIS).
+Un apartado por hipótesis, con la misma ficha: enunciado, regla pre-registrada, datos y nivel, resultado con su intervalo al 95 %, veredicto y sensibilidad. Estado a la fecha de esta versión: H10 contrastada; H9 y H7b, con veredicto provisional (resultados provisionales de 2026); H1, con una de sus tres fuentes; el resto, pendiente de los resultados definitivos por mesa y del postelectoral del CIS de 2026.
 
 ## H10. Disponibilidad electoral de los jóvenes
 
@@ -236,9 +254,9 @@ Un apartado por hipótesis, con la misma ficha: enunciado, regla pre-registrada,
 
 **Datos y nivel.** Individual. Estudio 3584 del CIS, pregunta P6 (probabilidad de 0 a 10 de votar a PP, PSOE, Vox, Frente Amplio, Podemos y Se Acabó La Fiesta), con el peso `PESO`. Considerar un partido es darle 7 o más; disponible es considerar dos o más; cruzar de bloque es considerar al menos uno de izquierda (PSOE, Frente Amplio, Podemos) y uno de derecha (PP, Vox, Se Acabó La Fiesta). Intervalo por bootstrap con 1.000 réplicas remuestreando dentro de cada provincia.
 
-**Resultado.** Entre los disponibles, cruza de bloque el 8,3 % de los de 18 a 29 años y el 5,9 % de los de 45 o más (Tabla 6). La diferencia es de +2,4 puntos, con un intervalo al 95 % de [0,8; 4,0]. La diferencia es positiva y su intervalo excluye el 0, pero el límite superior queda por debajo de los 5 puntos que exige la regla.
+**Resultado.** Entre los disponibles, cruza de bloque el 8,3 % de los de 18 a 29 años y el 5,9 % de los de 45 o más (Tabla 7). La diferencia es de +2,4 puntos, con un intervalo al 95 % de [0,8; 4,0]. La diferencia es positiva y su intervalo excluye el 0, pero el límite superior queda por debajo de los 5 puntos que exige la regla.
 
-**Tabla 6**
+**Tabla 7**
 *Disponibilidad y cruce de bloque por grupo de edad*
 
 | Grupo de edad | Disponibles (sobre válidos) | Cruzan de bloque (sobre disponibles) | Disponibles (n sin ponderar) |
@@ -250,9 +268,9 @@ Fuente: elaboración propia a partir del estudio 3584 del Centro de Investigacio
 
 **Veredicto: refutada.**
 
-**Sensibilidad.** Las comprobaciones previstas en el pre-registro se recogen en la Tabla 7. El veredicto cambia en: nota de 6 o más (no concluyente). En el resto se mantiene. La mayor diferencia entre los límites del intervalo de Wald (ampliación, con el tamaño efectivo de Kish) y los del bootstrap es de 0,4 puntos.
+**Sensibilidad.** Las comprobaciones previstas en el pre-registro se recogen en la Tabla 8. El veredicto cambia en: nota de 6 o más (no concluyente). En el resto se mantiene. La mayor diferencia entre los límites del intervalo de Wald (ampliación, con el tamaño efectivo de Kish) y los del bootstrap es de 0,4 puntos.
 
-**Tabla 7**
+**Tabla 8**
 *H10: diferencia entre grupos de edad y comprobaciones de sensibilidad*
 
 | Especificación | Diferencia (puntos) | IC 95 % bootstrap | IC 95 % Wald (ampliación) | Veredicto según la regla |
@@ -275,10 +293,106 @@ Fuente: elaboración propia a partir del estudio 3584 del Centro de Investigacio
 **Lectura.** Entre quienes consideran más de un partido, la gran mayoría lo hace dentro de un mismo bloque, en todas las edades. El nivel de disponibilidad, que no decide el veredicto, es parecido en los dos grupos (49,4 % y 46,8 %). Según el propio pre-registro, refutar H10 es compatible con el realineamiento, pero no lo demuestra. Origen de los datos: Centro de Investigaciones Sociológicas.
 
 
+## H9. Excepcionalidad histórica
+
+**Datos provisionales.** Las cifras de 2026 de este apartado salen del escrutinio provisional y se recalcularán con los definitivos por mesa (regla de `docs/decisiones.md`, 02/12/2026).
+
+**Enunciado.** El salto de participación de 2026 está entre los dos mayores de la serie 1977-2026, y la volatilidad agregada no está entre las tres mayores.
+
+**Regla pre-registrada.** Se apoya si el salto está entre los dos mayores y la volatilidad queda fuera de las tres mayores en las dos versiones; se refuta si el salto queda fuera de los dos mayores o la volatilidad está entre las tres mayores en las dos versiones; es no concluyente si las dos versiones de la volatilidad no coinciden.
+
+**Datos y nivel.** Nación. Serie propia con los ficheros de Interior de todas las elecciones generales desde 1977. La participación sobre el censo de residentes es homogénea desde 1986, cuando el voto exterior aparece separado; la serie desde 1977 se informa como sensibilidad. La volatilidad se calcula con una tabla de equivalencias por par de elecciones; la versión B se ha contrastado elección a elección con la serie de Emanuele (`docs/decisiones.md`). 1977 no entra en el ranking de volatilidad porque no tiene elección anterior.
+
+**Resultado.** Ver Tabla 9. Las tres mayores volatilidades de la versión B son 1982: 44,65; 2015: 32,84; 2019A: 22,96.
+
+**Tabla 9**
+*H9: posición de 2026 en la serie histórica*
+
+| Especificación | Salto de participación de 2026 (puntos y puesto) | Volatilidad A (puesto) | Volatilidad B (puesto) | Veredicto |
+|---|---|---|---|---|
+| Principal (participación desde 1986) | 9,1 (1.º de 13) | 12,70 (11.º de 16) | 10,23 (10.º de 16) | apoyada |
+| Sensibilidad (participación desde 1977) | 9,1 (2.º de 16) | 12,70 (11.º de 16) | 10,23 (10.º de 16) | apoyada |
+
+Fuente: elaboración propia a partir de datos del Ministerio del Interior (resultados provisionales del 29-N, escrutinio del 99,99 % de las mesas, sin voto exterior, descargados el 02/12/2026; definitivos de 2019 y 2023).
+
+**Veredicto (provisional): apoyada.** La sensibilidad con la serie desde 1977 da el mismo veredicto.
+
+**Lectura.** El 29-N combina uno de los mayores aumentos de participación de la democracia con una volatilidad neta moderada. Como recuerda el plan (sección 2.4), la volatilidad agregada es un saldo neto y puede esconder movimientos individuales que se compensan; los trasvases (H1 y H7a) se estiman con los datos por sección.
+
+
+## H7b. Escaños de la izquierda con las candidaturas agrupadas
+
+**Datos provisionales.** Las cifras de 2026 de este apartado salen del escrutinio provisional y se recalcularán con los definitivos por mesa (regla de `docs/decisiones.md`, 02/12/2026).
+
+**Enunciado.** Presentarse en más candidaturas reduce los escaños de la izquierda para los mismos votos.
+
+**Regla pre-registrada.** Simulación D'Hondt por provincia, con la barrera del 3 %, sumando los votos de 2026 de las candidaturas que en 2023 iban dentro de Sumar. Se apoya si la izquierda obtiene al menos un escaño más agrupada; se refuta si no hay ningún escaño de diferencia. Determinista, sin intervalo.
+
+**Datos y nivel.** Provincia. Candidaturas de 2026 que en 2023 iban dentro de Sumar, según la tabla de equivalencias cerrada antes de leer los votos: Frente Amplio, Podemos, Compromís: Front Valencià, Unidad del Pueblo Canario (UPC) y Drago Canarias. UPC incluye a Nueva Canarias, que en 2023 no iba en Sumar; por eso se calculan tres perímetros (`docs/desviaciones.md`, 02/12/2026).
+
+**Resultado.** Ver Tabla 10.
+
+**Tabla 10**
+*H7b: escaños con las candidaturas separadas y agrupadas*
+
+| Perímetro | Escaños izquierda (separadas) | Escaños izquierda (agrupadas) | Diferencia | Escaños Sumar 2023 (separadas) | Escaños Sumar 2023 (agrupadas) | Veredicto |
+|---|---|---|---|---|---|---|
+| UPC entera | 154 | 154 | 0 | 13 | 14 | refutada |
+| Sin UPC | 154 | 154 | 0 | 13 | 14 | refutada |
+| UPC menos el voto de NC-bc de 2023 | 154 | 154 | 0 | 13 | 14 | refutada |
+
+Fuente: elaboración propia a partir de datos del Ministerio del Interior (resultados provisionales del 29-N, escrutinio del 99,99 % de las mesas, sin voto exterior, descargados el 02/12/2026; definitivos de 2019 y 2023).
+
+**Veredicto (provisional): refutada.**
+
+**Lectura.** Agrupadas, las candidaturas de Sumar 2023 ganarían un escaño, pero ese escaño lo pierde otro partido del grupo izquierda, de modo que el total del grupo no cambia. La simulación mide solo el efecto mecánico con los votos fijos: supone que todos los votos se habrían sumado, y la literatura muestra que una coalición no suma los votos de sus miembros (Gago Rivas, 2023; Gschwend y Hooghe, 2008). Es, por tanto, una cota superior del efecto.
+
+
+## H1. Movilización (resultado parcial)
+
+**Enunciado.** Más de la mitad del aumento neto de votos de Vox entre 2023 y 2026 procede de personas que no votaron en 2023.
+
+**Regla pre-registrada.** Tres fuentes (inferencia ecológica por secciones, preelectoral 3584 y postelectoral de 2026). Se apoya con una proporción mayor de 0,5 en al menos dos fuentes y el intervalo entero por encima de 0,5; se refuta con la proporción menor de 0,5 en al menos dos fuentes y el intervalo entero por debajo.
+
+**Fuente disponible: preelectoral 3584.** Recuerdo de voto de 2023 cruzado con intención de voto en 2026, con el peso `PESO` (35.739 entrevistas válidas). La ganancia neta de Vox desde la no votación es de 3,1 puntos de la muestra, sobre un aumento neto de Vox de 8,4 puntos: una proporción de 0,367 [0,337; 0,395].
+
+**Veredicto: pendiente.** Una sola fuente no decide H1. Faltan la inferencia ecológica por secciones (datos definitivos por mesa) y el postelectoral de 2026.
+
+Fuente: elaboración propia a partir del estudio 3584 del Centro de Investigaciones Sociológicas (preelectoral de las elecciones generales de 2026).
+
+
 
 # 6. Análisis exploratorios
 
-Análisis no pre-registrados, presentados aparte y marcados como exploratorios. Pendiente.
+Análisis no pre-registrados, presentados aparte y marcados como exploratorios.
+
+## Exploratorio: el salto de participación por municipio
+
+**No pre-registrado.** Análisis descriptivo de municipios. No permite afirmar nada sobre las personas (falacia ecológica).
+
+Participación sobre el censo de residentes de cada municipio en julio de 2023 (definitivos) y en noviembre de 2026 (provisionales), ponderada por el censo, por tramo de tamaño del municipio y por quintil de renta neta media por hogar del Atlas de renta del INE (datos de 2023) (Tabla 11).
+
+**Tabla 11**
+*Participación por tamaño y por renta media del municipio, 2023 y 2026*
+
+| Agrupación | Grupo | Municipios | Participación 2023 | Participación 2026 (provisional) | Cambio (puntos) |
+|---|---|---|---|---|---|
+| tamaño | <1.000 | 5.312 | 75,6 % | 80,4 % | 4,7 |
+| tamaño | 1.000-5.000 | 1.737 | 72,4 % | 79,7 % | 7,3 |
+| tamaño | 5.000-20.000 | 780 | 69,9 % | 79,2 % | 9,3 |
+| tamaño | 20.000-100.000 | 255 | 68,8 % | 78,8 % | 10,0 |
+| tamaño | 100.000-500.000 | 41 | 69,6 % | 79,3 % | 9,7 |
+| tamaño | >500.000 | 5 | 72,1 % | 81,2 % | 9,1 |
+| quintil de renta por hogar (2023) | 1 | 1.614 | 72,9 % | 78,9 % | 6,0 |
+| quintil de renta por hogar (2023) | 2 | 1.607 | 71,2 % | 78,9 % | 7,7 |
+| quintil de renta por hogar (2023) | 3 | 1.612 | 70,6 % | 78,9 % | 8,3 |
+| quintil de renta por hogar (2023) | 4 | 1.615 | 69,6 % | 78,8 % | 9,2 |
+| quintil de renta por hogar (2023) | 5 | 1.605 | 70,4 % | 80,3 % | 9,8 |
+
+Fuente: elaboración propia a partir de datos del Ministerio del Interior (resultados provisionales del 29-N, escrutinio del 99,99 % de las mesas, sin voto exterior, descargados el 02/12/2026; definitivos de 2019 y 2023). Renta: INE, Atlas de Distribución de Renta de los Hogares (edición de 2024, datos de 2023). Medias ponderadas por el censo de 2026. Quintiles de renta entre municipios.
+
+**Lectura.** En 2023 la participación era más alta en los municipios pequeños; en 2026 se iguala en torno al 79-81 % en todos los tramos de tamaño, porque el aumento es mayor en los municipios medianos y grandes. Entre municipios, el aumento crece con la renta media.
+
 
 # 7. Discusión
 
@@ -336,6 +450,13 @@ Todas las cifras, tablas y gráficos del informe salen de los programas siguient
 | Volatilidad de Pedersen y componentes | `estudio.indices.linea_base` | `datos/procesados/indices_2019_2023/volatilidad.csv` |
 | H10 | `estudio.modelos.ejecutar_h10` | `datos/procesados/h10/resultados.csv` |
 | Transferencias de voto 2019-2023 y comparación con el CIS | `estudio.trasvases.validacion_2019_2023` | `datos/procesados/trasvases_2019_2023/` |
+| Índices de 2026 (provisionales) | `estudio.indices.provisional_2026` | `datos/procesados/provisional_2026/` |
+| Serie de participación 1977-2026 | `estudio.indices.serie_participacion` | `datos/procesados/serie_historica/participacion.csv` |
+| Serie de volatilidad 1977-2026 | `estudio.indices.serie_historica` | `datos/procesados/serie_historica/volatilidad.csv` |
+| H9 | `estudio.modelos.h9` | `datos/procesados/serie_historica/h9.csv` |
+| H7b | `estudio.modelos.h7b` | `datos/procesados/provisional_2026/h7b_resumen.csv` |
+| H1 (fuente 3584) | `estudio.modelos.h1_cis` | `datos/procesados/h1/fuente_3584.csv` |
+| Exploratorio: participación por municipio | `estudio.exploratorio.participacion_municipal` | `datos/procesados/exploratorio/` |
 | Gráficos | `estudio.graficos.figuras` | `informe/figuras/` |
 | Texto y tablas de este informe | `estudio.informe.generar` | `informe/generado/` |
 

@@ -10,14 +10,22 @@ y una hora y usa mucha memoria en Madrid y Barcelona.
 """
 
 from estudio.graficos import figuras
-from estudio.indices import linea_base
+from estudio.exploratorio import participacion_municipal
+from estudio.indices import linea_base, provisional_2026, serie_historica, serie_participacion
 from estudio.informe import generar, montar
-from estudio.modelos import ejecutar_h10
+from estudio.modelos import ejecutar_h10, h1_cis, h7b, h9
 from estudio.trasvases import validacion_2019_2023
 
 PASOS = [
     ("Índices de la línea de base 2019-2023", linea_base.main),
     ("H10 (CIS 3584)", ejecutar_h10.main),
+    ("Índices de 2026 con los provisionales", provisional_2026.main),
+    ("Serie de participación 1977-2026", serie_participacion.main),
+    ("Serie de volatilidad 1977-2026", serie_historica.main),
+    ("H9 (provisional)", h9.main),
+    ("H7b (provisional)", h7b.main),
+    ("H1, fuente 3584", h1_cis.main),
+    ("Exploratorio: participación por municipio", participacion_municipal.main),
     ("Inferencia ecológica 2019-2023 y comparación con el CIS 3420", validacion_2019_2023.main),
     ("Gráficos", figuras.main),
     ("Secciones generadas del informe", generar.main),
